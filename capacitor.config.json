@@ -1,0 +1,9 @@
+{
+  "appId": "com.stronguer97.casinosinblanca",
+  "appName": "Casino Sinblanca",
+  "webDir": "www",
+  "backgroundColor": "#0a3a42",
+  "plugins": {
+    "SystemBars": { "insetsHandling": "native", "style": "DARK" }
+  }
+}
