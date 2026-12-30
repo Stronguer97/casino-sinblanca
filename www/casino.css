@@ -54,3 +54,10 @@ dialog h2{font:400 42px/1 var(--pix);color:#ffd23f;margin:0 40px 12px 0}dialog h
 .hist{list-style:none;margin:0;padding:0;display:grid;gap:10px}.hist li{background:#2a1e60;padding:12px 14px}.hist li.mia{box-shadow:inset 4px 0 #5cf08a}
 .hist div{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:4px}.hist b{font:400 28px/1 "Jersey 10",sans-serif;color:#fff}.hist time{font-size:14px;color:#b8a8f0}.hist em{margin-left:auto;font:400 19px/1 "Jersey 10",sans-serif;color:#5cf08a}.hist em.n2{color:#ff8fa8}.hist p{margin:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* secretos, resumen y sueños */
+#telon,#sueno{position:absolute;inset:0;visibility:hidden;opacity:0;transition:opacity .3s,visibility .3s}#telon{background:#05030f;z-index:2}#telon.v,#sueno.v{visibility:visible;opacity:1}
+#sueno{z-index:3;background:linear-gradient(#1a0a4a 0 34%,#3a1670 34% 62%,#6a2488 62% 84%,#a83a90 84%);transition-duration:.9s;display:grid;place-content:center;justify-items:center;gap:26px;padding:24px;text-align:center;overflow:hidden}#sueno p{margin:0;font-size:36px;max-width:330px;text-shadow:0 3px #0b0722;position:relative}#sueno small{font-size:22px;color:#d8c0ff;position:relative;line-height:1.3}#sg{width:176px;height:216px;position:relative;animation:mece 5s steps(12) infinite}@keyframes mece{50%{transform:translateY(-22px) rotate(-6deg)}}
+.flota{position:absolute;inset:0}.flota i{position:absolute;bottom:-90px;animation:flota linear infinite}.flota canvas{width:calc(42px*var(--z));height:calc(42px*var(--z));opacity:.55}@keyframes flota{to{transform:translateY(calc(-100vh - 190px)) rotate(200deg)}}
+.cifras{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cifras div{background:#2a1e60;padding:10px 12px 12px;font-size:14px;line-height:1.2;color:#c8b8ff}.cifras b{display:block;font:400 42px/.95 var(--pix);color:#ffd23f;white-space:nowrap}
+.secretos{display:flex;flex-wrap:wrap;gap:10px}.secretos i{width:18px;height:18px;background:#2a1e60;box-shadow:0 0 0 4px #3a2c78}.secretos .si{background:#ffd23f;box-shadow:0 0 0 4px #c8701e}
+dl.datos{margin-bottom:0}

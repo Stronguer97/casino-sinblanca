@@ -2,12 +2,9 @@
 <script type="importmap">{"imports":{"three":"/arte/node_modules/three/build/three.module.js"}}</script>
 <script>let T=null</script><script src="/www/pixel.js"></script>
 <script type="module">
-// El casino visto desde arriba en ángulo. Cada mueble sale en su propia imagen para que los gatos pasen por detrás.
-import{H,S,r,tx,mt,lit,col,neon,add,bx,pl,cil,spr,gold,pt,madera,enCapa,foto,fuera,todo,exposicion}from'/arte/comun.js';
-const U=44,FI=50*Math.PI/180,sf=Math.sin(FI),cf=Math.cos(FI),AN=10,LA=26; // puntos por metro, inclinación y medidas de la sala
-const IZ=11*U,AR=200,W=22*U,HH=AR+Math.ceil((LA+1.2)*sf*U); // origen (0,0,0) en pantalla: IZ,AR
-const cam=new H.OrthographicCamera(-IZ/U,IZ/U,AR/U,(AR-HH)/U,.1,120);cam.position.set(0,40*sf,40*cf);cam.lookAt(0,0,0);cam.updateMatrixWorld();
-const pr=(x,y,z)=>[IZ+x*U,AR+(z*sf-y*cf)*U];
+// La sala principal.
+import{H,S,r,tx,mt,lit,col,neon,add,bx,pl,cil,spr,gold,pt,madera,enCapa,exposicion,mapa}from'/arte/comun.js';
+const AN=10,LA=26,{mueble,sol,termina}=mapa(AN,LA);
 exposicion(.95);
 const inst=(w,h,f)=>tx(w,h,f);
 // --- Suelo y paredes ---
@@ -27,13 +24,14 @@ enCapa('suelo',()=>{
  {const t=tx(120,30,()=>{word('SINBLANCA',7,8,2,'#ff5a94');R(5,2,110,1,'#4fe3ec');R(5,26,110,1,'#4fe3ec')});pl(5.4,1.35,new H.MeshBasicMaterial({map:t,transparent:true,alphaTest:.3,color:new H.Color(1.5,1.5,1.5)}),0,3.75,.04).castShadow=false}
  // puerta de la futura sala
  bx(2.9,2.95,.2,gold,0,1.47,.05);pl(2.5,2.75,lit(tx(56,60,()=>{R(0,0,56,60,'#7c2434');R(27,0,2,60,'#3a0c1c');for(const x of[5,33]){R(x,6,18,22,'#5f1a28');R(x,33,18,22,'#5f1a28');R(x,6,18,1,'#a84458');R(x,33,18,1,'#a84458')}R(23,32,3,5,'#ffd23f');R(30,32,3,5,'#ffd23f');for(let i=0;i<56;i++){R(i,18+((i*.42)|0),1,8,(i>>2)%2?'#ffd23f':'#1a1230')}}),.2),0,1.38,.17);
+ // ratonera
+ pl(.5,.46,mt(tx(12,11,()=>{E(6,6,6,6,'#c89040');R(0,6,12,5,'#c89040');E(6,7,4.500,5,'#08040f');R(1.5,7,9,4,'#08040f')}),{alphaTest:.5}),1.78,.23,.02);
  // bordes de los lados y de la calle
  for(const k of[-1,1]){bx(.5,.7,LA+.6,mt(madera('#5a2450','#401838','#8a4078')),k*(AN+.25),.35,LA/2);bx(.6,.12,LA+.7,gold,k*(AN+.25),.74,LA/2)}
  for(const k of[-1,1]){bx(AN-1.7,.7,.5,mt(madera('#5a2450','#401838','#8a4078')),k*(AN/2+.95),.35,LA+.25);bx(AN-1.6,.12,.6,gold,k*(AN/2+.95),.74,LA+.25)}
  plano(3.4,1.2,mt(rojo(74,26)),0,.012,LA+.6);
 });
 // --- Muebles ---
-const M=[];const mueble=(n,z,f)=>{M.push({n,z});enCapa(n,f)};
 const maq=(n,x,c,c2,luz,arriba,cara1)=>mueble(n,1.75,()=>{const z=1.2,lado=col(c2);const t=tx(34,58,()=>{R(0,0,34,58,c);R(0,0,34,1,'#fff');R(0,0,1,58,c2);R(33,0,1,58,c2);R(2,2,30,12,'#1a0c34');R(3,17,28,18,'#ffd23f');R(4,18,26,16,'#fff5e1');R(12,18,1,16,'#b89a70');R(21,18,1,16,'#b89a70');cara1();R(3,38,28,5,c2);[6,13,20].forEach((q,i)=>R(q,39,5,3,['#ff3b5c','#ffd23f','#5cf08a'][i]));R(7,47,20,8,'#1a0c34');R(8,52,18,2,'#c8a040')});arriba?.(x,z);
  bx(1.7,2.9,1.1,[lado,lado,lado,lado,lit(t,.7),lado],x,1.45,z);bx(1.9,.18,1.3,col(c2),x,.09,z);const l=bx(.08,.8,.08,col('#d8d8e8',{metalness:.7,roughness:.2}),x+.95,1.6,z);l.rotation.z=-.12;add(new H.BoxGeometry(.22,.22,.22),neon('#ff3b5c',1.3),x+1,2.05,z);
  // taburete
@@ -54,6 +52,8 @@ mueble('blackjack',12.6,()=>{const x=-6.2,z=11.6,w=mt(madera());cil(1.95,1.8,.28
 mueble('ruleta',12.7,()=>{const x=6.2,z=11.6,w=mt(madera('#7a3a20','#5a2814','#a05a34'));cil(1.75,1.5,.5,w,x,.98,z,36);cil(.45,.85,.8,w,x,.4,z,10);const t=tx(64,64,()=>{for(let y=0;y<64;y++)for(let x=0;x<64;x++){const a=x-31.5,b=y-31.5,d=Math.hypot(a,b),n=Math.floor((Math.atan2(b,a)+Math.PI)/6.2832*22);if(d<32)px(x,y,d>29?'#ffd23f':d>26?'#8a4a24':d>17?(n==0?'#2fb87a':n%2?'#e8305a':'#1a1230'):d>15?'#ffd23f':d>5?((n%2)?'#a05a34':'#8a4a28'):'#ffd23f')}});const q=add(new H.CircleGeometry(1.65,36),lit(t,.22),x,1.24,z);q.rotation.x=-Math.PI/2;cil(.08,.2,.5,gold,x,1.48,z,8);add(new H.SphereGeometry(.11,8,6),neon('#fff',1.3),x+.85,1.32,z+.55)});
 // gato de la suerte en el centro
 mueble('suerte',12.4,()=>{cil(1.15,1.3,.35,mt(madera('#6a2a50','#4a1a3c','#9a5080')),0,.18,11.6,28);cil(1.18,1.18,.08,gold,0,.38,11.6,28);spr(44,52,()=>layer(()=>{const g='#ffc83a',l='#ffe98a',d='#c8741e';E(22,38,14,13,g);E(22,40,8,9,l);E(12,49,6,3,g);E(32,49,6,3,g);P([[8,20],[8,4],[19,11]],g);P([[36,20],[36,4],[25,11]],g);P([[10,16],[10,8],[15,12]],'#ff6a80');P([[34,16],[34,8],[29,12]],'#ff6a80');E(22,20,15,11,g);E(16,14,6,3,l);R(13,20,5,1,'#5a2410');px(12,21,'#5a2410');px(18,21,'#5a2410');R(26,20,5,1,'#5a2410');px(25,21,'#5a2410');px(31,21,'#5a2410');R(21,24,3,2,'#ff6a80');R(19,27,3,1,'#5a2410');R(23,27,3,1,'#5a2410');E(38,16,4,5,g);R(35,18,6,14,g);R(36,13,4,1,d);R(10,31,24,3,'#e02b4c');E(22,35,3,3,'#fff0a0');R(21,35,2,2,d);E(12,40,5,7,'#ffe98a');R(11,37,2,7,d)},'#5a2410'),0,.4,11.9,1/16,.3)});
+// trampilla que abre el gato de la suerte: va pegada al suelo
+mueble('trampilla',.1,()=>{const q=pl(1.7,1.5,lit(tx(37,33,()=>{R(0,0,37,33,'#ffd23f');R(1,1,35,31,'#8a4a24');R(3,3,31,27,'#05030a');for(let i=0;i<6;i++){R(3,3+i*4,31,3,['#c89058','#a06a40','#784a30','#503020','#301c18','#180e10'][i]);R(3,3+i*4,31,1,['#ffc890','#c88858','#986040','#684028','#402418','#201214'][i])}}),.4),0,.03,14);q.rotation.x=-Math.PI/2;q.castShadow=false});
 // recepción
 mueble('recepcion',20.9,()=>{const x=6.2,z=20.3,w=mt(tx(110,28,()=>{R(0,0,110,28,'#8a3a4a');R(0,0,110,3,'#ffd23f');R(0,3,110,1,'#a86a20');for(let q=4;q<106;q+=21){R(q,8,18,16,'#6a2438');R(q,8,18,1,'#b85a6a');E(q+9,16,3,4,'#ffc04a');E(q+9,16,2,3,'#8a3a4a')}}));bx(5,1.3,1,[col('#7a3040'),col('#7a3040'),col('#ffce5a',{roughness:.4}),w,w,w],x,.65,z);bx(5.2,.1,1.15,gold,x,1.33,z);
  bx(.66,.62,.42,lit(tx(14,14,()=>{R(0,0,14,14,'#2fa8a0');R(1,1,12,7,'#0c2430');R(3,3,1,3,'#5cf08a');R(5,3,3,1,'#5cf08a');R(5,5,3,1,'#5cf08a');R(9,3,2,3,'#5cf08a');for(let i=0;i<8;i++)px(2+i%4*3,10+(i/4|0)*2,'#fff')}),.4),x+1.5,1.7,z);cil(.16,.2,.1,gold,x+.75,1.43,z+.2,12);add(new H.SphereGeometry(.13,10,8),gold,x+.75,1.5,z+.2);fichas(x-1.9,1.42,z+.1,[['#e8305a',0,0,6],['#4fb8f0',.36,.05,4],['#ffd23f',.72,-.03,7],['#2fb87a',1.08,.04,5]])});
@@ -74,10 +74,5 @@ const foco=(c,i,x,z,y=3.6,d=8)=>pt(c,i,x,y,z,d);
 foco('#ffb060',9,-6.9,3,2.4,6);foco('#ff6a60',7,-3.1,3,2.4,5);foco('#7a6aff',9,3.1,3,2.4,5);foco('#4fe3ec',7,7.4,2.2,3,6);foco('#ff4f8b',12,0,1.6,4,7);
 foco('#ffc070',16,-6.2,12.2);foco('#ffc070',16,6.2,12.2);foco('#ffd890',14,0,13,4);foco('#ffd090',18,6.2,20.9,3.6);foco('#d8a0ff',16,-6.2,20,3.4);foco('#ffc070',9,0,22.5);foco('#ffc070',9,0,6.6);
 S.add(new H.HemisphereLight('#9a8cff','#6a2a58',2.7));
-const sol=new H.DirectionalLight('#ffe0b8',1.1);sol.position.set(-6,16,LA/2+9);sol.target.position.set(0,0,LA/2);sol.castShadow=true;Object.assign(sol.shadow.camera,{left:-16,right:16,top:20,bottom:-20,near:1,far:60});sol.shadow.mapSize.set(4096,4096);sol.shadow.bias=-.001;sol.shadow.normalBias=.03;S.add(sol,sol.target);
-// --- Fotos ---
-const dim=[W,HH],esM=c=>c!=='suelo';foto('suelo',cam,dim,c=>c==='suelo',esM);
-for(const m of M){const b=new H.Box3();todo.filter(q=>q.userData.capa===m.n).forEach(q=>{q.updateMatrixWorld();b.expandByObject(q)});const p=[];for(const x of[b.min.x,b.max.x])for(const y of[b.min.y,b.max.y])for(const z of[b.min.z,b.max.z])p.push(pr(x,y,z));const x0=Math.floor(Math.min(...p.map(q=>q[0]))-2),y0=Math.floor(Math.min(...p.map(q=>q[1]))-2),x1=Math.ceil(Math.max(...p.map(q=>q[0]))+2),y1=Math.ceil(Math.max(...p.map(q=>q[1]))+2);
- m.c=[x0,y0,x1-x0,y1-y0];foto(m.n,cam,dim,c=>c===m.n,c=>esM(c)&&c!==m.n,m.c)}
-window.capas=fuera;window.medidas={u:U,sf:+sf.toFixed(5),cf:+cf.toFixed(5),x0:IZ,y0:AR,w:W,h:HH,an:AN,la:LA,muebles:M};
+sol();termina();
 </script>
