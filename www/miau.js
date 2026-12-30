@@ -95,11 +95,13 @@ async function repite({stops,bet},alGanar){busy=true;fast=false;lineas=[];hot=[]
  hits.forEach(h=>{lineas.push({l:LIN[h.i],c:LC[h.i],t:0});LIN[h.i].forEach((q,c)=>hot.push(c+','+q))});dim=1;await espera(180);Escenario.ritmo=.5;fiesta=1;ojos='feliz';ojosT=4;Sonido.premio(n);C.vibrar(Fiesta.PULSO[n]);if(!suave.matches)V.fl.alpha=.75;V.sacude=.4;echa(n>2?70:36);alGanar();
  Fiesta.camara(1.06,.9,...f);await espera(1300);Escenario.ritmo=1;await espera(1500);fiesta=0;busy=false;pinta()}
 const echa=n=>{if(suave.matches)return;for(let i=0;i<n;i++)V.monedas.push({e:i*(n>40?.03:.035),x:azar(150,240),y:575,vx:azar(-190,190),vy:azar(-620,-260),r:azar(0,9),v:azar(7,15),k:azar(1.300,2.100),s:null,b:0})};
+// Lo que puede salir, contado parada a parada
+let odds;const cuenta=()=>{if(odds)return odds;const s=Array(8).fill(0);let a=0,g=0,m=0;for(let i=0;i<L;i++)for(let j=0;j<L;j++)for(let k=0;k<L;k++){const h=play([i,j,k]),w=h.reduce((x,y)=>x+y.m,0)/5;if(w)a++;if(w>1)g++;if(w>=10)m++;for(const v of new Set(h.map(x=>x.m)))s[PAY.indexOf(v)]++}const T=L**3;return odds={s:s.map(x=>x/T),a:a/T,g:g/T,m:m/T}};
 const premios=()=>{const S=C.S;C.ventana(`<h2 id="dt">Premios</h2><p>Tres iguales en una línea. Apostando ${S.bet} fichas, cada línea paga:</p>
  <div class="pagos">${PAY.map((p,i)=>`<div><canvas data-s="${Dibujos.SLOT[i]}" width="28" height="28"></canvas><span><b>${N(p*S.bet/5)}</b>${Dibujos.SIMBOLO[Dibujos.SLOT[i]][0]}</span></div>`).join('')}</div>
  <p>Levi vale por cualquier símbolo. Se juegan siempre las cinco líneas:</p>
  <div class="lin">${LIN.map((l,i)=>`<svg viewBox="0 0 60 60" aria-hidden="true">${[0,1,2].map(r=>[0,1,2].map(c=>`<rect x="${c*20+1}" y="${r*20+1}" width="18" height="18" fill="${l[c]===r?'#'+LC[i].toString(16):'#3a2c78'}"/>`).join('')).join('')}</svg>`).join('')}</div>
- <p>La máquina devuelve a la larga el 94,4 % de lo apostado, así que la banca siempre acaba ganando. Cada tirada da una chapa, ganes o pierdas.</p>
+ ${(o=>Azar.panel(S,'miau','Probabilidad en cada tirada',[['Que caiga algún premio',Azar.uno(o.a)],['Ganar más de lo apostado',Azar.uno(o.g)],['Diez veces la apuesta o más',Azar.uno(o.m)],...o.s.map((p,i)=>[`Trío de ${i<5?Dibujos.SIMBOLO[Dibujos.SLOT[i]][0].split(',')[0]:Dibujos.SIMBOLO[Dibujos.SLOT[i]][0].toLowerCase()}`,Azar.uno(p)])],'De media, los premios suman el 94,4 % de lo apostado.'))(cuenta())}<p>Cada tirada da una chapa, ganes o pierdas.</p>
  <p>Llevas ${N(S.spins)} tiradas y tu mejor premio es de ${N(S.best)} fichas.</p>`)};
 
 /* ---------- Fotogramas ---------- */

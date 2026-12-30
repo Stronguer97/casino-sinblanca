@@ -28,6 +28,6 @@ def va(e):
         A('fondo').convert('RGB').save(S+'/fondo.webp',quality=86,method=6)
         for n in('maquina','marco'):A(n).save(S+f'/{n}.webp',quality=88,method=6)
     if e in('blackjack','poker'):
-        A('fondo').convert('RGB').save(S+'/fondo.webp',quality=84,method=6);A('mesa').save(S+'/mesa.webp',quality=88,method=6)
+        A('fondo').convert('RGB').save(S+'/fondo.webp',quality=84,method=6);A('mesa').save(S+'/mesa.webp',quality=88,method=6);A('fieltro').save(S+'/fieltro.webp',quality=80,method=6)
     json.dump(M,open(S+'/medidas.json','w'),separators=(',',':'))
 for e in sys.argv[1:] or['entrada','sala','sotano','miau','blackjack','patio','paco','neon','galeria','azotea','vip','poker']:va(e)
