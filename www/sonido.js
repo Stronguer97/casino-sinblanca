@@ -1,10 +1,10 @@
 /* Sonidos hechos al vuelo, sin archivos: un bus con algo de sala y un limitador para que nada sature. */
 window.Sonido=(()=>{
-let ac,bus,sala,ruido;
-const api={si:true,ctx(){montar();return ac}};
+let ac,bus,sala,ruido,nivel=.8;
+const api={si:true,ctx(){montar();return ac},volumen(v){nivel=v;if(bus)bus.gain.value=3.25*v}};
 const montar=(c)=>{if(ac&&!c)return;const A=window.AudioContext||window.webkitAudioContext;ac=c||new A();
  const lim=ac.createDynamicsCompressor();lim.threshold.value=-14;lim.ratio.value=8;lim.attack.value=.002;lim.release.value=.12;
- bus=ac.createGain();bus.gain.value=2.6;bus.connect(lim).connect(ac.destination);
+ bus=ac.createGain();bus.gain.value=3.25*nivel;bus.connect(lim).connect(ac.destination);
  const n=ac.sampleRate*1.1|0,ir=ac.createBuffer(2,n,ac.sampleRate);for(let k=0;k<2;k++){const d=ir.getChannelData(k);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n)**3.2}
  const eco=ac.createConvolver();eco.buffer=ir;sala=ac.createGain();sala.gain.value=.16;sala.connect(eco).connect(bus);
  ruido=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=ruido.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1};
@@ -22,8 +22,28 @@ const S={
  entrar(t){nota(110,t,.22,.45,{f:55});soplo(t+.02,.9,.16,300,2600,{q:.7,a:.35});[523,659,784,1047,1319].forEach((f,i)=>campana(f,t+.1+i*.075,.1,.7));[523,784,1047,1568].forEach(f=>campana(f,t+.62,.06,1.3))},
  aviso(t){campana(784,t,.09,.4);campana(1175,t+.11,.1,.6)},
  miau(t,alto){const f=alto?640:430,q=ac.createOscillator(),b=ac.createBiquadFilter(),c=ac.createBiquadFilter();q.type='sawtooth';q.frequency.setValueAtTime(f*.82,t);q.frequency.linearRampToValueAtTime(f*1.25,t+.12);q.frequency.linearRampToValueAtTime(f*.78,t+.46);b.type='bandpass';b.Q.value=3.5;b.frequency.setValueAtTime(700,t);b.frequency.linearRampToValueAtTime(1900,t+.16);b.frequency.linearRampToValueAtTime(800,t+.46);c.type='lowpass';c.frequency.value=3200;q.connect(b).connect(c).connect(env(t,.4,.06,.42,1));q.start(t);q.stop(t+.7)},
- ronroneo(t){for(let i=0;i<18;i++)soplo(t+i*.042,.03,.55+.2*Math.sin(i/5),170,120,{q:1.5,a:.008,eco:0})}
+ ronroneo(t){for(let i=0;i<18;i++)soplo(t+i*.042,.03,.55+.2*Math.sin(i/5),170,120,{q:1.5,a:.008,eco:0})},
+ // casino
+ paso(t,k){soplo(t,.03,.07,k?520:430,260,{eco:0});nota(k?150:135,t,.035,.05,{f:90,eco:0})},
+ ficha(t,n=0){const f=1900*1.045**Math.min(n,18);for(const[d,v]of[[0,1],[.021,.5]]){nota(f,t+d,.05,.13*v,{w:'triangle',f:f*.86});nota(f*1.52,t+d,.03,.07*v);soplo(t+d,.012,.12*v,5200,3800)}},
+ cascada(t,n=10){for(let i=0;i<n;i++)S.ficha(t+i*.045+Math.random()*.02,i*.9)},
+ monedas(t,n=8){for(let i=0;i<n;i++)campana(1800+Math.random()*1500,t+i*.05+Math.random()*.03,.035,.16)},
+ pasada(t){soplo(t,.2,.24,900,4200,{q:2,a:.05,eco:0})},
+ datafono(t){nota(1046,t,.09,.12,{w:'square'});nota(1046,t+.14,.09,.12,{w:'square'});nota(1568,t+.28,.2,.12,{w:'square'})},
+ impresora(t){for(let i=0;i<16;i++)soplo(t+i*.05,.03,.13,i%2?2600:2100,1700,{q:5,eco:0})},
+ caja(t){nota(180,t,.08,.3,{f:90,eco:0});soplo(t,.05,.2,3000,1500);campana(2093,t+.06,.13,.9);campana(2637,t+.06,.09,.9)},
+ prenda(t){soplo(t,.12,.16,700,2400,{a:.03});[784,988,1319].forEach((f,i)=>campana(f,t+.06+i*.055,.07,.35))},
+ no(t){nota(196,t,.1,.16,{w:'triangle',f:180});nota(156,t+.11,.16,.16,{w:'triangle',f:140})},
+ marimba(t,f=523){nota(f,t,.22,.16);nota(f*4,t,.05,.045)},
+ // tragaperras
+ palanca(t){soplo(t,.09,.2,500,1400,{eco:0});nota(90,t+.09,.12,.34,{f:55});for(let i=0;i<4;i++)soplo(t+i*.024,.01,.16,2400,1800,{eco:0})},
+ tic(t,i=0){nota(420+i*70,t,.018,.05,{w:'triangle',eco:0});soplo(t,.008,.045,3400,2600,{eco:0})},
+ parada(t,i=0){nota(130+i*14,t,.13,.5,{f:62,eco:0});soplo(t,.03,.2,1900,700);campana([523,659,784][i],t+.01,.07,.3)},
+ latido(t){nota(72,t,.13,.4,{f:46,eco:0});nota(66,t+.17,.13,.3,{f:42,eco:0})},
+ nada(t){nota(330,t,.09,.07,{w:'triangle'});nota(277,t+.09,.14,.07,{w:'triangle'})},
+ cuenta(t,k=0){campana(660*2**(k*1.5),t,.06,.12)},
+ premio(t,n=1){const a=[[659,784],[523,659,784,1047],[523,659,784,1047,1319,1568],[523,659,784,1047,1319,1568,2093,1568,2093]][n];a.forEach((f,i)=>{campana(f,t+i*.085,.1,.5);if(n>1)nota(f/2,t+i*.085,.16,.05,{w:'square'})});if(n>1){const e=t+a.length*.085;[523,659,784,1047].forEach(f=>campana(f,e,.055,1.6));soplo(t,.9,.08,600,5000,{a:.5})}if(n>2)S.monedas(t+.5,26)}
 };
-for(const k in S)api[k]=(x,espera=0)=>{if(!api.si)return;try{montar();const va=()=>S[k](ac.currentTime+.005+espera,x);if(ac.state==='running')va();else ac.resume().then(()=>{if(k!=='bombilla'&&k!=='encender')va()})}catch{}};
+for(const k in S)api[k]=(x,espera=0)=>{if(!api.si)return;try{montar();const va=()=>S[k](ac.currentTime+.005+espera,x);if(ac.state==='running')va();else ac.resume().then(()=>{if(!['bombilla','encender','paso','tic'].includes(k))va()})}catch{}};
 api.prueba=(c)=>{montar(c);return S};
 return api})();
