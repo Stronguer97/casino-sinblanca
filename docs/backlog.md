@@ -3,7 +3,7 @@
 Aprobadas por Gabriel el 30-12-2026. La esencia: que hacer cualquier cosa sea satisfactorio.
 
 0. **APK instalable y que se actualiza sola.** Hecha: el botón Actualizar está confirmado con la 0.1.3.
-1. **Entrada** (en curso). Fachada animada, botón Entrar, actualizaciones con historial de novedades, estilo y sonidos básicos nuevos. Al entrar sigue la tragaperras actual. Se enseña una imagen antes de montarla.
+1. **Entrada** (montada, falta probarla en el móvil). Fachada animada, botón Entrar, actualizaciones con historial de novedades, estilo y sonidos básicos nuevos. Al entrar sigue la tragaperras actual.
 2. **Sala y recepción.** Todos los juegos a la vista, fichas comunes que se compran solo en recepción, más opciones de tarjeta y música. El saldo guardado se convierte en fichas. Las chapas se empiezan a acumular aquí.
 3. **Tragaperras de gatos** rehecha.
 4. **Blackjack**

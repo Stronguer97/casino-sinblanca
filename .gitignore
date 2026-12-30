@@ -4,3 +4,5 @@ node_modules/
 *.p12
 *.apk
 .DS_Store
+
+arte/node_modules

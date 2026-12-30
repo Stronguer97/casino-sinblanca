@@ -3,7 +3,7 @@ name: Generar APK
 on:
   push:
     branches: [main]
-    paths-ignore: ["**.md"]
+    paths-ignore: ["**.md", "arte/**"]
   workflow_dispatch:
 
 permissions:
@@ -55,5 +55,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cp android/app/build/outputs/apk/release/app-release.apk casino-sinblanca.apk
-          git log -1 --pretty=%B > notas.txt
+          # Las novedades son el mensaje del commit, sin las líneas técnicas del final
+          git log -1 --pretty=%B | sed -E '/^(Co-Authored-By|Claude-Session|Signed-off-by):/Id; 1s/ \(#[0-9]+\)$//' > notas.txt
           gh release create "v$APP_VERSION" casino-sinblanca.apk --title "Casino Sinblanca $APP_VERSION" --notes-file notas.txt --target "$GITHUB_SHA"

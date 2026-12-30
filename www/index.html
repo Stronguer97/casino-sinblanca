@@ -4,6 +4,7 @@
 <title>Casino Sinblanca</title>
 <meta name="claude:search" content="Juego de tragaperras gratis y sin dinero real, con tres rodillos y cinco líneas. Se apuesta con moneda inventada, se tira de una palanca con forma de cola de gato y hay un cajero de broma para ingresar dinero falso, con una tarjeta de mentira que se personaliza. La máquina es un gato naranja; también tiene un tema de bar clásico con frutas. Slot machine, casino de mentira.">
 <link href="fonts.css" rel="stylesheet">
+<link href="entrada.css" rel="stylesheet">
 <style>
 :root{--bg:#0d4b54;--bg2:#0a3a42;--cab:#f28a35;--cab2:#c9631b;--cell:#fff5e1;--ink:#33201a;--hot:#d9205c;--hot2:#98103b;--pale:#ffe9c7;
 --st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--c:clamp(58px,min((100vw - 124px)/3,(100vh - 400px - var(--st) - var(--sb))/3),118px)}
@@ -25,7 +26,14 @@ h1{font-size:clamp(20px,5.6vw,30px)}
 #dep>*{flex:none}#dep>span{display:grid;text-align:left;line-height:1.05}#dep .cur{font-size:13px;font-weight:700}#dep .d{font-size:21px}#dep b{background:var(--hot);color:#fff;border-radius:22px;padding:7px 13px;font-weight:800}
 #dep.poor b{animation:beat .7s infinite alternate}@keyframes beat{to{transform:scale(1.1)}}
 </style>
-<div id="app">
+<section id="entrada" aria-label="Entrada del casino">
+<div id="fachada" aria-hidden="true"></div>
+<h1 class="oculto">Casino Sinblanca</h1>
+<button id="eSnd" class="px chico" aria-label="Sonido" aria-pressed="true"></button>
+<div id="puerta"><button id="eIn" class="px oro">Entrar</button>
+<div class="dos"><button id="eNew" class="px">Novedades</button><button id="eUp" class="px" hidden><i></i><span role="status">Buscando…</span></button></div></div>
+</section>
+<div id="app" inert>
 <header><h1>Casino Sinblanca</h1><button id="dep" aria-label="Saldo. Abrir la caja"><span><span id="bal" class="d n">200</span><span class="cur">sardinas</span></span><b>Ingresar</b></button></header>
 <style>
 #stage{flex:1;display:grid;place-items:center;padding-right:30px}
@@ -73,7 +81,7 @@ nav{display:flex;gap:4px;justify-content:center;flex-wrap:wrap}nav button{paddin
 </style>
 <div class="ctl"><div class="bet"><button id="less" aria-label="Bajar apuesta">−</button><div><small>Apuesta</small><span id="bet" class="d n">10</span></div><button id="more" aria-label="Subir apuesta">+</button></div><button id="go" class="d">Girar</button></div>
 <p id="real">Con dinero real llevarías <b class="n" id="net">0,00 €</b></p>
-<nav><button id="bPay">Premios</button><button id="bTheme">Tema</button><button id="bSnd" aria-pressed="true">Sonido: sí</button><button id="bUp" hidden>Actualizar</button></nav>
+<nav><button id="bPay">Premios</button><button id="bTheme">Tema</button><button id="bSnd" aria-pressed="true">Sonido: sí</button><button id="bOut">Salir</button></nav>
 </div>
 <style>
 dialog{width:min(440px,calc(100vw - 24px));max-height:calc(100% - 24px - var(--st) - var(--sb));border:0;border-radius:26px;padding:20px;background:var(--cell);color:var(--ink);color-scheme:light;overflow:auto}
@@ -98,6 +106,7 @@ dialog h2{font-size:28px;margin-bottom:6px}dialog p{margin:0 0 12px}
 </style>
 <dialog id="dlg" aria-labelledby="dt"></dialog>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
+<script src="pixi.min.js"></script><script src="sonido.js"></script><script src="entrada.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),root=document.documentElement,calm=matchMedia('(prefers-reduced-motion:reduce)');
@@ -172,7 +181,7 @@ const strips=[...document.querySelectorAll('.strip')],T=()=>TH[S.t];
 const put=i=>{strips[i].style.transform=`translateY(${-mod(pos[i],L)/(2*L)*100}%)`};
 
 /* ---------- Sonido ---------- */
-let ac;const tone=(f,at=0,d=.12,ty='triangle',v=.16)=>{if(!S.snd)return;try{ac=ac||new(window.AudioContext||webkitAudioContext)();if(ac.state==='suspended')ac.resume();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.type=ty;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.02)}catch{}};
+const tone=(f,at=0,d=.12,ty='triangle',v=.16)=>{if(!S.snd)return;try{const ac=Sonido.ctx();if(ac.state==='suspended')ac.resume();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.type=ty;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.02)}catch{}};
 const tune=a=>a.forEach((f,i)=>tone(f,i*.09,.2));
 const buzz=p=>{try{navigator.vibrate?.(p)}catch{}};
 
@@ -252,23 +261,45 @@ const themes=()=>{open(`<h2 id="dt">Tema</h2><p>Cambia el aspecto. El saldo y lo
 const step=d=>{if(busy)return;S.bet=BETS[Math.max(0,Math.min(BETS.length-1,BETS.indexOf(S.bet)+d))];tone(d>0?620:480,0,.06);save();paint()};
 $('go').onclick=spin;$('lever').onclick=spin;$('less').onclick=()=>step(-1);$('more').onclick=()=>step(1);
 $('dep').onclick=()=>busy||cash();$('bPay').onclick=()=>pays();$('bTheme').onclick=()=>busy||themes();
-const snd=()=>{$('bSnd').textContent='Sonido: '+(S.snd?'sí':'no');$('bSnd').setAttribute('aria-pressed',S.snd)};
-$('bSnd').onclick=()=>{S.snd=!S.snd;save();snd();tone(660)};
-addEventListener('keydown',e=>{if(D.open||e.repeat)return;if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();spin()}});
+const snd=()=>{Sonido.si=S.snd;$('eSnd').innerHTML=altavoz(S.snd);$('eSnd').setAttribute('aria-pressed',S.snd);$('bSnd').textContent='Sonido: '+(S.snd?'sí':'no');$('bSnd').setAttribute('aria-pressed',S.snd)};
+$('bSnd').onclick=$('eSnd').onclick=()=>{S.snd=!S.snd;save();snd();Sonido.toque()};
+addEventListener('keydown',e=>{if(D.open||e.repeat||root.dataset.v!=='sala')return;if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();spin()}});
 
-/* ---------- Actualizar (solo dentro de la app de Android) ---------- */
-const REPO='Stronguer97/casino-sinblanca',cap=window.Capacitor,app=cap?.Plugins?.App,upd=cap?.Plugins?.Updater;
-let mine={build:0,version:''},fresh=null;
-const look=async()=>{const q=await fetch(`https://api.github.com/repos/${REPO}/releases/latest`,{cache:'no-store'});if(!q.ok)throw Error(q.status===404?'none':'http');
- const j=await q.json(),f=j.assets.find(a=>a.name.endsWith('.apk'));if(!f)throw Error('none');
- return{build:+j.tag_name.split('.').pop(),tag:j.tag_name.replace(/^v/,''),url:f.browser_download_url,mb:f.size/1048576,notes:j.body||''}};
-const badge=()=>{$('bUp').textContent=fresh?'¡Nueva!':'Actualizar';$('bUp').classList.toggle('new',!!fresh)};
+/* ---------- Entrada ---------- */
+const altavoz=on=>`<svg viewBox="0 0 12 12" width="28" height="28" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M1 4h2v4H1zM3 3h1v6H3zM4 2h1v8H4zM5 1h1v10H5z${on?'M7 4h1v4H7zM9 2h1v1H9zM10 3h1v6h-1zM9 9h1v1H9z':'M7 4h1v1H7zM8 5h1v1H8zM9 6h1v1H9zM10 7h1v1h-1zM10 4h1v1h-1zM9 5h1v1H9zM8 6h1v1H8zM7 7h1v1H7z'}"/></svg>`;
+let cruzando=false;
+const vista=v=>{root.dataset.v=v;const f=v==='entrada';$('app').inert=f;$('entrada').inert=!f;if(f)Entrada.mostrar();else Entrada.parar()};
+const entrar=async()=>{if(cruzando||D.open)return;cruzando=true;root.dataset.cruza=1;Sonido.entrar();buzz([20,40,60]);await Entrada.cruzar();vista('sala');delete root.dataset.cruza;cruzando=false};
+const salir=()=>{if(busy||cruzando)return;Sonido.cerrar();vista('entrada')};
+$('eIn').onclick=entrar;$('bOut').onclick=salir;
+D.addEventListener('close',()=>{if(root.dataset.v==='entrada')Sonido.cerrar()});
+
+/* ---------- Novedades y actualizaciones ---------- */
+const REPO='Stronguer97/casino-sinblanca',cap=window.Capacitor,app=cap?.Plugins?.App,upd=cap?.Plugins?.Updater,HIST='sinblanca-novedades';
+let mine={build:0,version:''},fresh=null,hist=[];
+try{const h=JSON.parse(localStorage.getItem(HIST));if(Array.isArray(h))hist=h}catch{}
+// Las notas vienen del mensaje del commit: se quitan las líneas técnicas del final
+const limpia=t=>t.replace(/\r/g,'').split('\n').filter(l=>!/^(co-authored-by|claude-session|signed-off-by):/i.test(l.trim())).join('\n').replace(/^(.*) \(#\d+\)$/m,'$1').trim();
+/* Historial de versiones publicadas, de la más nueva a la más antigua. Se guarda para verlo sin conexión. */
+const look=async()=>{const q=await fetch(`https://api.github.com/repos/${REPO}/releases?per_page=50`,{cache:'no-store',signal:AbortSignal.timeout(12000)});if(!q.ok)throw Error('http');
+ hist=(await q.json()).filter(j=>!j.draft&&!j.prerelease).map(j=>{const f=j.assets.find(a=>a.name.endsWith('.apk'));return f&&{build:+j.tag_name.split('.').pop(),tag:j.tag_name.replace(/^v/,''),fecha:j.published_at,url:f.browser_download_url,mb:f.size/1048576,notes:limpia(j.body||'')}}).filter(Boolean).sort((a,b)=>b.build-a.build);
+ if(!hist.length)throw Error('none');try{localStorage.setItem(HIST,JSON.stringify(hist))}catch{}return hist[0]};
+const badge=(t,c='')=>{$('eUp').className='px '+c;$('eUp').querySelector('span').textContent=t};
+const estado=()=>fresh?badge('¡Actualizar!','nueva'):badge('Al día','bien');
 const note=(h,t,b='')=>open(`<h2 id="dt">${h}</h2><p>${t}</p>${b}`);
+const lista=()=>hist.map(v=>`<li${v.build===mine.build?' class="mia"':''}><div><b>${esc(v.tag)}</b><time>${new Date(v.fecha).toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'})}</time>${v.build===mine.build?'<em>La tuya</em>':mine.build&&v.build>mine.build?'<em class="n2">Nueva</em>':''}</div><p class="notes">${esc(v.notes||'Mejoras y arreglos')}</p></li>`).join('');
+async function novedades(){const me=++job,pinta=(aviso='')=>{if(me!==job)return;note('Novedades',aviso,`<ol class="hist">${lista()}</ol>`);if(!aviso)D.querySelector('h2+p').remove()};
+ S.visto=mine.build;save();punto();
+ if(hist.length)pinta();else note('Novedades','Buscando el historial…');const abierto=job;
+ try{const antes=JSON.stringify(hist);await look();if(abierto===job&&(JSON.stringify(hist)!==antes||!D.querySelector('.hist')))pinta();fresh=mine.build&&hist[0].build>mine.build?hist[0]:null;if(mine.build)estado()}
+ catch{if(abierto!==job)return;if(hist.length)pinta('Sin conexión: esto es lo último que se guardó.');else{note('Novedades','No he podido conectar. El juego funciona igual sin conexión; prueba más tarde.','<button class="big d" id="again">Reintentar</button>');$('again').onclick=novedades}}}
+const punto=()=>$('eNew').classList.toggle('punto',mine.build>0&&S.visto!==mine.build);
 async function update(){const me=++job;note('Actualizar','Buscando una versión nueva…');
  let v;try{v=await look()}catch(e){if(me===job)note('Actualizar',e.message==='none'?'Todavía no hay ninguna versión publicada.':'No he podido conectar. El juego sigue funcionando sin conexión; prueba más tarde.','<button class="big d" id="again">Reintentar</button>'),$('again').onclick=update;return}
- fresh=v.build>mine.build?v:null;badge();if(me!==job)return;
- if(!fresh)return note('Estás al día',`Tienes la última versión, la ${esc(mine.version)}.`,'<button class="big d" data-x>A jugar</button>');
- note('Hay versión nueva',`Tienes la ${esc(mine.version)} y está disponible la ${esc(v.tag)} (${v.mb.toLocaleString('es-ES',{maximumFractionDigits:1})} MB). Tu saldo y tu tarjeta se conservan.`,`<p class="notes">${esc(v.notes.slice(0,600))}</p><button class="big d" id="getup">Descargar e instalar</button>`);
+ fresh=v.build>mine.build?v:null;estado();if(me!==job)return;
+ if(!fresh)return note('Estás al día',`Tienes la última versión, la ${esc(mine.version)}.`,'<button class="big d" data-x>Vale</button>');
+ Sonido.aviso();const pend=hist.filter(h=>h.build>mine.build);
+ note('Hay versión nueva',`Tienes la ${esc(mine.version)} y está disponible la ${esc(v.tag)} (${v.mb.toLocaleString('es-ES',{maximumFractionDigits:1})} MB). Tu saldo y tu tarjeta se conservan.`,`<p class="notes">${esc(pend.map(h=>h.notes).filter(Boolean).join('\n\n').slice(0,900))}</p><button class="big d" id="getup">Descargar e instalar</button>`);
  $('getup').onclick=()=>grab(v)}
 async function grab(v){
  if(!(await upd.canInstall()).ok){note('Falta un permiso','Android necesita que autorices a Casino Sinblanca a instalar sus actualizaciones. Activa el interruptor, vuelve aquí y pulsa Continuar. Solo hay que hacerlo una vez.','<button class="big d" id="perm">Abrir ajustes</button><button class="ghost" id="cont">Continuar</button>');
@@ -276,13 +307,14 @@ async function grab(v){
  note('Descargando','No cierres la app.','<div class="wait"><div id="ws" class="n" role="status">0 %</div><div class="bar"><i id="wb"></i></div></div>');
  try{await upd.install({url:v.url});note('Descarga lista','Confirma la instalación en la ventana de Android.','<button class="big d" id="again">Volver a intentarlo</button>');$('again').onclick=()=>grab(v)}
  catch{note('No se ha podido descargar','Comprueba la conexión y vuelve a probar. Tu partida está intacta.','<button class="big d" id="again">Reintentar</button>');$('again').onclick=()=>grab(v)}}
+$('eNew').onclick=()=>{Sonido.toque();novedades()};$('eUp').onclick=()=>{Sonido.toque();update()};
 if(cap?.isNativePlatform?.()&&app&&upd){
- $('bUp').hidden=false;$('bUp').onclick=()=>busy||update();
+ $('eUp').hidden=false;badge('Buscando…');
  upd.addListener('progress',e=>{const w=$('ws'),b=$('wb');if(w&&b){w.textContent=e.percent+' %';b.style.width=e.percent+'%'}});
- app.addListener('backButton',()=>D.open?D.close():app.minimizeApp());
- app.getInfo().then(async i=>{mine={build:+i.build,version:i.version};const v=await look();if(v.build>mine.build){fresh=v;badge()}}).catch(()=>{});
+ app.addListener('backButton',()=>D.open?D.close():root.dataset.v==='sala'?salir():app.minimizeApp());
+ app.getInfo().then(async i=>{mine={build:+i.build,version:i.version};punto();try{const v=await look();if(v.build>mine.build)fresh=v;estado()}catch{badge('Sin conexión')}}).catch(()=>badge('Actualizar'));
 }
-const start=d=>{load(d);if(!BETS.includes(S.bet))S.bet=10;pos=[...S.pos];theme();paint();net();snd()};
+const start=d=>{load(d);if(!BETS.includes(S.bet))S.bet=10;pos=[...S.pos];theme();paint();net();snd();punto();root.dataset.v='entrada';$('entrada').inert=false;Entrada.montar($('fachada')).then(()=>{if(root.dataset.v==='entrada')Entrada.mostrar();root.dataset.lista=1})};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
 if(hot?.ready)hot.ready(start);else start(hot?.data??{});
 }
