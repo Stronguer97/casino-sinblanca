@@ -3,13 +3,13 @@
 Aprobadas por Gabriel el 30-12-2026. La esencia: que hacer cualquier cosa sea satisfactorio.
 
 0. **APK instalable y que se actualiza sola.** Hecha: el botón Actualizar está confirmado con la 0.1.3.
-1. **Entrada** (montada, falta probarla en el móvil). Fachada animada, botón Entrar, actualizaciones con historial de novedades, estilo y sonidos básicos nuevos. Al entrar sigue la tragaperras actual.
-2. **Sala y recepción.** Todos los juegos a la vista, fichas comunes que se compran solo en recepción, más opciones de tarjeta y música. El saldo guardado se convierte en fichas. Las chapas se empiezan a acumular aquí.
-3. **Tragaperras de gatos** rehecha.
+1. **Entrada.** Hecha: Gabriel la probó en el móvil con la 0.1.4.
+2. **Sala y recepción** (publicada, falta probarla en el móvil). La sala es un mapa por el que anda tu gato, tocando un sitio o arrastrando el dedo. Fichas solo en recepción, tarjeta a fondo, música, ajustes y chapas. Incluye el vestidor: elegir gato y ropa pagada con chapas, adelantado de la etapa 7.
+3. **Tragaperras de gatos** rehecha (publicada, falta probarla en el móvil).
 4. **Blackjack**
 5. **Ruleta**
-6. **Bar Paco y tragaperras de neón.** Bar Paco pasa a ser una máquina propia. La de neón lleva tiradas gratis.
-7. **Tienda de cosméticos**, que se paga con chapas
+6. **Bar Paco y tragaperras de neón.** Bar Paco vuelve como máquina propia (el tema antiguo se quitó en la etapa 3; sus dibujos están en el historial de git). La de neón lleva tiradas gratis.
+7. **Más cosméticos**: dorsos de cartas, fichas y tapetes. La ropa del gato ya está en el vestidor
 8. **Rasca y gana, y después póker** contra los gatos, cada uno con su forma de jugar
 
 No se empieza una etapa sin cerrar la anterior. Las ideas nuevas se apuntan debajo.
@@ -20,6 +20,8 @@ No se empieza una etapa sin cerrar la anterior. Las ideas nuevas se apuntan deba
 - Los gatos son el personal: Lumiere en recepción, Levi de crupier y Nami en la ruleta.
 - El dinero ficticio no se agota. El recibo lleva la cuenta de lo "gastado".
 - Dos monedas: fichas (se compran en recepción) y chapas (se ganan por jugar, ganes o pierdas, y no se compran).
+- La sala no es una imagen fija: el mapa se amplía poco a poco. Los juegos sin abrir ya tienen su sitio y dicen "próximamente".
+- Cada tirada da una chapa. Si eliges un gato del personal, Isa le cubre el turno.
 - Música: jazz suave de salón, con volumen aparte de los efectos.
 - Audio de terceros: solo con licencia clara. Los efectos de casino de Kenney son CC0.
 - PixiJS para luces, partículas y animación, guardado dentro de la app para que funcione sin conexión.
