@@ -46,6 +46,8 @@ const ROPA={
  gangster:{t:'cab',n:'Sombrero de gánster',p:120,sot:1,f(v,y){R(X-13,y,27,3,'#4a4668');R(X-13,y,27,1,'#8a86a8');P([[X-8,y],[X-7,y-8],[X-2,y-6],[X+3,y-8],[X+9,y]],'#5a5680');R(X-8,y-3,17,3,'#120a28')}},
  bigote:{t:'cara',n:'Bigotazo',p:70,sot:1,f(v,y){if(v==='e')return;const x=v==='d'?32:X;if(v==='f'){P([[x,y+14],[x-9,y+18],[x-10,y+14],[x-6,y+15]],'#3a1a10');P([[x,y+14],[x+9,y+18],[x+10,y+14],[x+6,y+15]],'#3a1a10');R(x-4,y+14,9,3,'#3a1a10')}else{R(x-6,y+14,8,3,'#3a1a10');R(x-8,y+13,3,2,'#3a1a10')}}},
  gabardina:{t:'cue2',n:'Gabardina',p:150,sot:1,f(v,y){for(let j=0;j<14;j++){const w=8+(j>8?1:0);R(X-w,y+21+j,w*2+1,1,'#b08a58')}R(X-8,y+28,17,2,'#6a4a2a');if(v==='f'){R(X,y+22,1,13,'#7a5a38');P([[X-7,y+20],[X,y+20],[X-3,y+27]],'#d0aa78');P([[X+7,y+20],[X,y+20],[X+3,y+27]],'#d0aa78');px(X-3,y+31,'#5a3a20');px(X+3,y+31,'#5a3a20')}if(v==='d')P([[23,y+20],[31,y+20],[28,y+27]],'#d0aa78')}},
+ navidad:{t:'cab',n:'Gorro de Navidad',p:0,don:1,f(v,y){P([[X-10,y+2],[X+10,y+2],[X+(v==='d'?-7:8),y-11]],'#e02b4c');P([[X+2,y-6],[X+10,y-9],[X+13,y-2],[X+8,y-3]],'#b81c3c');E(X+12,y-1,2.5,2.5,'#fff');R(X-11,y+1,22,4,'#fff');R(X-11,y+4,22,1,'#cdd4f0')}},
+ bruja:{t:'cab',n:'Sombrero de bruja',p:0,don:1,f(v,y){R(X-15,y+1,31,3,'#3a1a70');R(X-13,y,27,1,'#6a3ab0');P([[X-8,y+1],[X+9,y+1],[X+5,y-9],[X+10,y-13]],'#4a2490');R(X-8,y-2,16,3,'#ff8a2a');R(X-2,y-3,5,5,'#ffd23f');R(X-1,y-2,3,3,'#4a2490')}},
  queso:{t:'ras',n:'Trocitos de queso',p:60,sot:1,c:['#ffd23f']},
  huellas:{t:'ras',n:'Huellas',p:40,c:['#ff9ac0']},corazon:{t:'ras',n:'Corazones',p:60,c:['#ff3b6c']},chispas:{t:'ras',n:'Chispas',p:70,c:['#ffd23f','#fff','#ff8fb4']},notas:{t:'ras',n:'Notas de jazz',p:80,c:['#4fe3ec','#c89aff']},monedas:{t:'ras',n:'Monedas',p:150,c:['#ffd23f']}
 };

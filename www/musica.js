@@ -57,7 +57,7 @@ rumba:{bpm:112,s:.5,toca(k,t){const c=de(k,8,ANDA),q=k%8;
  if([0,2,3,5,6].includes(q))[...c.v,c.r+12].forEach((n,i)=>voz(mt(n+24),t+(q%2?3-i:i)*.011,N*.5,.045,'triangle',.003));
  if(k%32===0)nuevaFrase();if(frase.includes(k%16)){baila();const f=nota(c,36);voz(mt(f),t,.4,.075,'triangle',.003);if(Math.random()<.35){voz(mt(f+1),t+N*.17,.12,.05,'triangle',.003);voz(mt(f),t+N*.33,.25,.05,'triangle',.003)}}}}};
 const bucle=()=>{if(ac.state!=='running')return;if(sig<ac.currentTime)sig=ac.currentTime+.08;while(sig<ac.currentTime+.45){const e=ESTILO[estilo];e.toca(paso,sig);sig+=N*(paso%2?1-e.s:e.s);paso++}};
-const ajusta=()=>{if(!ac)return;const v=quiere&&Sonido.si&&vol>0;bus.gain.setTargetAtTime(v?vol*1.7*baja*(sitio==='entrada'?.55:sitio==='sueno'?.5:1):0,ac.currentTime,.25);filtro.frequency.setTargetAtTime(sitio==='entrada'?480:sitio==='sueno'?700:sitio==='sotano'?1300:sitio==='miau'?3600:sitio==='patio'?4600:6500,ac.currentTime,.35);
+const ajusta=()=>{if(!ac)return;const v=quiere&&Sonido.si&&vol>0;bus.gain.setTargetAtTime(v?vol*1.7*baja*(sitio==='entrada'?.55:sitio==='sueno'?.5:1):0,ac.currentTime,.25);filtro.frequency.setTargetAtTime(sitio==='entrada'?480:sitio==='sueno'?700:sitio==='sotano'?1300:sitio==='miau'?3600:sitio==='patio'?4600:sitio==='piso'?2100:sitio==='azotea'?5200:6500,ac.currentTime,.35);
  if(v&&!reloj)reloj=setInterval(bucle,120);if(!v&&reloj){clearInterval(reloj);reloj=0}};
 // El navegador solo deja sonar tras el primer toque. En segundo plano se calla todo.
 const despierta=()=>{if(!quiere||document.hidden)return;try{montar();if(ac.state!=='running')ac.resume().then(ajusta).catch(()=>{});ajusta()}catch{}};

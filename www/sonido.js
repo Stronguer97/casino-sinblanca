@@ -48,6 +48,8 @@ const S={
  raton(t){for(const[d,f]of[[0,2300],[.09,2700],[.17,2400]])nota(f,t+d,.06,.07,{f:f*1.25})},
  rumor(t){nota(48,t,1.5,.4,{w:'triangle',f:38,a:.3,eco:0});for(let i=0;i<14;i++)soplo(t+i*.1,.09,.2,300+Math.random()*200,160,{eco:0});[392,466,587,784].forEach((f,i)=>campana(f,t+1.3+i*.12,.08,.9))},
  golpe(t){nota(95,t,.16,.45,{f:48,eco:0});soplo(t,.08,.28,1500,400);nota(620,t+.01,.12,.05,{w:'square',f:480})},
+ campanilla(t){campana(988,t,.1,.6);campana(784,t+.16,.1,.8)},
+ cristal(t){for(let i=0;i<9;i++)campana(2300+Math.random()*2600,t+i*.022+Math.random()*.02,.05,.14);soplo(t,.12,.3,6000,3000)},
  sueno(t){[523,587,698,784,1047].forEach((f,i)=>campana(f*(1+Math.random()*.01),t+i*.22,.05,1.8))},
  // tragaperras
  palanca(t){soplo(t,.09,.2,500,1400,{eco:0});nota(90,t+.09,.12,.34,{f:55});for(let i=0;i<4;i++)soplo(t+i*.024,.01,.16,2400,1800,{eco:0})},
