@@ -22,7 +22,7 @@ const carga=d=>{let g={};try{g=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}c
  if(S.est.dia!==hoy()){const ayer=new Date(Date.now()-864e5).toLocaleDateString('sv');S.est.seguidos=S.est.dia===ayer?S.est.seguidos+1:1;S.est.dias++;S.est.dia=hoy()}if(!Miau.BETS.includes(S.bet))S.bet=10;if(!Array.isArray(S.tiene))S.tiene=[];Banco.carga(api,g.bal!==undefined);Cuidar.carga(api)};
 
 // Cada jugada de cualquier juego pasa por aquí
-const JUEGO={miau:'Miau'};
+const JUEGO={miau:'Miau',blackjack:'Blackjack',ruleta:'Ruleta'},JUEGOS={miau:Miau,blackjack:Blackjack,ruleta:Ruleta};
 const anota=(j,ap,ga)=>{const e=S.est,q=e.juegos[j]??={n:0,ap:0,ga:0};q.n++;q.ap+=ap;q.ga+=ga;if(ga>ap){e.racha++;e.seca=0;e.mejor=Math.max(e.mejor,e.racha)}else{e.racha=0;e.seca++;e.peor=Math.max(e.peor,e.seca)}
  if(ga>ap){e.top.push({j,w:ga,x:+(ga/ap).toFixed(1),f:hoy()});e.top.sort((a,b)=>b.w-a.w);e.top.length=Math.min(3,e.top.length)}};
 
@@ -146,12 +146,12 @@ const confirma=j=>{const p=j.partida;ventana(`<h2 id="dt">¿Recuperar esta?</h2>
  $('cNo').onclick=()=>copia();$('cSi').onclick=()=>{try{localStorage.setItem(KEY+'-antes',JSON.stringify(S));localStorage.setItem(KEY,JSON.stringify(p))}catch{return copia('No queda sitio en el móvil. Tu partida no ha cambiado.')}recarga=true;location.reload()}};
 
 /* ---------- Sala ---------- */
-const PRONTO={bar:['Bar Paco','La máquina del bar de toda la vida, con sus frutas y sus campanas. Paco ha ido a por cambio.'],neon:['Neón','Una tragaperras con tiradas gratis. Están enchufando los tubos.'],blackjack:['Blackjack','Será el próximo juego en abrir. El crupier está barajando.'],ruleta:['Ruleta','Están buscando la bola. La última vez la tenía Nami debajo del sofá.'],obras:['Sala en obras','El casino va a crecer por aquí. Vuelve en otra versión.']};
-const abre=l=>{if(D.open||cruzando)return;esconde();const f={miau:()=>vista('miau'),recepcion:()=>{Sonido.toque();recepcion()},vestidor:()=>{Sonido.toque();vestidor()},calle:salir,barra(){Sonido.toque();Cuidar.barra()},cajero(){Sonido.datafono();Banco.abre()},subir:()=>pasa('sala',0,15,'f'),trampilla:()=>pasa('sotano',-4.4,2.7,'f'),rota:golpear,puesto,barriles(){Sonido.golpe();globo(elige(['Suena a lleno. Huele a sardina.','Pone «Cosecha del 82». No pone de qué.','Algo ha maullado ahí dentro. O ha sido tu tripa.']),Sala.yoDonde)},cajas(){Sonido.impresora();globo(elige(['Bigotes postizos. Cajas y cajas.','Un manual: «Cómo parecer un humano».','Facturas a nombre de un ratón.']),Sala.yoDonde)},
+const PRONTO={bar:['Bar Paco','La máquina del bar de toda la vida, con sus frutas y sus campanas. Paco ha ido a por cambio.'],neon:['Neón','Una tragaperras con tiradas gratis. Están enchufando los tubos.'],obras:['Sala en obras','El casino va a crecer por aquí. Vuelve en otra versión.']};
+const abre=l=>{if(D.open||cruzando)return;esconde();const f={recepcion:()=>{Sonido.toque();recepcion()},vestidor:()=>{Sonido.toque();vestidor()},calle:salir,barra(){Sonido.toque();Cuidar.barra()},cajero(){Sonido.datafono();Banco.abre()},subir:()=>pasa('sala',0,15,'f'),trampilla:()=>pasa('sotano',-4.4,2.7,'f'),rota:golpear,puesto,barriles(){Sonido.golpe();globo(elige(['Suena a lleno. Huele a sardina.','Pone «Cosecha del 82». No pone de qué.','Algo ha maullado ahí dentro. O ha sido tu tripa.']),Sala.yoDonde)},cajas(){Sonido.impresora();globo(elige(['Bigotes postizos. Cajas y cajas.','Un manual: «Cómo parecer un humano».','Facturas a nombre de un ratón.']),Sala.yoDonde)},
  suerte(){const s=S.sec,T=Date.now();s.caricias=T-(suerteT||0)<6000?s.caricias+1:1;suerteT=T;if(!s.sotano&&s.caricias>=7){s.sotano=true;guarda();Sonido.rumor();vibrar([30,60,30,60,30,60,400]);Sala.secreto();globo('…y siete. Pasa, pasa. No se lo digas a nadie.',()=>Sala._pantalla(0,11.9,3.9));return}
   if(!s.sotano&&s.caricias>=3){Sonido.miau(0);Sonido.parada(s.caricias%3);vibrar(25);Sala.festeja();globo(['¿Has oído un clic?','Otro clic. Viene de abajo.','El suelo ha temblado un poco.','Una más. Por favor, una más.'][s.caricias-3],()=>Sala._pantalla(0,11.9,3.9));return}
   Sonido.miau(0);Sonido.ronroneo(0,.4);Sala.festeja();globo(elige(['Hoy es buen día para una siesta.','La suerte es un ratón: si la persigues, corre.','Quien no tiene blanca, tiene gato.','Una pata levantada vale más que mil fichas.','El siete te mira. Disimula.']),()=>Sala._pantalla(0,11.9,3.9))}}[l.id];
- if(f)return f();const[t,x]=PRONTO[l.id];Sonido.toque();ventana(`<h2 id="dt">${t}</h2><p>${x}</p><button class="px oro mid" data-x>Vale</button>`)};
+ if(f)return f();if(JUEGOS[l.id])return juega(l.id);const[t,x]=PRONTO[l.id];Sonido.toque();ventana(`<h2 id="dt">${t}</h2><p>${x}</p><button class="px oro mid" data-x>Vale</button>`)};
 let suerteT=0,golpes=0,aguanta=4;
 const pasa=(m,x,z,v)=>{const e=$('telon');Sonido.paso(0);Sonido.paso(1,.16);Sonido.paso(0,.32);Sala.congela(true);e.classList.add('v');setTimeout(()=>{Sala.irA(m,x,z,v);Musica.en(m);Sala.congela(false);e.classList.remove('v');if(m==='sotano'&&!S.sec.visto){S.sec.visto=1;guarda();setTimeout(()=>Sala.habla0(),900)}},330)};
 // La máquina rota solo funciona a golpes, y una vez al día
@@ -175,11 +175,14 @@ let pT=0;const pista=(t,s=7)=>{const e=$('pista');clearTimeout(pT);e.textContent
 
 /* ---------- Pasar de un sitio a otro ---------- */
 let cruzando=false,lista=null;const sonda=document.createElement('i');sonda.style.cssText='position:fixed;visibility:hidden;padding:var(--st) 0 var(--sb)';document.body.append(sonda);const margen=()=>{const c=getComputedStyle(sonda);return{a:parseFloat(c.paddingTop)||0,b:parseFloat(c.paddingBottom)||0}};
-const vista=v=>{const de=root.dataset.v;root.dataset.v=v;const f=v==='entrada';$('juego').inert=f;$('entrada').inert=!f;$('mUi').inert=v!=='miau';$('sUi').inert=v!=='sala';Musica.en(v==='sala'?'sala':v);esconde();finSueno();
- const h=$('hIzq');h.innerHTML=ico(v==='miau'?IC.atras:IC.mapa);h.setAttribute('aria-label',v==='miau'?'Volver a la sala':'Sitios del casino');
- if(f){Escenario.ver('');Entrada.mostrar();return}Entrada.parar();fichas(S.bal);chapas();bigotes();Cuidar.barras();if(v==='miau'){Sonido.palanca();Miau.entrar()}else if(de==='miau'){Sonido.cerrar();Sala.volver()}Escenario.ver(v)};
+const vista=v=>{const de=root.dataset.v;root.dataset.v=v;const f=v==='entrada';$('juego').inert=f;$('entrada').inert=!f;$('sUi').inert=v!=='sala';$('sUi').classList.toggle('v',v==='sala');document.querySelectorAll('.jUi').forEach(e=>{const on=e.dataset.j===v;e.inert=!on;e.classList.toggle('v',on)});Fiesta.cartel('');Musica.en(v==='sala'?'sala':v);esconde();finSueno();
+ const h=$('hIzq');h.innerHTML=ico(JUEGOS[v]?IC.atras:IC.mapa);h.setAttribute('aria-label',JUEGOS[v]?'Volver a la sala':'Sitios del casino');
+ if(f){Escenario.ver('');Entrada.mostrar();return}Entrada.parar();fichas(S.bal);chapas();bigotes();Cuidar.barras();if(JUEGOS[v]){Sonido.palanca();Escenario.ver(v);JUEGOS[v].entrar();return}if(JUEGOS[de]){Sonido.cerrar();Sala.volver()}Escenario.ver(v)};
+// Cada juego se monta una vez, la primera que se abre o cuando la sala ya está en marcha
+const montados={},monta=k=>montados[k]??=JUEGOS[k].montar(api).catch(e=>{delete montados[k];throw e});
+const juega=async k=>{if(cruzando)return;cruzando=true;try{await monta(k);cruzando=false;vista(k)}catch(e){console.error(e);cruzando=false;ventana('<h2 id="dt">Mesa cerrada</h2><p>No he podido abrir este juego. Prueba otra vez.</p><button class="px oro mid" data-x>Vale</button>')}};
 // La sala se prepara mientras se ve la fachada
-const prepara=()=>lista??=(async()=>{await Escenario.montar($('lienzo'));await Promise.all([Sala.montar({avisa,habla:globo,sotano:S.sec.sotano}),Miau.montar(api)]);Sala.vestir(S.gato||{de:'isa'})})().catch(e=>{lista=null;console.error(e);throw e});
+const prepara=()=>lista??=(async()=>{await Escenario.montar($('lienzo'));Fiesta.montar(api);await Promise.all([Sala.montar({avisa,habla:globo,sotano:S.sec.sotano}),monta('miau')]);Sala.vestir(S.gato||{de:'isa'});(async()=>{for(const k in JUEGOS)await monta(k)})().catch(()=>{})})().catch(e=>{lista=null;console.error(e);throw e});
 const avisa=(q,x)=>q==='cuadro'?sitioGlobo():q==='abre'?abre(x):q==='cerca'?cerca(x):q==='vibra'?vibrar(x):q==='raton'?pillado():q==='bosteza'?globo(elige(['Aaah… qué sueño.','Voy a cerrar los ojos un segundo.']),Sala.yoDonde):q==='suena'?sonar():q==='despierta'&&finSueno();
 const pillado=()=>{const n=3+Math.random()*6|0;S.ratones++;S.chapas+=n;guarda();chapas(n);Sonido.raton();Sonido.monedas(6,.15);vibrar([20,30,50]);globo(S.ratones===1?`¡Pillado! Suelta ${n} chapas y promete volver.`:elige([`¡Otra vez tú! Toma ${n} chapas.`,`${n} chapas. Y no me tires del rabo.`,`¡Te pillé! +${n} chapas`]),Sala.yoDonde)};
 const entrar=async()=>{if(cruzando||D.open)return;cruzando=true;root.dataset.cruza=1;Sonido.entrar();Musica.empezar();vibrar([20,40,60]);
@@ -188,8 +191,8 @@ const entrar=async()=>{if(cruzando||D.open)return;cruzando=true;root.dataset.cru
  const ayuda=()=>{pista('Toca un sitio o arrastra el dedo para andar',8)};
  if(!S.gato)vestidor(true,()=>{Sala.festeja();ayuda();setTimeout(saluda,900)});else{if(!S.andado)ayuda();setTimeout(saluda,1300)}S.andado=1;guarda()};
 const salir=()=>{if(cruzando)return;Sonido.cerrar();vista('entrada')};
-const alSalon=()=>Miau.salir(()=>vista('sala'));
-$('eIn').onclick=entrar;$('hIzq').onclick=()=>{Sonido.toque();root.dataset.v==='miau'?alSalon():sitios()};$('hAj').innerHTML=ico(IC.tuerca);$('hAj').onclick=()=>{if(Miau.ocupada)return;Sonido.toque();ajustes()};$('accion').onclick=()=>cercaL&&Sala.ve(cercaL);
+const juego=()=>JUEGOS[root.dataset.v],alSalon=()=>juego().salir(()=>vista('sala'));
+$('eIn').onclick=entrar;$('hIzq').onclick=()=>{Sonido.toque();juego()?alSalon():sitios()};$('hAj').innerHTML=ico(IC.tuerca);$('hAj').onclick=()=>{if(juego()?.ocupada)return;Sonido.toque();ajustes()};$('accion').onclick=()=>cercaL&&Sala.ve(cercaL);
 $('sueno').onclick=()=>{Sala.despierta();finSueno()};
 $('eSnd').onclick=()=>{S.snd=!S.snd;guarda();sonido();Sonido.toque()};
 D.addEventListener('close',()=>cerca(cercaL));addEventListener('visibilitychange',()=>{if(document.hidden){Sala.despierta();guarda();Miau.para()}});
@@ -197,7 +200,7 @@ D.addEventListener('close',()=>cerca(cercaL));addEventListener('visibilitychange
 const api={S,guarda,esc,N,BI,hoy,pinta,bigote,habla,retratos,bigotes,anota,ventana,vibrar,fichas,margen,chapas:n=>chapas(n),turno:()=>++job,get job(){return job},abierta:()=>D.open,
  sinFichas(){const n=Banco.enCuentas();ventana(`<h2 id="dt">Sin fichas</h2><p>${n?`En el banco tienes ${BI(n)}. En recepción te los cambian por fichas.`:'Ni fichas ni bigotes. En la barra pagan por fregar platos.'}</p><button class="px oro mid" id="arec">${n?'Ir a recepción':'Ir a la barra'}</button>`);$('arec').onclick=()=>{cierra();vista('sala');Sala.ve(Sala.busca(n?'recepcion':'barra'))}},
  // Botón Atrás de Android. Devuelve false si no queda nada que cerrar
- atras(){if(D.open){D.close();return true}if($('sueno').classList.contains('v')){Sala.despierta();return true}if(root.dataset.v==='sala'&&Sala.mapa==='sotano'){pasa('sala',0,15,'f');return true}const v=root.dataset.v;if(v==='miau'){alSalon();return true}if(v==='sala'){salir();return true}return false}};
+ atras(){if(D.open){D.close();return true}if($('sueno').classList.contains('v')){Sala.despierta();return true}if(root.dataset.v==='sala'&&Sala.mapa==='sotano'){pasa('sala',0,15,'f');return true}const v=root.dataset.v;if(juego()){alSalon();return true}if(v==='sala'){salir();return true}return false}};
 const cara=()=>{const c=$('gatoB').firstElementChild;c.width=30;c.height=24;c.getContext('2d').drawImage(Gatos.foto({...(S.gato||{de:'isa'}),lleva:{}},'f'),-7,-7)};
 const arranca=d=>{carga(d);pinta($('hFi').firstElementChild,Dibujos.ficha());pinta($('hCh').firstElementChild,Dibujos.chapa());pinta($('bigB').firstElementChild,bigote());$('gatoB').lastElementChild.innerHTML=Cuidar.tira();$('gatoB').onclick=()=>{Sonido.toque();Sala.despierta();Cuidar.abre()};$('bigB').onclick=()=>{Sonido.toque();Banco.abre()};cara();setInterval(()=>{if(root.dataset.v!=='sala'||document.hidden||Sala.mapa!=='sala'&&Sala.mapa!=='sotano')return;const q=Cuidar.queja();if(q)globo(q,Sala.yoDonde)},20000);fichas(S.bal);chapas();sonido();root.dataset.v='entrada';$('entrada').inert=false;Musica.en('entrada');Musica.empezar();
  Entrada.montar($('fachada')).then(()=>{if(root.dataset.v==='entrada')Entrada.mostrar();root.dataset.lista=1;setTimeout(()=>prepara().catch(()=>{}),400)})};
