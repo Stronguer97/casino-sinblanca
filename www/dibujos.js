@@ -34,10 +34,11 @@ const PACO=['siete','bar','campana','sandia','uvas','naranja','limon','cerezas']
 const fruta=n=>sobre(lienzo(28,28),()=>FRUTA[n][1]()),neon=n=>sobre(lienzo(28,28),()=>TUBO[n][1]());
 const SLOT=['levi','nobara','lumiere','isa','nami','sardina','ovillo','raton'];
 const simbolo=n=>sobre(lienzo(28,28),()=>SIMBOLO[n][1]());
-const ficha=(c='#e8305a')=>sobre(lienzo(15,15),()=>layer(()=>{E(7,7,6,6,c);for(const[a,b]of[[-1,-6],[-1,5],[-6,-1],[5,-1]])R(7+a,7+b,2,2,'#fff');E(7,7,3,3,'#fff');E(7,7,2,2,c)},'#0b0722',15,15));
+// Las fichas de cada estilo están en tienda.js
+const ficha=(c='#e8305a',e=Tienda.puesto('fic'))=>sobre(lienzo(15,15),()=>layer(()=>Tienda.FICHA[e].f(c),'#0b0722',15,15));
 const chapa=()=>sobre(lienzo(15,15),()=>layer(()=>{for(let i=0;i<10;i++)px(7+Math.round(Math.cos(i*.628)*6),7+Math.round(Math.sin(i*.628)*6),'#c8741e');E(7,7,5,5,'#ffd23f');E(7,8,2,1.5,'#8a4a10');px(5,6,'#8a4a10');px(7,5,'#8a4a10');px(9,6,'#8a4a10')},'#0b0722',15,15));
 // Ficha vista de lado para los montones
-const canto=c=>sobre(lienzo(34,12),()=>{layer(()=>{E(16.5,5,15,3.6,c);R(2,5,30,4,c);E(16.5,8,15,2.6,c);for(const x of[5,13,20,28])R(x,7,3,3,'#fff');E(16.5,4,9,1.8,'#fff');E(16.5,4,7,1.2,c)},'#0b0722',34,12)});
+const canto=(c,e=Tienda.puesto('fic'))=>sobre(lienzo(34,12),()=>{const[k,m,t]=Tienda.FICHA[e].l(c);layer(()=>{E(16.5,5,15,3.6,k);R(2,5,30,4,k);E(16.5,8,15,2.6,k);for(const x of[5,13,20,28])R(x,7,3,3,m);E(16.5,4,9,1.8,t);E(16.5,4,7,1.2,k)},'#0b0722',34,12)});
 
 /* ---------- Tarjeta de 150x90 ---------- */
 const FONDO=[['#0d4b54','Petróleo'],['#98103b','Frambuesa'],['#241d32','Negro'],['#5b2f86','Morado'],['#1a6b42','Verde'],['#c8541a','Naranja'],['#1f4fa8','Azul'],['#e8709a','Rosa'],['#c89a2a','Dorado'],['#c8d0e8','Plata'],['#ffffff','Blanco'],['#7af0ff','Celeste'],['#c8f060','Lima'],['#ff4f5a','Coral'],['#7a4a30','Chocolate']];

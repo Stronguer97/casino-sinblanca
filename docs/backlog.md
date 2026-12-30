@@ -18,6 +18,9 @@ Gabriel pidió el 30-12-2026 hacer todo lo hablado del tirón, sin parar entre e
 10. **Rasca y gana, y póker.** Hechos con la 0.1.12. Rasca: tres precios, 92 %, premio decidido al comprar. Sala VIP por el ascensor a partir de 50 jugadas. Póker Texas Hold'em sin límite contra Nobara (calcula), Levi (va de farol) y Lumiere (prudente); no ven cartas ajenas y la casa no se queda nada.
 
 11. **Solo casino.** Hecha con la 0.1.12. Gabriel decidió el 30-12-2026 sacar del casino las necesidades del gato y el piso con sus muebles. Lo pagado se devuelve al banco una vez; `S.vida` y `S.piso` se guardan sin usarse. En su lugar, la galería: vitrina, estante de peluches, pared de la fama y estatua. El cariño sube jugando, con caricias y con caprichos de la barra, con tope diario, y nunca baja.
+12. **La tienda.** Hecha con la 0.1.13: ocho barajas, ocho tapetes y ocho tipos de fichas, de 40 a 600 bigotes, que se ven en blackjack, ruleta y póker. Puesto propio en la sala.
+13. **Azar a la vista.** Hecha con la 0.1.13. Gabriel notaba los juegos amañados. Se comprobó que no lo están, y ahora cada juego enseña sus probabilidades y los resultados del jugador. Blackjack: las seis barajas se gastan de una mano a otra (se mezclan al quedar 78 cartas), consejo opcional con la mejor jugada y porcentaje de aciertos. Con la mejor jugada: gana 43,3 %, empata 8,8 %, pierde 47,9 % y devuelve el 99,6 %.
+14. **Mis discos.** Lo siguiente. La gramola tocará audio y MIDI que cada uno cargue en su móvil. Gabriel pasará MIDI para llevarlos de serie: solo entran los de dominio público o con licencia que permita repartirlos, porque la app es pública.
 
 Con esto queda hecho todo lo hablado. Lo siguiente sale de lo que Gabriel vaya probando y de "Otras ideas".
 
@@ -65,7 +68,7 @@ Todas le gustan a Gabriel. Lo prioritario es "Más satisfacción" y "Útiles".
 
 ## Otras ideas
 
-- En qué gastar bigotes, propuesto a Gabriel y sin decidir: barajas, tapetes y fichas a tu gusto, y mesas y salas que se abren pagando
+- Más en qué gastar bigotes: mesas de apuestas altas y salas que se abren pagando (propuesto a Gabriel, sin decidir)
 - Fichas que se arrastran, se apilan y suenan distinto según el montón
 - Celebraciones por tamaño: de un detalle a la sala entera
 - Retos diarios, álbum de logros y gatos que reaccionan a las rachas

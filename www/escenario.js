@@ -11,6 +11,8 @@ return{ritmo:1,azar,lim,ease,luz,pon,nitida,suave,get app(){return app},get viva
  async montar(sitio){app=new PIXI.Application();await app.init({preference:['webgl','canvas'],backgroundColor:0x0a0820,resolution:Math.min(devicePixelRatio||1,2),autoDensity:true,antialias:false,resizeTo:sitio,autoStart:false});
   PIXI.Assets.setPreferences({preferWorkers:false});sitio.append(app.canvas);app.stage.eventMode='static';app.stage.hitArea={contains:()=>true};
   app.renderer.on('resize',mide);app.ticker.add(q=>{if(mano)return;const d=Math.min(q.deltaMS,50)/1000*Escenario.ritmo;escenas[viva]?.paso(d);for(const f of fijos)f(d)})},
+ // Tiñe el tapete de una mesa; el de la casa ya viene dibujado
+ fieltro(s,luz,m){const k=Tienda.puesto('tap');s.visible=k!=='casa';if(s.visible){const v=s.texture;s.texture=PIXI.Texture.from(Tienda.enMesa(k,luz,m),true);s.setSize(520,1000);if(s.pu)v.source.destroy();s.pu=1}},
  cargar:(base,ns)=>Promise.all(ns.map(async n=>[n,await PIXI.Assets.load(`${base}${n}.webp`)])).then(Object.fromEntries),
  siempre:f=>fijos.push(f),
  alta(n,e){escenas[n]=e;e.nodo.visible=false;app.stage.addChild(e.nodo);e.encuadre(app.screen.width,app.screen.height)},

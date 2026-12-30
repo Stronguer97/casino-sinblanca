@@ -18,13 +18,14 @@ const MAPA={sala:{lugar:[
  {id:'gramola',n:'Gramola',que:'Elegir música',x:-8.95,z:23.6,mira:'e',m:['gramola'],alto:2.3},
  {id:'ascensor',n:'Ascensor',que:'Subir en ascensor',x:-8.85,z:16.65,mira:'e',m:['ascensor'],alto:2.5},
  {id:'quiosco',n:'Rasca y gana',que:'Comprar un rasca',x:8.9,z:16.35,mira:'e',m:['quiosco'],alto:2.7},
+ {id:'tienda',n:'La tienda',que:'Ver la tienda',x:-5.4,z:8.75,mira:'e',m:['tienda'],alto:2.7,fz:7.500},
  {id:'arbol',n:'Árbol de Navidad',que:'Buscar tu regalo',x:3,z:23.6,mira:'e',m:['arbol'],alto:3.6,oculto:1},
  {id:'calabazas',n:'Calabazas',que:'¿Truco o trato?',x:3,z:23.2,mira:'e',m:['calabazas'],alto:1.2,oculto:1},
  {id:'jardin',n:'Jardín',que:'Salir al jardín',x:0,z:1.3,mira:'e',alto:2.9,caja:[-1.4,0,1.4,.6]},
  {id:'trampilla',n:'Escalera secreta',que:'Bajar',x:0,z:14.95,mira:'e',m:['trampilla'],alto:.6,oculto:1},
  {id:'calle',n:'La calle',que:'Salir',x:0,z:25.4,mira:'f',alto:.4,fz:25.9,caja:[-1.7,25.7,1.7,27]}],
  // Rectángulos por los que no se pasa: x0, z0, x1, z1
- choque:[[-9.1,0,-2,2.9],[8.2,14.7,9.7,15.65],[-9.65,14.85,-8,15.95],[2.1,0,4.2,2.9],[5.1,0,10,3.4],[-8.200,10.2,-4.2,12.9],[4.4,10.2,8,12.9],[-1.25,10.6,1.25,12.6],[3.6,17.4,8.8,20.8],[-8.6,17.6,-3.8,18.3],[8.35,22.2,9.6,23.05],[-9.6,22.1,-8.3,22.9],[-9.5,20,-7.4,20.6],[-4.95,19.9,-3.3,20.7],
+ choque:[[-9.1,0,-2,2.9],[-7,7,-3.8,8.05],[8.2,14.7,9.7,15.65],[-9.65,14.85,-8,15.95],[2.1,0,4.2,2.9],[5.1,0,10,3.4],[-8.200,10.2,-4.2,12.9],[4.4,10.2,8,12.9],[-1.25,10.6,1.25,12.6],[3.6,17.4,8.8,20.8],[-8.6,17.6,-3.8,18.3],[8.35,22.2,9.6,23.05],[-9.6,22.1,-8.3,22.9],[-9.5,20,-7.4,20.6],[-4.95,19.9,-3.3,20.7],
  [-9.7,7,-8.4,9.500],[8.4,7,9.7,9.5],...[[-9.3,4.4],[9.3,5],[-2.6,24.9],[2.6,24.9],[-9.3,24.8],[9.3,24.8],[-1.9,6.6],[1.9,6.6],[-1.9,17],[1.9,17]].map(([x,z])=>[x-.3,z-.25,x+.3,z+.25])],
  lx:9.65,z0:.75,z1:25.7,
  sofas:[{x:-9,z:9.9,a:-8.95,b:8.5},{x:9,z:9.9,a:8.95,b:8.5}],
@@ -140,7 +141,7 @@ async function montar(o){
  V.flecha=new PIXI.Graphics();[[-10,0,20],[-8,2,16],[-6,4,12],[-4,6,8],[-2,8,4]].forEach(([x,y,a])=>V.flecha.rect(x-2,y-2,a+4,6).fill(0x0b0722));[[-10,0,20],[-8,2,16],[-6,4,12],[-4,6,8],[-2,8,4]].forEach(([x,y,a])=>V.flecha.rect(x,y,a,2).fill(0xffd23f));V.flecha.visible=false;V.luces.addChild(V.flecha);
  V.palo=new PIXI.Container();V.palo.visible=false;nodo.addChild(V.palo);V.palo.addChild(new PIXI.Graphics().circle(0,0,46).fill({color:0x1c1244,alpha:.55}).stroke({width:4,color:0x8a74e0,alpha:.9}));V.bola=new PIXI.Graphics().circle(0,0,21).fill(0xffd23f).stroke({width:4,color:0x0b0722});V.palo.addChild(V.bola);
  yo=crea(quien,0,24.6);personal();
- for(let i=0;i<3;i++){const p=[[-7,8],[4,8],[-3.2,21.500]][i],a=crea(cliente(i),...p);a.cliente=1;a.espera=azar(1,5);a.id=Object.keys(Vida.CLI)[i];a.di=Vida.CLI[a.id].di;gente.push(a)}
+ for(let i=0;i<3;i++){const p=[[-7.6,6],[4,8],[-3.2,21.500]][i],a=crea(cliente(i),...p);a.cliente=1;a.espera=azar(1,5);a.id=Object.keys(Vida.CLI)[i];a.di=Vida.CLI[a.id].di;gente.push(a)}
  ponDiscos();Escenario.alta('sala',{nodo,paso,encuadre});abreTrampilla(o.sotano);
  const n=nodo;n.eventMode='static';n.hitArea={contains:()=>true};
  n.on('pointerdown',e=>{if(quieta||dedo)return;if(despierta())return;dedo={id:e.pointerId,x:e.global.x,y:e.global.y,t:performance.now()}});
