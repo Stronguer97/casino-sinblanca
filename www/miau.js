@@ -67,7 +67,7 @@ const contar=(b,seg,f)=>new Promise(r=>{let n=0;V.cuenta={t:0,seg:suave.matches?
 const elige=a=>a[Math.random()*a.length|0];
 const LOSE=['Miau. Nada.','Bostezo general','Lo ha tirado de la mesa','Te mira con desprecio','Ni caso','Se lame una pata','Casi, humano'];
 async function tira(){
- if(C.abierta())return;if(busy){fast=true;return}const S=C.S;
+ if(C.abierta()||Repe.viendo)return;if(busy){fast=true;return}const S=C.S;
  if(S.bal<S.bet){pon_auto(false);Sonido.no();di(S.bal<BETS[0]?'Sin blanca':'Baja la apuesta');if(S.bal<BETS[0])C.sinFichas();return}
  busy=true;fast=false;lineas=[];hot=[];dim=0;fiesta=0;cartel('');di('');if(!tiron&&cola<.3)cola=.85;Sonido.palanca();C.vibrar(14);
  const stops=STR.map(()=>rnd(L)),hits=play(stops),win=hits.reduce((s,h)=>s+h.m,0)*S.bet/5,antes=S.bal-S.bet;
@@ -79,16 +79,21 @@ async function tira(){
  r[1].then(()=>{if(hay&&!fast&&!suave.matches){tension=1;V.lat=0}});await Promise.all(r);tension=0;
  const x=win/S.bet;C.chapas(1);
  if(win){hits.forEach(h=>{lineas.push({l:LIN[h.i],c:LC[h.i],t:0});LIN[h.i].forEach((f,c)=>hot.push(c+','+f))});dim=1}
- if(x>1){const n=x>=25?3:x>=8?2:x>=3?1:0;fiesta=[.35,.6,1,1][n];ojos='feliz';ojosT=[1.2,1.8,3,5][n];Sonido.premio(n);if(n>1)Musica.aparta(n>2?5:3);C.vibrar([[30],[40,40,60],[70,50,70,50,160],[90,50,90,50,90,50,320]][n]);
+ if(x>1){const n=x>=25?3:x>=8?2:x>=3?1:0;fiesta=[.35,.6,1,1][n];ojos='feliz';ojosT=[1.2,1.8,3,5][n];Sonido.premio(n);if(n>1)Musica.aparta(n>2?5:3);C.vibrar(Fiesta.PULSO[n]);
   if(n>1&&!suave.matches)V.fl.alpha=.75;V.sacude=n>1?.5:0;echa([5,12,30,80][n]);
   cartel(n>2?'PREMIAZO':n>1?'¡MARRAMIAU!':n?'¡PREMIO!':elige(['¡Ronroneo!','¡Miau!']),'',n);
   await contar(win,[.45,.8,1.5,2.8][n],v=>{$('mSub').textContent=`+${N(v)} fichas`;C.fichas(antes+v)});
-  C.fichas(S.bal);if(n)Sonido.cascada(6);await espera(auto?[350,600,1200,2200][n]:120)}
+  C.fichas(S.bal);if(n)Sonido.cascada(6);if(n>1)Repe.ofrece(C.jugada({j:'miau',d:{stops,bet:S.bet},w:win,x:+x.toFixed(1)}));await espera(auto?[350,600,1200,2200][n]:120)}
  // Lo que devuelve menos de lo apostado no se celebra
  else{C.fichas(S.bal);if(win){Sonido.ficha(2);di(win===S.bet?'Recuperas la apuesta':`Vuelven ${N(win)} de ${N(S.bet)}`)}else{di(elige(LOSE));if(hay)Sonido.nada()}ojosT=.18;ojos='cerrados';await espera(auto?420:60)}
  busy=false;pinta();if(irse){const f=irse;irse=null;pon_auto(false);f();return}
  if(auto){if(x>=25)pon_auto(false);else if(Escenario.viva==='miau'&&!C.abierta())tira();else pon_auto(false)}
 }
+// La misma jugada otra vez, despacio y de cerca. No toca la partida
+async function repite({stops,bet},alGanar){busy=true;fast=false;lineas=[];hot=[];dim=0;fiesta=0;ojos='';cartel('');di('');cola=.85;const hits=play(stops),n=hits.reduce((s,h)=>s+h.m,0)/5>=25?3:2,f=[ox+195*esc,oy+370*esc];Sonido.palanca();
+ const r=[rueda(0,stops[0],.9,2),rueda(1,stops[1],1.4,3),rueda(2,stops[2],2.1,4)];Fiesta.camara(1.15,1.2,...f);await r[1];Escenario.ritmo=.32;tension=1;V.lat=0;Fiesta.camara(1.45,.45,...f);await r[2];tension=0;
+ hits.forEach(h=>{lineas.push({l:LIN[h.i],c:LC[h.i],t:0});LIN[h.i].forEach((q,c)=>hot.push(c+','+q))});dim=1;await espera(180);Escenario.ritmo=.5;fiesta=1;ojos='feliz';ojosT=4;Sonido.premio(n);C.vibrar(Fiesta.PULSO[n]);if(!suave.matches)V.fl.alpha=.75;V.sacude=.4;echa(n>2?70:36);alGanar();
+ Fiesta.camara(1.06,.9,...f);await espera(1300);Escenario.ritmo=1;await espera(1500);fiesta=0;busy=false;pinta()}
 const echa=n=>{if(suave.matches)return;for(let i=0;i<n;i++)V.monedas.push({e:i*(n>40?.03:.035),x:azar(150,240),y:575,vx:azar(-190,190),vy:azar(-620,-260),r:azar(0,9),v:azar(7,15),k:azar(1.300,2.100),s:null,b:0})};
 const premios=()=>{const S=C.S;C.ventana(`<h2 id="dt">Premios</h2><p>Tres iguales en una línea. Apostando ${S.bet} fichas, cada línea paga:</p>
  <div class="pagos">${PAY.map((p,i)=>`<div><canvas data-s="${Dibujos.SLOT[i]}" width="28" height="28"></canvas><span><b>${N(p*S.bet/5)}</b>${Dibujos.SIMBOLO[Dibujos.SLOT[i]][0]}</span></div>`).join('')}</div>
@@ -118,7 +123,7 @@ function paso(dt){t+=dt;const q=suave.matches;
  V.monedas=V.monedas.filter(m=>{if((m.e-=dt)>0)return true;if(!m.s){m.s=new PIXI.Sprite(V.cara[0]);m.s.anchor.set(.5);m.s.scale.set(m.k);V.mon.addChild(m.s)}m.vy+=1050*dt;m.x+=m.vx*dt;m.y+=m.vy*dt;m.r+=m.v*dt;const a=Math.abs(Math.cos(m.r));m.s.texture=V.cara[a>.8?0:a>.5?1:a>.2?2:3];m.s.position.set(m.x,m.y);if(!m.b&&m.vy>0&&m.y>586){m.b=1;m.vy*=-.38;m.y=586;if(Math.random()<.35)Sonido.monedas(1)}if(m.y<1000)return true;m.s.destroy();return false});
 }
 window.__slot={STR,play,L};
-return{montar,tira,BETS,get ocupada(){return busy},
+return{montar,tira,repite,BETS,get ocupada(){return busy},
  entrar(){const S=C.S;pos=[...S.pos];cartel('');di('Tira de la cola');lineas=[];hot=[];dim=0;fiesta=0;pinta()},
  // Salir a mitad de tirada: se acaba deprisa y luego se va
  salir(f){if(busy){fast=true;irse=f;return}pon_auto(false);f()},

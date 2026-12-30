@@ -1,9 +1,11 @@
 /* Sonidos hechos al vuelo, sin archivos: un bus con algo de sala y un limitador para que nada sature. */
 window.Sonido=(()=>{
-let ac,bus,sala,ruido,nivel=.8;
-const api={si:true,ctx(){montar();return ac},volumen(v){nivel=v;if(bus)bus.gain.value=3.25*v}};
+let ac,bus,sala,ruido,fin,nivel=.8;
+const api={si:true,ctx(){montar();return ac},
+ // Todo lo que suena, para grabar la repetición
+ pista(){if(!ac)return null;const d=ac.createMediaStreamDestination();fin.connect(d);Musica.conecta(d);return d.stream},volumen(v){nivel=v;if(bus)bus.gain.value=3.25*v}};
 const montar=(c)=>{if(ac&&!c)return;const A=window.AudioContext||window.webkitAudioContext;ac=c||new A();
- const lim=ac.createDynamicsCompressor();lim.threshold.value=-14;lim.ratio.value=8;lim.attack.value=.002;lim.release.value=.12;
+ const lim=fin=ac.createDynamicsCompressor();lim.threshold.value=-14;lim.ratio.value=8;lim.attack.value=.002;lim.release.value=.12;
  bus=ac.createGain();bus.gain.value=3.25*nivel;bus.connect(lim).connect(ac.destination);
  const n=ac.sampleRate*1.1|0,ir=ac.createBuffer(2,n,ac.sampleRate);for(let k=0;k<2;k++){const d=ir.getChannelData(k);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n)**3.2}
  const eco=ac.createConvolver();eco.buffer=ir;sala=ac.createGain();sala.gain.value=.16;sala.connect(eco).connect(bus);
@@ -56,6 +58,9 @@ const S={
  cuenta(t,k=0){campana(660*2**(k*1.5),t,.06,.12)},
  premio(t,n=1){const a=[[659,784],[523,659,784,1047],[523,659,784,1047,1319,1568],[523,659,784,1047,1319,1568,2093,1568,2093]][n];a.forEach((f,i)=>{campana(f,t+i*.085,.1,.5);if(n>1)nota(f/2,t+i*.085,.16,.05,{w:'square'})});if(n>1){const e=t+a.length*.085;[523,659,784,1047].forEach(f=>campana(f,e,.055,1.6));soplo(t,.9,.08,600,5000,{a:.5})}if(n>2)S.monedas(t+.5,26)}
 };
-for(const k in S)api[k]=(x,espera=0)=>{if(!api.si)return;try{montar();const va=()=>S[k](ac.currentTime+.005+espera,x);if(ac.state==='running')va();else ac.resume().then(()=>{if(!['bombilla','encender','paso','tic'].includes(k))va()})}catch{}};
+// Cada sonido lleva su golpecito en la mano, al mismo compás. Funciona también sin sonido
+const rep=(n,a,b)=>Array.from({length:n*2-1},(_,i)=>i%2?b:a);
+const TACTO={toque:()=>8,ficha:()=>9,cascada:(n=10)=>rep(n,7,38),monedas:(n=8)=>rep(Math.min(n,24),5,45),carta:()=>7,bolita:()=>5,clic:()=>9,cuenta:()=>6,impresora:()=>rep(16,9,41),latido:()=>[22,148,16],palanca:()=>[14,60,24],caja:()=>[20,40,30],tic:()=>4,golpe:()=>35,marimba:()=>5,prenda:()=>[8,47,8,47,12]};
+for(const k in S)api[k]=(x,espera=0)=>{if(TACTO[k]&&api.vibra){const v=()=>api.vibra(TACTO[k](x));espera?setTimeout(v,espera*1000):v()}if(!api.si)return;try{montar();const va=()=>S[k](ac.currentTime+.005+espera,x);if(ac.state==='running')va();else ac.resume().then(()=>{if(!['bombilla','encender','paso','tic'].includes(k))va()})}catch{}};
 api.prueba=(c)=>{montar(c);return S};
 return api})();

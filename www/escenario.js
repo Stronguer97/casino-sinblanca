@@ -7,10 +7,10 @@ const luces={};const luz=t=>luces[t]??=mancha(t);
 const nitida=c=>{const t=PIXI.Texture.from(c,true);t.source.scaleMode='nearest';return t};
 const pon=(tex,x,y,w,h,en,o={})=>{const s=new PIXI.Sprite(tex);s.anchor.set(o.c?.5:0);s.position.set(x,y);s.width=w;s.height=h;if(o.add)s.blendMode='add';s.alpha=o.a??1;en.addChild(s);return s};
 const mide=()=>{for(const k in escenas)escenas[k].encuadre(app.screen.width,app.screen.height)};
-return{azar,lim,ease,luz,pon,nitida,suave,get app(){return app},get viva(){return viva},
+return{ritmo:1,azar,lim,ease,luz,pon,nitida,suave,get app(){return app},get viva(){return viva},
  async montar(sitio){app=new PIXI.Application();await app.init({preference:['webgl','canvas'],backgroundColor:0x0a0820,resolution:Math.min(devicePixelRatio||1,2),autoDensity:true,antialias:false,resizeTo:sitio,autoStart:false});
   PIXI.Assets.setPreferences({preferWorkers:false});sitio.append(app.canvas);app.stage.eventMode='static';app.stage.hitArea={contains:()=>true};
-  app.renderer.on('resize',mide);app.ticker.add(q=>{if(mano)return;const d=Math.min(q.deltaMS,50)/1000;escenas[viva]?.paso(d);for(const f of fijos)f(d)})},
+  app.renderer.on('resize',mide);app.ticker.add(q=>{if(mano)return;const d=Math.min(q.deltaMS,50)/1000*Escenario.ritmo;escenas[viva]?.paso(d);for(const f of fijos)f(d)})},
  cargar:(base,ns)=>Promise.all(ns.map(async n=>[n,await PIXI.Assets.load(`${base}${n}.webp`)])).then(Object.fromEntries),
  siempre:f=>fijos.push(f),
  alta(n,e){escenas[n]=e;e.nodo.visible=false;app.stage.addChild(e.nodo);e.encuadre(app.screen.width,app.screen.height)},

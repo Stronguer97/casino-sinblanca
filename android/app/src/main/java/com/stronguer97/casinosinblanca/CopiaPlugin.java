@@ -1,9 +1,12 @@
 package com.stronguer97.casinosinblanca;
 
 import android.app.Activity;
+import android.content.ClipData;
 import android.content.Intent;
 import android.net.Uri;
+import android.util.Base64;
 import androidx.activity.result.ActivityResult;
+import androidx.core.content.FileProvider;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
@@ -11,6 +14,8 @@ import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.ActivityCallback;
 import com.getcapacitor.annotation.CapacitorPlugin;
 import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -85,6 +90,41 @@ public class CopiaPlugin extends Plugin {
             return;
         }
         call.resolve(respuesta);
+    }
+
+    /** Deja el vídeo en la caché y abre el menú de compartir de Android. */
+    @PluginMethod
+    public void compartir(PluginCall call) {
+        String datos = call.getString("datos");
+        String tipo = call.getString("tipo", "video/mp4");
+        String nombre = call.getString("nombre", "casino-sinblanca.mp4").replaceAll("[^A-Za-z0-9._-]", "_");
+        if (datos == null) {
+            call.reject("Falta el vídeo");
+            return;
+        }
+        try {
+            File carpeta = new File(getContext().getCacheDir(), "compartir");
+            if (!carpeta.exists() && !carpeta.mkdirs()) throw new IOException("Sin carpeta");
+            File[] viejos = carpeta.listFiles();
+            if (viejos != null) for (File viejo : viejos) viejo.delete();
+            File archivo = new File(carpeta, nombre);
+            try (FileOutputStream out = new FileOutputStream(archivo)) {
+                out.write(Base64.decode(datos, Base64.DEFAULT));
+            }
+            Uri uri = FileProvider.getUriForFile(getContext(), getContext().getPackageName() + ".fileprovider", archivo);
+            Intent enviar = new Intent(Intent.ACTION_SEND);
+            enviar.setType(tipo);
+            enviar.putExtra(Intent.EXTRA_STREAM, uri);
+            enviar.setClipData(ClipData.newRawUri(nombre, uri));
+            enviar.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            Intent menu = Intent.createChooser(enviar, "Compartir la jugada");
+            menu.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            getActivity().startActivity(menu);
+        } catch (Exception e) {
+            call.reject("No se ha podido compartir", e);
+            return;
+        }
+        call.resolve();
     }
 
     private Uri destino(ActivityResult result) {

@@ -12,7 +12,7 @@ Gabriel pidió el 30-12-2026 hacer todo lo hablado del tirón, sin parar entre e
 4. **Secretos, copia de seguridad y resumen.** Hecha con la 0.1.6.
 5. **Economía, banco, bolsa y cuidar del gato.** Hecha con la 0.1.7 (ver abajo).
 6. **Blackjack y ruleta.** Hechos con la 0.1.8. Blackjack: seis barajas, Levi se planta en 17, 3 a 2, una separación. Ruleta europea.
-7. **Más satisfacción:** gramola con discos escondidos, repetición a cámara lenta, minijuegos sin apostar y vibración acompasada.
+7. **Más satisfacción:** gramola con discos escondidos, repetición a cámara lenta, minijuegos sin apostar y vibración acompasada. Hecha con la 0.1.9: siete discos, jardín tras la puerta del fondo con pesca, garra y dardos. Los peluches de la garra (`S.rec.pelu`) son para el apartamento.
 8. **Bar Paco y Neón.** Bar Paco vuelve como máquina propia (sus dibujos antiguos están en el historial de git). Neón lleva tiradas gratis.
 9. **Casino con vida:** clientes con historia, encargos, eventos, zonas nuevas, apartamento, vitrina, gestos y cosas según la fecha.
 10. **Rasca y gana, y póker** contra los gatos, cada uno con su forma de jugar.
