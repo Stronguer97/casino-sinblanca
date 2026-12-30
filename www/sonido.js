@@ -35,6 +35,9 @@ const S={
  prenda(t){soplo(t,.12,.16,700,2400,{a:.03});[784,988,1319].forEach((f,i)=>campana(f,t+.06+i*.055,.07,.35))},
  no(t){nota(196,t,.1,.16,{w:'triangle',f:180});nota(156,t+.11,.16,.16,{w:'triangle',f:140})},
  marimba(t,f=523){nota(f,t,.22,.16);nota(f*4,t,.05,.045)},
+ bocado(t){soplo(t,.05,.3,1500,700,{eco:0});soplo(t+.05,.04,.18,900,500,{eco:0})},
+ burbuja(t){const f=500+Math.random()*700;nota(f,t,.06,.09,{f:f*1.7,eco:0})},
+ frota(t){const f=1300+Math.random()*500;nota(f,t,.07,.035,{f:f*1.25,eco:0});soplo(t,.05,.06,2600,1800,{eco:0})},
  // secretos
  raton(t){for(const[d,f]of[[0,2300],[.09,2700],[.17,2400]])nota(f,t+d,.06,.07,{f:f*1.25})},
  rumor(t){nota(48,t,1.5,.4,{w:'triangle',f:38,a:.3,eco:0});for(let i=0;i<14;i++)soplo(t+i*.1,.09,.2,300+Math.random()*200,160,{eco:0});[392,466,587,784].forEach((f,i)=>campana(f,t+1.3+i*.12,.08,.9))},

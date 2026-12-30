@@ -2,7 +2,7 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Casino Sinblanca</title>
-<meta name="claude:search" content="Casino de mentira en pixel art, gratis y sin dinero real. Tu gato pasea por la sala, se cambia de ropa, compra fichas inventadas con una tarjeta falsa y juega a la tragaperras Miau.">
+<meta name="claude:search" content="Casino de mentira en pixel art, gratis y sin dinero real. Tu gato pasea por la sala, come, se cambia de ropa, abre cuentas en el Banco Miau, invierte en bolsa y juega.">
 <link href="fonts.css" rel="stylesheet"><link href="entrada.css" rel="stylesheet"><link href="casino.css" rel="stylesheet">
 </head><body>
 <section id="entrada" aria-label="Entrada del casino">
@@ -19,7 +19,7 @@
 <div class="saldo" id="hFi"><canvas width="15" height="15"></canvas><b id="bal">0</b><span class="oculto">fichas</span></div>
 <div class="saldo" id="hCh"><canvas width="15" height="15"></canvas><b id="cha">0</b><span class="oculto">chapas</span></div>
 <button id="hAj" class="px chico" aria-label="Ajustes"></button></header>
-<div id="sUi"><div id="globo" role="status"></div><p id="pista"></p><button id="accion" class="px oro" hidden></button></div>
+<div id="sUi"><button id="gatoB" aria-label="Mi gato"><canvas></canvas><span></span></button><button id="bigB" aria-label="Banco"><canvas></canvas><b id="bigN">0</b></button><div id="globo" role="status"></div><p id="pista"></p><button id="accion" class="px oro" hidden></button></div>
 <div id="telon"></div><div id="sueno" role="status" aria-hidden="true"></div>
 <main id="mUi"><div id="mCartel" role="status"><b id="mTit"></b><span id="mSub"></span></div>
 <div id="mMandos"><p id="mMsg" role="status"></p>
@@ -30,6 +30,6 @@
 <script>let T=null</script>
 <script src="pixi.min.js"></script><script src="pixel.js"></script><script src="gatos.js"></script><script src="dibujos.js"></script>
 <script src="sonido.js"></script><script src="musica.js"></script><script src="escenario.js"></script>
-<script src="entrada.js"></script><script src="sala.js"></script><script src="miau.js"></script>
+<script src="banco.js"></script><script src="cuidar.js"></script><script src="entrada.js"></script><script src="sala.js"></script><script src="miau.js"></script>
 <script src="casino.js"></script><script src="novedades.js"></script>
 </body></html>
