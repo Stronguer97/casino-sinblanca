@@ -72,7 +72,7 @@ async function tira(){
  busy=true;fast=false;lineas=[];hot=[];dim=0;fiesta=0;cartel('');di('');if(!tiron&&cola<.3)cola=.85;Sonido.palanca();C.vibrar(14);
  const stops=STR.map(()=>rnd(L)),hits=play(stops),win=hits.reduce((s,h)=>s+h.m,0)*S.bet/5,antes=S.bal-S.bet;
  /* El resultado se guarda ya: cerrar a mitad de tirada no cambia nada */
- S.bal=antes+win;S.wag+=S.bet;S.won+=win;S.spins++;S.best=Math.max(S.best,win);S.pos=stops;S.chapas++;C.guarda();
+ S.bal=antes+win;S.wag+=S.bet;S.won+=win;S.spins++;S.best=Math.max(S.best,win);S.pos=stops;S.chapas++;C.anota('miau',S.bet,win);C.guarda();
  C.fichas(antes);pinta();ojos='';
  const pend=Math.max(...LIN.map(l=>line([STR[0][mod(stops[0]+l[0],L)],STR[1][mod(stops[1]+l[1],L)],0]))),hay=pend>=20;
  const r=[rueda(0,stops[0],.95,2),rueda(1,stops[1],1.35,3),rueda(2,stops[2],hay?2.7:1.75,hay?6:4)];

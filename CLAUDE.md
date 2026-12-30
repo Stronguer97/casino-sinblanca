@@ -4,12 +4,12 @@ App de Android (Capacitor) con juegos de casino de mentira. Todo el texto, en es
 
 - `www/`: la app, sin compilar. Única librería permitida: PixiJS, guardada en `www/` para funcionar sin conexión.
   - `casino.js`: partida guardada, marcadores, ventanas (recepción, tarjeta, vestidor, ajustes) y paso entre pantallas. `novedades.js`: historial y actualizaciones.
-  - `sala.js`: el mapa por el que anda el gato. Para ampliarlo: mueble en `arte/sala.html` y su `LUGAR` y `CHOQUE` en `sala.js`.
+  - `sala.js`: los mapas por los que anda el gato (`MAPA`). Para ampliarlos: mueble en `arte/<mapa>.html` y su `lugar` y `choque` en `sala.js`.
   - `miau.js`: la tragaperras de gatos, reglas incluidas. `escenario.js`: el lienzo de PixiJS que comparten la sala y los juegos.
   - `gatos.js`: razas, ropa y posturas. Una prenda nueva es una entrada en `ROPA`. `dibujos.js`: símbolos, fichas y tarjeta. `pixel.js`: trazos básicos, compartidos con `arte/`.
   - `entrada.js`: la fachada. `sonido.js` y `musica.js`: todo el audio, generado sin archivos.
-- `arte/`: dibuja las capas de `www/img/`. No van a mano: se cambia el dibujo y se ejecuta `sh arte/generar.sh [entrada|sala|miau]`.
-- `android/`: proyecto nativo. `UpdaterPlugin.java` descarga e instala las actualizaciones.
+- `arte/`: dibuja las capas de `www/img/`. No van a mano: se cambia el dibujo y se ejecuta `sh arte/generar.sh [entrada|sala|sotano|miau]`.
+- `android/`: proyecto nativo. `UpdaterPlugin.java` descarga e instala las actualizaciones; `CopiaPlugin.java` guarda y abre la copia de seguridad.
 - `.github/workflows/apk.yml`: cada subida a `main` compila, firma y publica la versión `0.1.N`.
 - Firma: está solo en el secreto `FIRMA` de GitHub. Nunca se escribe en el repositorio.
 - `docs/backlog.md`: etapas y límite de alcance. Leerlo antes de añadir nada.

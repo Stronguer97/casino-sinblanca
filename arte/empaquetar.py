@@ -11,7 +11,7 @@ def va(e):
             f=[A(f'{g}-{i}') for i in range(M['poses'])];w,h=f[0].size;t=Image.new('RGBA',(w*len(f),h))
             for i,q in enumerate(f):t.paste(q,(i*w,0))
             t.save(S+f'/{g}.webp',quality=90,method=6)
-    if e=='sala':
+    if e in('sala','sotano'):
         A('suelo').save(S+'/suelo.webp',quality=84,method=6)
         # Todos los muebles en una sola lámina, por filas
         q=sorted(M['muebles'],key=lambda m:-m['c'][3]);x=y=alto=0;W=2048;pos=[]
@@ -25,4 +25,4 @@ def va(e):
     if e=='miau':
         for n in('fondo','rayos','maquina','marco','patas','cola'):A(n).save(S+f'/{n}.webp',quality=88,method=6)
     json.dump(M,open(S+'/medidas.json','w'),separators=(',',':'))
-for e in sys.argv[1:] or['entrada','sala','miau']:va(e)
+for e in sys.argv[1:] or['entrada','sala','sotano','miau']:va(e)

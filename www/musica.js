@@ -25,7 +25,7 @@ const toca=(k,t)=>{
  if(frase.includes(k%16)){mel=Math.max(0,Math.min(11,mel+[-2,-1,-1,1,1,2,3][Math.random()*7|0]));vibra(c.e[mel%6]+24+12*(mel/6|0),t,.06+Math.random()*.03)}
 };
 const bucle=()=>{if(ac.state!=='running')return;if(sig<ac.currentTime)sig=ac.currentTime+.08;while(sig<ac.currentTime+.45){toca(paso,sig);sig+=paso%2?N*.36:N*.64;paso++}};
-const ajusta=()=>{if(!ac)return;const v=quiere&&Sonido.si&&vol>0;bus.gain.setTargetAtTime(v?vol*1.7*baja*(sitio==='entrada'?.55:1):0,ac.currentTime,.25);filtro.frequency.setTargetAtTime(sitio==='entrada'?480:sitio==='miau'?3600:6500,ac.currentTime,.35);
+const ajusta=()=>{if(!ac)return;const v=quiere&&Sonido.si&&vol>0;bus.gain.setTargetAtTime(v?vol*1.7*baja*(sitio==='entrada'?.55:sitio==='sueno'?.5:1):0,ac.currentTime,.25);filtro.frequency.setTargetAtTime(sitio==='entrada'?480:sitio==='sueno'?700:sitio==='sotano'?1300:sitio==='miau'?3600:6500,ac.currentTime,.35);
  if(v&&!reloj)reloj=setInterval(bucle,120);if(!v&&reloj){clearInterval(reloj);reloj=0}};
 // El navegador solo deja sonar tras el primer toque. En segundo plano se calla todo.
 const despierta=()=>{if(!quiere||document.hidden)return;try{montar();if(ac.state!=='running')ac.resume().then(ajusta).catch(()=>{});ajusta()}catch{}};

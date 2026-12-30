@@ -18,3 +18,13 @@ export const fuera={};
 // Foto de las capas que cumplen `ver`; las que cumplen `sombra` solo proyectan sombra. `caja` recorta en puntos de pantalla.
 export const foto=(n,cam,[W,HH],ver,sombra=()=>false,caja=[0,0,W,HH])=>{for(const q of todo){const c=q.userData.capa,v=ver(c,q),f=!v&&sombra(c,q);q.visible=v||f;for(const m of[q.material].flat()){m.colorWrite=!f;m.depthWrite=!f}}
  R3.setSize(caja[2],caja[3]);cam.setViewOffset(W,HH,...caja);R3.render(S,cam);fuera[n]=R3.domElement.toDataURL('image/png')};
+
+/* Un mapa visto desde arriba en ángulo, de 2·AN metros por LA. Cada mueble sale en su propia imagen para que los gatos pasen por detrás.
+   `termina` hace las fotos y deja las medidas que lee www/sala.js. */
+export const mapa=(AN,LA)=>{const U=44,FI=50*Math.PI/180,sf=Math.sin(FI),cf=Math.cos(FI),AR=200,IZ=(AN+1)*U,W=IZ*2,HH=AR+Math.ceil((LA+1.2)*sf*U),M=[];
+ const cam=new H.OrthographicCamera(-IZ/U,IZ/U,AR/U,(AR-HH)/U,.1,120);cam.position.set(0,40*sf,40*cf);cam.lookAt(0,0,0);cam.updateMatrixWorld();const pr=(x,y,z)=>[IZ+x*U,AR+(z*sf-y*cf)*U];
+ return{mueble:(n,z,f)=>{M.push({n,z});enCapa(n,f)},
+ sol(c='#ffe0b8',i=1.1){const l=new H.DirectionalLight(c,i);l.position.set(-6,16,LA/2+9);l.target.position.set(0,0,LA/2);l.castShadow=true;Object.assign(l.shadow.camera,{left:-16,right:16,top:20,bottom:-20,near:1,far:60});l.shadow.mapSize.set(4096,4096);l.shadow.bias=-.001;l.shadow.normalBias=.03;S.add(l,l.target)},
+ termina(){const dim=[W,HH],esM=c=>c!=='suelo';foto('suelo',cam,dim,c=>c==='suelo',esM);
+  for(const m of M){const b=new H.Box3();todo.filter(q=>q.userData.capa===m.n).forEach(q=>{q.updateMatrixWorld();b.expandByObject(q)});const p=[];for(const x of[b.min.x,b.max.x])for(const y of[b.min.y,b.max.y])for(const z of[b.min.z,b.max.z])p.push(pr(x,y,z));const X=p.map(q=>q[0]),Y=p.map(q=>q[1]),x0=Math.floor(Math.min(...X)-2),y0=Math.floor(Math.min(...Y)-2),x1=Math.ceil(Math.max(...X)+2),y1=Math.ceil(Math.max(...Y)+2);m.c=[x0,y0,x1-x0,y1-y0];foto(m.n,cam,dim,c=>c===m.n,c=>esM(c)&&c!==m.n,m.c)}
+  window.capas=fuera;window.medidas={u:U,sf:+sf.toFixed(5),cf:+cf.toFixed(5),x0:IZ,y0:AR,w:W,h:HH,an:AN,la:LA,muebles:M}}}};

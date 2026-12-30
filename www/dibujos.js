@@ -39,7 +39,7 @@ const tarjeta=(k,c)=>{c??=lienzo(150,90);if(c.width!==150||c.height!==90){c.widt
   const clara=luz(k.tinta)>120,s=clara?'#0b0722':'#ffffff',t=(a,x,y,o)=>{for(const[i,j]of[[-1,0],[1,0],[0,-1],[0,1],[1,1]])letra(a,x+i,y+j,s,o);letra(a,x,y,k.tinta,o)};
   T.imageSmoothingEnabled=false;if(SIMBOLO[k.pic])T.drawImage(simbolo(k.pic),88,20,56,56);
   layer(()=>{R(9,27,19,14,k.chip);R(10,26,17,16,k.chip);R(9,33,6,1,'#0b0722');R(22,33,6,1,'#0b0722');R(15,27,1,14,'#0b0722');R(21,27,1,14,'#0b0722')},'#0b0722',150,90);
-  t(k.banco||'Banco Miau',9,17);t('0000 FALSA 0000',9,59);t(k.name||'Don Sin Blanca',9,78);
+  t(k.banco||'Banco Miau',9,17);t((k.num||'').replace(/(.{4})(?=.)/g,'$1 '),9,59);t(k.name||'Don Sin Blanca',9,78);
   R(1,0,148,1,'#ffffff66');R(0,1,1,88,'#ffffff44');R(1,89,148,1,'#00000066');R(149,1,1,88,'#00000055')});
  T.drawImage(f,0,0);for(const[x,y]of[[0,0],[148,0],[0,88],[148,88]])T.clearRect(x,y,2,2);T.fillStyle='#ffffff66';})};
 return{SIMBOLO,SLOT,simbolo,ficha,chapa,canto,tarjeta,FONDO,TINTA,DIBUJO,CHIP}})();
