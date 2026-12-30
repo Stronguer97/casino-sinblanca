@@ -16,7 +16,7 @@ No se empieza una etapa sin cerrar la anterior. Las ideas nuevas se apuntan deba
 
 ## Decisiones
 
-- Estilo: casino nocturno elegante con gatos. Luz cálida, terciopelo, dorados, neón suave, volumen y sombras.
+- Estilo gráfico: pendiente de elegir. Descartado el nocturno elegante con degradados y dorados.
 - Los gatos son el personal: Lumiere en recepción, Levi de crupier y Nami en la ruleta.
 - El dinero ficticio no se agota. El recibo lleva la cuenta de lo "gastado".
 - Dos monedas: fichas (se compran en recepción) y chapas (se ganan por jugar, ganes o pierdas, y no se compran).
