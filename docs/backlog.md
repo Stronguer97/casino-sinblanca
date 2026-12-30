@@ -14,7 +14,7 @@ Gabriel pidió el 30-12-2026 hacer todo lo hablado del tirón, sin parar entre e
 6. **Blackjack y ruleta.** Hechos con la 0.1.8. Blackjack: seis barajas, Levi se planta en 17, 3 a 2, una separación. Ruleta europea.
 7. **Más satisfacción:** gramola con discos escondidos, repetición a cámara lenta, minijuegos sin apostar y vibración acompasada. Hecha con la 0.1.9: siete discos, jardín tras la puerta del fondo con pesca, garra y dardos. Los peluches de la garra (`S.rec.pelu`) son para el apartamento.
 8. **Bar Paco y Neón.** Hechos con la 0.1.10. Bar Paco: una línea, avances (con el consejo de Paco) y doble o nada; 94,5 %. Neón: cinco rodillos, 243 formas y 8 tiradas gratis con multiplicador; 96 %.
-9. **Casino con vida:** clientes con historia, encargos, eventos, zonas nuevas, apartamento, vitrina, gestos y cosas según la fecha.
+9. **Casino con vida.** Hecha con la 0.1.11: tres clientes con historia en cinco capítulos (uno al día o cada 12 jugadas), hasta tres encargos al día, tres sorpresas (apagón, concierto y famosos), Navidad, Halloween, noche y cumpleaños, ascensor a la azotea y al piso (200 bigotes, diez huecos con tres muebles), vitrina de 20 trofeos y cinco gestos según el cariño. La zona "bar" se da por cubierta con la barra de Nobara; la sala VIP llega con el póker.
 10. **Rasca y gana, y póker** contra los gatos, cada uno con su forma de jugar.
 
 Las ideas nuevas se apuntan debajo.

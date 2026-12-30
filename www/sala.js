@@ -6,8 +6,8 @@ const{azar,lim,ease,luz,pon,nitida,suave}=Escenario;
 const MAPA={sala:{lugar:[
  {id:'miau',n:'Miau',que:'Jugar',x:-8.1,z:3.4,mira:'e',m:['miau1'],alto:2.9},
  {id:'miau',n:'Miau',que:'Jugar',x:-5.7,z:3.4,mira:'e',m:['miau2'],alto:2.9,otra:1},
- {id:'recepcion',n:'Recepción',que:'Comprar fichas',x:6.2,z:21.6,mira:'e',m:['recepcion','casilleros'],alto:1.4},
- {id:'vestidor',n:'Vestidor',que:'Cambiarme',x:-6.2,z:19.5,mira:'e',m:['vestidor','perchero','sombreros'],alto:3},
+ {id:'recepcion',n:'Recepción',que:'Comprar fichas',x:6.2,z:21.6,mira:'e',m:['recepcion','casilleros'],alto:1.4,fz:20.2},
+ {id:'vestidor',n:'Vestidor',que:'Cambiarme',x:-6.2,z:19.5,mira:'e',m:['vestidor','perchero','sombreros'],alto:3,fz:18.1},
  {id:'paco',n:'Bar Paco',que:'Jugar',x:-3.1,z:3.4,mira:'e',m:['bar'],alto:2.9},
  {id:'neon',n:'Neón',que:'Jugar',x:3.1,z:3.4,mira:'e',m:['neon'],alto:2.9},
  {id:'blackjack',n:'Blackjack',que:'Jugar',x:-6.2,z:13.6,mira:'e',m:['blackjack'],alto:1.2},
@@ -16,12 +16,15 @@ const MAPA={sala:{lugar:[
  {id:'cajero',n:'Cajero',que:'Abrir el banco',x:8.9,z:23.6,mira:'e',m:['cajero'],alto:2.1},
  {id:'suerte',n:'Gato de la suerte',que:'Acariciar',x:-1.75,z:12.2,mira:'d',fx:0,fz:11.9,m:['suerte'],alto:3.6},
  {id:'gramola',n:'Gramola',que:'Elegir música',x:-8.95,z:23.6,mira:'e',m:['gramola'],alto:2.3},
+ {id:'ascensor',n:'Ascensor',que:'Subir en ascensor',x:-8.85,z:16.65,mira:'e',m:['ascensor'],alto:2.5},
+ {id:'arbol',n:'Árbol de Navidad',que:'Buscar tu regalo',x:3,z:23.6,mira:'e',m:['arbol'],alto:3.6,oculto:1},
+ {id:'calabazas',n:'Calabazas',que:'¿Truco o trato?',x:3,z:23.2,mira:'e',m:['calabazas'],alto:1.2,oculto:1},
  {id:'jardin',n:'Jardín',que:'Salir al jardín',x:0,z:1.3,mira:'e',alto:2.9,caja:[-1.4,0,1.4,.6]},
  {id:'trampilla',n:'Escalera secreta',que:'Bajar',x:0,z:14.95,mira:'e',m:['trampilla'],alto:.6,oculto:1},
- {id:'calle',n:'La calle',que:'Salir',x:0,z:25.4,mira:'f',alto:.4,caja:[-1.7,25.7,1.7,27]}],
+ {id:'calle',n:'La calle',que:'Salir',x:0,z:25.4,mira:'f',alto:.4,fz:25.9,caja:[-1.7,25.7,1.7,27]}],
  // Rectángulos por los que no se pasa: x0, z0, x1, z1
- choque:[[-9.1,0,-2,2.9],[2.1,0,4.2,2.9],[5.1,0,10,3.4],[-8.200,10.2,-4.2,12.9],[4.4,10.2,8,12.9],[-1.25,10.6,1.25,12.6],[3.6,17.4,8.8,20.8],[-8.6,17.6,-3.8,18.3],[8.35,22.2,9.6,23.05],[-9.6,22.1,-8.3,22.9],[-9.5,20,-7.4,20.6],[-4.95,19.9,-3.3,20.7],
- [-9.7,7,-8.4,9.500],[8.4,7,9.7,9.5],...[[-9.3,4.4],[9.3,5],[-9.3,15],[9.3,15],[-2.6,24.9],[2.6,24.9],[-9.3,24.8],[9.3,24.8],[-1.9,6.6],[1.9,6.6],[-1.9,17],[1.9,17]].map(([x,z])=>[x-.3,z-.25,x+.3,z+.25])],
+ choque:[[-9.1,0,-2,2.9],[-9.65,14.85,-8,15.95],[2.1,0,4.2,2.9],[5.1,0,10,3.4],[-8.200,10.2,-4.2,12.9],[4.4,10.2,8,12.9],[-1.25,10.6,1.25,12.6],[3.6,17.4,8.8,20.8],[-8.6,17.6,-3.8,18.3],[8.35,22.2,9.6,23.05],[-9.6,22.1,-8.3,22.9],[-9.5,20,-7.4,20.6],[-4.95,19.9,-3.3,20.7],
+ [-9.7,7,-8.4,9.500],[8.4,7,9.7,9.5],...[[-9.3,4.4],[9.3,5],[9.3,15],[-2.6,24.9],[2.6,24.9],[-9.3,24.8],[9.3,24.8],[-1.9,6.6],[1.9,6.6],[-1.9,17],[1.9,17]].map(([x,z])=>[x-.3,z-.25,x+.3,z+.25])],
  lx:9.65,z0:.75,z1:25.7,
  sofas:[{x:-9,z:9.9,a:-8.95,b:8.5},{x:9,z:9.9,a:8.95,b:8.5}],
  luces:g=>({farol:[[-1.9,6.6],[1.9,6.6],[-1.9,17],[1.9,17]].flatMap(([x,z])=>[g('255,214,150',x,z,2.55,110,110,.6),g('255,170,90',x,z+.3,0,230,150,.2)]),
@@ -36,12 +39,34 @@ sotano:{lugar:[
  choque:[[-5.4,0,-3.4,1.9],[-1,0,1,1.8],[3.3,0,6,1.4],[4.7,1.3,6,2.45],[-1.45,5,1.45,7.05],[2.35,4.8,5.6,6.5],[-6,8.8,-3.55,10]],lx:5.65,z0:.75,z1:10.6,
  luces:g=>({farol:[g('255,220,150',0,6,3,170,150,.7),g('255,190,110',0,6.4,0,460,300,.24)],pant:[],neon:[g('0,0,0',0,0,0,1,1,0),g('255,120,80',-4.4,1,1.500,220,220,.2),g('120,130,255',4.4,1,1.500,220,200,.16)]})},
 patio:{lugar:[
- {id:'adentro',n:'El casino',que:'Entrar al casino',x:0,z:15.3,mira:'f',alto:.4,caja:[-1.4,15.7,1.4,17]},
- {id:'fuente',n:'Fuente',que:'Pescar',x:0,z:9.5,mira:'e',m:['fuente'],alto:2.4},
+ {id:'adentro',n:'El casino',que:'Entrar al casino',x:0,z:15.3,mira:'f',alto:.4,fz:15.9,caja:[-1.4,15.7,1.4,17]},
+ {id:'fuente',n:'Fuente',que:'Pescar',x:0,z:9.5,mira:'e',m:['fuente'],alto:2.4,fz:8},
  {id:'garra',n:'La garra',que:'Probar suerte',x:-5.4,z:3.4,mira:'e',m:['garra'],alto:2.9},
  {id:'dardos',n:'Dardos',que:'Lanzar dardos',x:5.4,z:3,mira:'e',m:['dardos'],alto:2.9}],
  choque:[[-2.1,5.9,2.1,8.1],[-1.55,5.1,1.55,8.85],[-6.4,1.4,-4.4,2.85],[3.9,.5,6.9,1.3],[6.2,3.7,7.2,4.7],[-7.1,10.4,-6.2,12.4],...[[-1.7,3.2],[1.7,3.2],[-1.8,13],[1.8,13]].map(([x,z])=>[x-.25,z-.2,x+.25,z+.2]),...[[-7,7],[7,8],[7,12.5],[-4.4,14.3],[4.6,14.4],[-3,1.3],[3,1.3]].map(([x,z])=>[x-.55,z-.15,x+.55,z+.2])],lx:7.55,z0:.7,z1:15.7,polvo:[0xe8ff80,0xb8ff90,0xfff2a0],
- luces:g=>({farol:[[-1.7,3.2],[1.7,3.2],[-1.8,13],[1.8,13]].flatMap(([x,z])=>[g('255,226,170',x,z,2.35,120,120,.65),g('255,190,110',x,z+.3,0,230,150,.2)]),pant:[g('255,110,180',-5.4,2.8,1.5,170,170,.32)],neon:[g('0,0,0',0,0,0,1,1,0),g('90,200,255',0,7,1,330,260,.26),g('255,180,90',5.4,1.1,1.7,190,150,.24)]})}};
+ luces:g=>({farol:[[-1.7,3.2],[1.7,3.2],[-1.8,13],[1.8,13]].flatMap(([x,z])=>[g('255,226,170',x,z,2.35,120,120,.65),g('255,190,110',x,z+.3,0,230,150,.2)]),pant:[g('255,110,180',-5.4,2.8,1.5,170,170,.32)],neon:[g('0,0,0',0,0,0,1,1,0),g('90,200,255',0,7,1,330,260,.26),g('255,180,90',5.4,1.1,1.7,190,150,.24)]})},
+piso:{lugar:[
+ {id:'bajar',n:'Ascensor',que:'Coger el ascensor',x:0,z:9.25,mira:'f',alto:.4,fz:9.6,caja:[-1.2,9.5,1.2,10.6]},
+ {id:'catalogo',n:'Catálogo',que:'Amueblar el piso',x:0,z:1.6,mira:'e',m:['ventana'],alto:2.6,fz:.2},
+ {id:'cama',n:'Cama',que:'Dormir',x:-2.55,z:3,mira:'i',m:['cama1','cama2','cama3'],alto:1.2,fx:-4.2,fz:2.4},
+ {id:'sofa',n:'Sofá',que:'Echarme un rato',x:-3.5,z:6.4,mira:'i',m:['sofa1','sofa2','sofa3'],alto:1.2,fx:-4.7,fz:6.4,oculto:1},
+ {id:'ocio',n:'Ocio',que:'Entretenerme',x:4.6,z:5.8,mira:'e',m:['ocio1','ocio2','ocio3'],alto:1.700,fz:4.7,oculto:1},
+ {id:'rascador',n:'Rascador',que:'Afilar las uñas',x:3.6,z:8.1,mira:'d',m:['rascador1','rascador2','rascador3'],alto:1.900,fx:4.8,fz:8.1,oculto:1},
+ {id:'vitrina',n:'Vitrina',que:'Ver los trofeos',x:2.55,z:1.6,mira:'e',m:['vitrina'],alto:2.2,fz:.6},
+ {id:'estante',n:'Estante',que:'Saludar a los peluches',x:4.5,z:1.500,mira:'e',m:['estante'],alto:2.9,fz:.4}],
+ choque:[[1.6,0,3.5,.95],[3.4,0,6,.85]],lx:5.6,z0:.75,z1:9.6,
+ luces:g=>({farol:[g('255,214,150',0,5.6,0,560,400,.2)],pant:[],neon:[g('0,0,0',0,0,0,1,1,0),g('120,140,255',0,.6,1.6,220,170,.24),g('255,220,150',2.55,.7,1.3,120,130,.26)]})},
+azotea:{lugar:[
+ {id:'bajar',n:'Ascensor',que:'Coger el ascensor',x:0,z:10.2,mira:'f',alto:.4,fz:10.6,caja:[-1.3,10.5,1.3,11.6]},
+ {id:'telescopio',n:'Telescopio',que:'Mirar el cielo',x:-4.8,z:3,mira:'e',m:['telescopio'],alto:2,fz:2},
+ {id:'hamaca',n:'Hamaca',que:'Tumbarme',x:5,z:4.8,mira:'e',m:['hamaca'],alto:1.700,fz:3.7},
+ {id:'mesa_dj',n:'Mesa de mezclas',que:'Pinchar un disco',x:0,z:3.4,mira:'e',m:['mesa_dj'],alto:1.700,fz:2.2},
+ {id:'pista',n:'Pista de baile',que:'Bailar',x:0,z:6.8,mira:'f',alto:.6,fz:4.3}],
+ choque:[[-5.3,1.3,-4.3,2.3],[3.5,3,6.500,4.15],[-1.3,1.6,1.3,2.6],[-2.8,.6,-1.8,1.4],[1.8,.6,2.8,1.4],[-6.2,7.5,-3.8,8.5]],lx:6.6,z0:1,z1:10.5,polvo:[0xffffff,0xc8d8ff,0xffe9c0],
+ luces:g=>({farol:[g('255,214,150',-4,0,2.4,260,120,.22),g('255,214,150',4,0,2.4,260,120,.22),g('255,190,110',-5,8,1,200,160,.24)],pant:[g('255,90,190',-1.2,5.6,0,240,170,.34),g('90,220,255',1.2,7.4,0,240,170,.34),g('255,220,90',1.4,5.4,0,200,150,.26)],neon:[g('0,0,0',0,0,0,1,1,0),g('190,130,255',0,2.2,1.4,300,170,.28)]})}};
+// Los muebles y adornos que se ponen y se quitan suman aquí sus choques
+for(const k in MAPA){MAPA[k].fijo=MAPA[k].choque;MAPA[k].cosas=[]}
+const ENTRADA={sala:[0,22],patio:[0,15],sotano:[0,3.6],piso:[0,9],azotea:[0,10]};
 let Z=MAPA.sala,donde_='sala';const LUGAR=MAPA.sala.lugar,abiertos=()=>Z.lugar.filter(l=>!l.oculto),RADIO=.34;
 const PERSONAL=[{de:'levi',x:-6.2,z:10,lleva:{cab:'chistera',cue:'pajarita',cue2:'chaleco'},di:['Siéntate. Hoy reparto yo.','Yo nunca voy de farol. Casi nunca.','El veintiuno es un número precioso.']},
  {de:'nami',x:6.2,z:10,lleva:{cue:'pajarita',cue2:'chaleco'},di:['Si la bola se mueve, la persigo. No lo puedo evitar.','La ruleta está recién engrasada.','Rojo. O negro. O verde.']},
@@ -80,10 +105,17 @@ const posa=(a,anda,dt,vel=0)=>{const c=suave.matches;a.vel+=((anda?1:0)-a.vel)*M
  a.q.scale.set(a.tam*(1+ap-bo),a.tam*(1-ap+bo));a.q.y=-b*20;a.s.scale.set((a.tam/1.72)*(1-b*.3));a.c.position.set(enX(a.x),enY(a.z));a.c.zIndex=a.dur?a.z+1.6:a.z};
 
 /* ---------- Escena ---------- */
+const en=(z,f)=>{const a=[Z,malla,M];Z=z;malla=z.malla;M=z.m;try{return f()}finally{[Z,malla,M]=a}};
+const mallar=z=>{z.malla??=new Uint8Array(NX*NZ);en(z,()=>{for(let j=0;j<NZ;j++)for(let i=0;i<NX;i++)malla[j*NX+i]=libre(aX(i),aZ(j))?1:0})};
+// Un punto libre al que se puede llegar andando
+const hueco=(id,cerca)=>en(MAPA[id],()=>{const[ex,ez]=ENTRADA[id],e={x:ex,z:ez};for(let i=0;i<200;i++){const p={x:azar(-Z.lx+.6,Z.lx-.6),z:azar(Z.z0+.6,Z.z1-1)};if(cerca&&donde_===id&&Math.hypot(p.x-yo.x,p.z-yo.z)>cerca||!libre(p.x,p.z,.55)||Z.lugar.some(l=>!l.oculto&&Math.hypot(l.x-p.x,l.z-p.z)<.8))continue;const f=camino(e,p).at(-1);if(f&&Math.hypot(f.x-p.x,f.z-p.z)<.4)return p}return e});
+// Cosas sueltas que se cogen al pasar
+const deja=({mapa,x,z,dib,al})=>{const m=MAPA[mapa],s=new PIXI.Sprite(nitida(dib));s.anchor.set(.5);s.scale.set(1.5);s.zIndex=z;m.v.cosas.addChild(s);const o={s,x,z,al,f:azar(0,6),b:0,quita(){const i=m.cosas.indexOf(o);if(i>=0){m.cosas.splice(i,1);s.destroy()}}};m.cosas.push(o);return o};
+const pasoCosas=dt=>{for(const o of[...Z.cosas]){const q=suave.matches;o.s.position.set(enX(o.x),enY(o.z)-13-(q?0:Math.sin(t*3+o.f)*3));if((o.b-=dt)<0){o.b=azar(.7,1.4);chispas(o.s.x,o.s.y,3,o.z)}if(!quieta&&Math.hypot(yo.x-o.x,yo.z-o.z)<.8){chispas(enX(o.x),enY(o.z)-15,14,o.z);yo.feliz=1.2;yo.salto=0;o.quita();o.al()}}};
 // Prepara un mapa entero. Las piezas de cada uno viven en Z.v y pasan a V al entrar en él
 async function prepara(id){
  const z=MAPA[id],base=`img/${id}/`,m=z.m=await(await fetch(base+'medidas.json')).json(),T=await Escenario.cargar(base,['suelo','muebles']);Z=z;M=m;
- z.malla=malla=new Uint8Array(NX*NZ);for(let j=0;j<NZ;j++)for(let i=0;i<NX;i++)malla[j*NX+i]=libre(aX(i),aZ(j))?1:0;
+ mallar(z);
  const v=z.v={mundo:new PIXI.Container(),bajo:new PIXI.Container(),cosas:new PIXI.Container(),luces:new PIXI.Container(),mueble:{},chispa:[]},w=v.mundo;w.visible=false;V.nodo.addChild(w);
  pon(T.suelo,0,0,m.w,m.h,w);v.cosas.sortableChildren=true;w.addChild(v.bajo,v.cosas,v.luces);
  for(const q of m.muebles){const s=pon(new PIXI.Texture({source:T.muebles.source,frame:new PIXI.Rectangle(...q.p,q.c[2]*2,q.c[3]*2)}),...q.c,v.cosas);s.zIndex=q.z;v.mueble[q.n]=s}
@@ -99,7 +131,7 @@ async function montar(o){
  V.flecha=new PIXI.Graphics();[[-10,0,20],[-8,2,16],[-6,4,12],[-4,6,8],[-2,8,4]].forEach(([x,y,a])=>V.flecha.rect(x-2,y-2,a+4,6).fill(0x0b0722));[[-10,0,20],[-8,2,16],[-6,4,12],[-4,6,8],[-2,8,4]].forEach(([x,y,a])=>V.flecha.rect(x,y,a,2).fill(0xffd23f));V.flecha.visible=false;V.luces.addChild(V.flecha);
  V.palo=new PIXI.Container();V.palo.visible=false;nodo.addChild(V.palo);V.palo.addChild(new PIXI.Graphics().circle(0,0,46).fill({color:0x1c1244,alpha:.55}).stroke({width:4,color:0x8a74e0,alpha:.9}));V.bola=new PIXI.Graphics().circle(0,0,21).fill(0xffd23f).stroke({width:4,color:0x0b0722});V.palo.addChild(V.bola);
  yo=crea(quien,0,24.6);personal();
- for(let i=0;i<3;i++){const p=[[-7,8],[4,8],[-3.2,21.500]][i],a=crea(cliente(i),...p);a.cliente=1;a.espera=azar(1,5);a.di=['Una más y me voy.','Mi primo acarició la estatua siete veces y no ha vuelto igual.','He visto un ratón. Le he dejado pasar, por educación.','Hoy tengo el bigote caliente.','¿Has visto qué moqueta?','He venido por la leche gratis.','Mi sistema no falla. Fallo yo.','Voy ganando. En espíritu.'];gente.push(a)}
+ for(let i=0;i<3;i++){const p=[[-7,8],[4,8],[-3.2,21.500]][i],a=crea(cliente(i),...p);a.cliente=1;a.espera=azar(1,5);a.id=Object.keys(Vida.CLI)[i];a.di=Vida.CLI[a.id].di;gente.push(a)}
  ponDiscos();Escenario.alta('sala',{nodo,paso,encuadre});abreTrampilla(o.sotano);
  const n=nodo;n.eventMode='static';n.hitArea={contains:()=>true};
  n.on('pointerdown',e=>{if(quieta||dedo)return;if(despierta())return;dedo={id:e.pointerId,x:e.global.x,y:e.global.y,t:performance.now()}});
@@ -112,17 +144,18 @@ const ponDiscos=()=>{for(const id in MAPA){const z=MAPA[id];for(const d of z.dis
 const pasoDiscos=dt=>{const l=Z.discos||[];for(let i=l.length-1;i>=0;i--){const o=l[i],{d,s}=o,q=suave.matches;s.position.set(enX(d.x),enY(d.z)-15-(q?0:Math.sin(t*2.6+o.f)*4));s.rotation=q?0:Math.sin(t*1.7+o.f)*.25;if((o.b-=dt)<0){o.b=azar(.9,1.8);chispas(s.x,s.y,3,d.z)}
  if(!quieta&&Math.hypot(yo.x-d.x,yo.z-d.z)<.75){l.splice(i,1);s.destroy();chispas(enX(d.x),enY(d.z)-20,22,d.z);yo.feliz=1.6;yo.salto=0;avisa('disco',d.id)}}};
 const sueltaTodo=()=>{dedo=palo=null;if(V.palo)V.palo.visible=false;teclas.clear()};
-const cliente=i=>({de:'mio',pelo:['#6a8ad8','#8a8fb0','#7a4a30'][i],marca:['calcetines','manchas','rayas'][i],ojos:Gatos.OJOS[i][0],lleva:[{cab:'gorra',cue:'cascabel'},{cara:'redondas',cue:'bufanda'},{cab:'cordobes',cue:'corbata'}][i]});
+const cliente=i=>Object.values(Vida.CLI)[i].g;
 // Si eliges a alguien del personal, Isa le cubre el turno
-const personal=()=>{const G=MAPA.sala.gente;if(donde_!=='sala')return;for(const p of PERSONAL){const g=quien.de===p.de?{de:'isa',lleva:{cue:p.lleva.cue||'pajarita',cue2:p.lleva.cue2}}:{de:p.de,lleva:p.lleva};if(!p.a){p.a=crea(g,p.x,p.z);p.a.di=p.di;G.push(p.a)}else if(p.a.g.de!==g.de)viste(p.a,g);p.a.di=quien.de===p.de?[`Hoy cubro yo a ${Gatos.RAZA[p.de].n}.`,...p.di.slice(1)]:p.di}};
+const personal=()=>{const G=MAPA.sala.gente,fg=Vida.gorro();if(donde_!=='sala')return;for(const p of PERSONAL){const g=quien.de===p.de?{de:'isa',lleva:{cue:p.lleva.cue||'pajarita',cue2:p.lleva.cue2}}:{de:p.de,lleva:{...p.lleva}};if(fg)g.lleva.cab=fg;if(!p.a){p.a=crea(g,p.x,p.z);p.a.id=p.de;p.a.di=p.di;G.push(p.a)}else if(p.a.g.de!==g.de)viste(p.a,g);p.a.di=quien.de===p.de?[`Hoy cubro yo a ${Gatos.RAZA[p.de].n}.`,...p.di.slice(1)]:p.di}};
 const encuadre=(w,h)=>{W=w;A=h;esc=Math.max(Math.min(w/355,h/600),w/(M.w-24),h/(M.h-60));paso(0)};
 const dondeCam=()=>{const vw=W/esc,vh=A/esc,x=lim(enX(cam.x)-vw/2,12,M.w-vw-12),y=lim(enY(cam.z)-42-vh*.52,-50,Math.max(-50,M.h-vh+70));return[x,y]};
 function toca(gx,gy){const[cx,cy]=dondeCam(),x=gx/esc+cx,y=gy/esc+cy;
  if(raton&&Math.hypot(x-enX(raton.x),y-enY(raton.z)+8)<34){cazado();return}
  if(Math.hypot(x-enX(yo.x),y-enY(yo.z)+38)<30){acaricia(yo);return}
  const g=gente.filter(a=>Math.hypot(x-enX(a.x),y-enY(a.z)+38)<32).sort((a,b)=>b.z-a.z)[0];
- const l=abiertos().find(l=>l.m?.some(n=>{const s=M.muebles.find(m=>m.n===n).c;return x>s[0]&&x<s[0]+s[2]&&y>s[1]&&y<s[1]+s[3]})||l.caja&&x>enX(l.caja[0])&&x<enX(l.caja[2])&&y>enY(l.caja[1])-l.alto*M.cf*M.u&&y<enY(l.caja[3]));
- if(g&&(g.cliente||!l)){acaricia(g);dice(g);return}
+ const l=abiertos().find(l=>l.m?.some(n=>{const s=M.muebles.find(m=>m.n===n).c;return V.mueble[n].visible&&x>s[0]&&x<s[0]+s[2]&&y>s[1]&&y<s[1]+s[3]})||l.caja&&x>enX(l.caja[0])&&x<enX(l.caja[2])&&y>enY(l.caja[1])-l.alto*M.cf*M.u&&y<enY(l.caja[3]));
+ const h=g||gente.find(a=>a.av&&Math.hypot(x-enX(a.x),y-enY(a.z)+104)<24);if(h){const c=h.id?avisa('charla',h.id):0;if(c===1||c&&!l){h.feliz=1;h.salto=0;return}if(c)return ve(l)}
+ if(g&&(g.cliente||g.inv||!l)){acaricia(g);dice(g);return}
  if(g)dice(g);
  if(l)return ve(l);
  const p={x:lim((x-M.x0)/M.u,-Z.lx,Z.lx),z:lim((y-M.y0)/M.sf/M.u,Z.z0,Z.z1)};meta=null;yo.ruta=camino(yo,p);const f=yo.ruta.at(-1);if(f){V.marca.position.set(enX(f.x),enY(f.z));V.marca.visible=true;V.marca.t=0;Sonido.marimba(659)}}
@@ -150,42 +183,74 @@ const pasoRaton=dt=>{if(!raton){if(donde_==='sala'&&!quieta&&!sueno&&(proximo-=d
  const m=raton;m.t+=dt;if(m.espera>0){m.espera-=dt}else if(!m.ruta.length){if(m.vueltas--<=0){if(m.fin)return quitaRaton();m.fin=1;m.vueltas=0;m.ruta=camino(m,HUECO)}else for(let i=0;i<12;i++){const p={x:azar(-9,9),z:azar(2,20)};if(libre(p.x,p.z)&&Math.hypot(p.x-yo.x,p.z-yo.z)>4){m.ruta=camino(m,p);break}}}
  const p=m.ruta[0];if(p&&m.espera<=0){const cer=Math.hypot(yo.x-m.x,yo.z-m.z)<2.6,v=(cer?5.4:3.7)*dt,dx=p.x-m.x,dz=p.z-m.z,d=Math.hypot(dx,dz);if(dx)m.lado=dx>0?1:-1;if(d<=v){m.x=p.x;m.z=p.z;m.ruta.shift();if(!m.ruta.length&&!m.fin)m.espera=azar(.4,1.6)}else{m.x+=dx/d*v;m.z+=dz/d*v}}
  m.s.texture=texRaton()[p&&m.espera<=0?Math.floor(m.t*12)%2:0];m.s.scale.x=1.8*m.lado;m.s.position.set(enX(m.x),enY(m.z));m.s.zIndex=m.z;if(!quieta&&Math.hypot(yo.x-m.x,yo.z-m.z)<.55)cazado()};
+const acuesta=s=>{yo.lecho=s;yo.ruta=[];sueno=2;ocio=0;yo.dur=1;yo.x=s.a;yo.z=s.b;yo.v='f';Sonido.ronroneo()};
 // Si nadie toca nada, el gato busca un sofá y se duerme
 let ocio=0,sueno=0;const SIESTA=28;
-const despierta=()=>{ocio=0;if(!sueno)return false;const era=sueno;sueno=0;if(era>1){yo.dur=0;const s=Z.sofas.find(s=>s.a===yo.sofa);yo.x=s.x;yo.z=s.z;yo.v='f';yo.salto=0}else yo.ruta=[];avisa('despierta',era>2);return era>1};
-const pasoSiesta=dt=>{if(quieta||donde_!=='sala'||Escenario.viva!=='sala')return;if(palo||teclas.size||(yo.ruta.length&&!sueno)){ocio=0;return}ocio+=dt;
- if(!sueno&&ocio>SIESTA){const s=[...Z.sofas].sort((a,b)=>Math.abs(a.x-yo.x)-Math.abs(b.x-yo.x))[0];sueno=1;yo.sofa=s.a;yo.ruta=camino(yo,s);avisa('bosteza')}
- else if(sueno===1&&!yo.ruta.length){const s=Z.sofas.find(s=>s.a===yo.sofa);sueno=2;ocio=0;yo.dur=1;yo.x=s.a;yo.z=s.b;yo.v='f';Sonido.ronroneo()}
+const despierta=()=>{ocio=0;if(!sueno)return false;const era=sueno;sueno=0;if(era>1){yo.dur=0;const s=yo.lecho;yo.x=s.x;yo.z=s.z;yo.v='f';yo.salto=0}else yo.ruta=[];avisa('despierta',era>2);return era>1};
+const pasoSiesta=dt=>{if(quieta||!sueno&&donde_!=='sala'||Escenario.viva!=='sala')return;if(palo||teclas.size||(yo.ruta.length&&!sueno)){ocio=0;return}ocio+=dt;
+ if(!sueno&&ocio>SIESTA){const s=[...Z.sofas].sort((a,b)=>Math.abs(a.x-yo.x)-Math.abs(b.x-yo.x))[0];sueno=1;yo.lecho=s;yo.ruta=camino(yo,s);avisa('bosteza')}
+ else if(sueno===1&&!yo.ruta.length)acuesta(yo.lecho)
  else if(sueno===2){yo.zz=(yo.zz||0)-dt;if(yo.zz<0){yo.zz=.9;const z=nitida(V.zeta??=Gatos.sobre(Gatos.lienzo(7,8),()=>{R(1,1,5,1,'#fff');P([[4,2],[6,2],[3,6],[1,6]],'#fff');R(1,6,5,1,'#fff')})),s=new PIXI.Sprite(z);s.scale.set(2);V.luces.addChild(s);V.chispa.push({s,x:enX(yo.x)+8,y:enY(yo.z)-70,vx:azar(4,14),vy:-22,g:0,t:0,d:2.200})}if(ocio>3.200){sueno=3;avisa('suena')}}};
 
-function paso(dt){t+=dt;const q=suave.matches;pasoDiscos(dt);pasoRaton(dt);pasoSiesta(dt);
+/* ---------- Gestos ---------- */
+let ges=null;const AT={vaso:()=>Gatos.sobre(Gatos.lienzo(9,11),()=>layer(()=>{P([[1,1],[7,1],[6,9],[2,9]],'#bfe8ff');P([[2,4],[6,4],[6,9],[2,9]],'#4fe3ec');R(2,2,1,6,'#fff')},'#0b0722',9,11)),mesa:()=>Gatos.sobre(Gatos.lienzo(18,18),()=>layer(()=>{R(8,5,2,11,'#7a3a1a');R(4,15,10,2,'#7a3a1a');E(8.5,4,7.5,2.6,'#c8701e');E(8.5,3.4,6,1.4,'#e89a4a')},'#0b0722',18,18)),caja:()=>Gatos.sobre(Gatos.lienzo(34,24),()=>layer(()=>{R(3,6,28,16,'#c8935a');R(3,6,28,3,'#8a5a30');P([[3,6],[0,1],[12,1],[15,6]],'#dcae74');P([[31,6],[33,1],[22,1],[19,6]],'#dcae74');R(15,9,4,13,'#e8c890');E(8,16,2,1.5,'#8a5a30');R(24,13,4,6,'#a8743e')},'#0b0722',34,24))};
+const pieza=(n,x,y,k)=>{const s=new PIXI.Sprite(V.ras['g_'+n]??=nitida(AT[n]()));s.anchor.set(.5,1);s.scale.set(1.9);s.position.set(x,y);V.cosas.addChild(s);s.zIndex=k;return s};
+const finGesto=()=>{if(!ges)return;for(const s of ges.p)s.destroy();ges=null;yo.q.rotation=0;yo.q.x=0;yo.dur=0};
+const gesto=k=>{finGesto();yo.ruta=[];meta=null;V.marca.visible=false;yo.v='f';ges={k,t:0,p:[]};const x=enX(yo.x),y=enY(yo.z);if(k==='vaso'){yo.v='d';ges.p=[pieza('mesa',x+36,y+3,yo.z+.1),pieza('vaso',x+34,y-25,yo.z+.2)]}if(k==='caja')ges.p=[pieza('caja',x,y+7,yo.z+.2)]};
+const pasoGesto=(anda,dt)=>{const g=ges;if(!g)return;if(anda||quieta||g.t>({baila:5,tumba:9,gira:.75,vaso:2.4,caja:9})[g.k])return finGesto();const a=g.t,q=suave.matches;g.t+=dt;const n=g.t,H=23*yo.tam;
+ if(g.k==='baila'){const i=Math.floor(n*4.4);yo.v=['f','d','f','i'][i%4];if(i!==Math.floor(a*4.4)&&i%2)yo.salto=0;if(Math.floor(n*2)!==Math.floor(a*2)){nota_(yo);yo.feliz=.4}}
+ if(g.k==='tumba'){yo.q.rotation=Math.min(1,n*4)*1.5;yo.q.x=-22;yo.q.y=-9;yo.q.texture=yo.tex.f[n%3<2?6:7]}
+ if(g.k==='gira'&&!q){const r=ease(lim(n/.7))*6.283;yo.q.rotation=r;yo.q.x=-H*Math.sin(r);yo.q.y=-H+H*Math.cos(r)-Math.sin(lim(n/.7)*3.14)*44;if(n>=.7&&a<.7){yo.q.rotation=0;yo.salto=0;yo.feliz=1;chispas(enX(yo.x),enY(yo.z)-10,14,yo.z)}}
+ if(g.k==='vaso'){const s=g.p[1],x=enX(yo.x),y=enY(yo.z);yo.q.x=n<.62?Math.sin(n*10)*2.500:0;if(n<.62)s.x=x+34+Math.max(0,n-.2)*30;else if(n<.9){const k=(n-.62)/.28;s.x=x+47+k*12;s.y=y-25+k*k*30;s.rotation=k*2}else if(s.visible){s.visible=false;chispas(x+60,y,16,yo.z+1);yo.v='f';yo.feliz=1.1}}
+ if(g.k==='caja'){const s=g.p[0];s.scale.set(1.9*(1+Math.sin(n*17)*Math.exp(-n*6)*.12),1.9*(1-Math.sin(n*17)*Math.exp(-n*6)*.12));yo.q.y=-2+(q?0:Math.max(0,Math.sin(n*1.7))*-6)}};
+const nota_=a=>{const x=V.ras.notas_??=nitida(Gatos.dibujo('notas','#ffe04a')),s=new PIXI.Sprite(x);s.anchor.set(.5);s.scale.set(2);V.luces.addChild(s);V.chispa.push({s,x:enX(a.x)+azar(-24,24),y:enY(a.z)-78,vx:azar(-14,14),vy:-34,g:0,t:0,d:1.3})};
+// Avisos sobre la cabeza: ! si tiene un encargo, … si tiene algo que contar
+const AV={};const avi=c=>AV[c]??=nitida(Gatos.sobre(Gatos.lienzo(15,17),()=>layer(()=>{E(7,6.5,6,5.5,c==='!'?'#ffd23f':'#fff');P([[5,11],[10,11],[7,15]],c==='!'?'#ffd23f':'#fff');if(c==='!'){R(6,3,3,5,'#8a1a30');R(6,9,3,2,'#8a1a30')}else for(const x of[3,6,9])R(x,6,2,2,'#1a1040')},'#0b0722',15,17)));
+
+function paso(dt){t+=dt;const q=suave.matches;pasoDiscos(dt);pasoCosas(dt);avisa('paso',dt);pasoRaton(dt);pasoSiesta(dt);
  let vx=0,vz=0,anda=false,vel=4.6;if(palo){vx=palo.x;vz=palo.y}else for(const k of teclas){vx+=TEC[k][0];vz+=TEC[k][1]}
  const m=Math.hypot(vx,vz);
  if(m>.16&&!quieta){if(teclas.size){yo.ruta=[];meta=null;V.marca.visible=false}const s=vel*Math.min(1,m)/m;anda=mueve(yo,vx*s,vz*s/.82,dt);vel*=Math.min(1,m)}
  else if(yo.ruta.length){anda=sigue(yo,vel,dt);if(!yo.ruta.length){if(meta&&yo.atasco)yo.ruta=camino(yo,meta);yo.atasco=0;if(!yo.ruta.length)meta?llega():V.marca.visible=false}}
- posa(yo,anda,dt,vel);if(anda)rastro(dt);
+ posa(yo,anda,dt,vel);pasoGesto(anda,dt);if(anda)rastro(dt);
  for(const a of gente){let an=false;if(a.cliente){if(a.ruta.length)an=sigue(a,1.7,dt);else if((a.espera-=dt)<0&&!q){a.espera=azar(3,9);for(let i=0;i<8;i++){const p={x:azar(-9,9),z:azar(4,24)};if(libre(p.x,p.z)){a.ruta=camino(a,p);break}}}}
-  else{const d=yo.x-a.x,cer=Math.hypot(d,yo.z-a.z)<5;a.v=cer&&Math.abs(d)>1.6?(d>0?'d':'i'):'f';if(cer&&!a.vio&&Escenario.viva==='sala'&&!quieta){a.vio=1;a.salto=0}if(!cer&&Math.hypot(d,yo.z-a.z)>8)a.vio=0}
-  posa(a,an,dt,1.7)}
+  else if(a.ruta.length){an=sigue(a,2.6,dt)}else{const d=yo.x-a.x,cer=Math.hypot(d,yo.z-a.z)<5;a.v=cer&&Math.abs(d)>1.6?(d>0?'d':'i'):'f';if(cer&&!a.vio&&Escenario.viva==='sala'&&!quieta){a.vio=1;a.salto=0}if(!cer&&Math.hypot(d,yo.z-a.z)>8)a.vio=0}
+  if(V.baile&&!an&&!q){a.bt=(a.bt??azar(0,.5))-dt;if(a.bt<0){a.bt=azar(.5,.7);a.salto=0;a.giro=(a.giro||0)+1}a.v=['f','d','f','i'][(a.giro||0)%4]}posa(a,an,dt,1.7);if(a.av)a.av.y=-104+(q?0:Math.sin(t*4+a.fase)*4)}
  // lugar que tienes a mano
- const c=abiertos().map(l=>[Math.hypot(l.x-yo.x,(l.z-yo.z)),l]).sort((a,b)=>a[0]-b[0])[0],n=c[0]<1.35?c[1]:null;if(n!==cerca){cerca=n;avisa('cerca',n)}
- V.flecha.visible=!!cerca&&!quieta;if(cerca){const f=cerca.id==='calle'?[0,25.9]:cerca.id==='adentro'?[0,15.9]:cerca.id==='fuente'?[0,8]:[cerca.fx??cerca.x,cerca.fz??cerca.z-(cerca.id==='recepcion'||cerca.id==='vestidor'?1.4:1.700)];V.flecha.position.set(enX(f[0]),enY(f[1])-cerca.alto*M.cf*M.u-22+(q?0:Math.sin(t*5)*4))}
+ const c=abiertos().map(l=>[Math.hypot(l.x-yo.x,(l.z-yo.z)),l]).sort((a,b)=>a[0]-b[0])[0],n=c[0]<1.35&&sueno<2?c[1]:null;if(n!==cerca){cerca=n;avisa('cerca',n)}
+ V.flecha.visible=!!cerca&&!quieta&&!sueno&&!ges;if(cerca){const f=[cerca.fx??cerca.x,cerca.fz??cerca.z-1.700];V.flecha.position.set(enX(f[0]),enY(f[1])-cerca.alto*M.cf*M.u-22+(q?0:Math.sin(t*5)*4))}
  if(V.marca.visible){V.marca.t+=dt;V.marca.scale.set(1+(q?0:Math.sin(V.marca.t*7)*.13))}
  for(const f of V.farol)f.s.alpha=f.al*(q?1:.94+.06*Math.sin(t*2.2+f.f));V.pant.forEach((f,i)=>f.s.alpha=f.al*(q?1:.8+.2*(Math.floor(t*(3+i*.7)+f.f)%2)));V.neon.forEach((f,i)=>f.s.alpha=f.al*(q?1:i?.92+.08*Math.sin(t*1.7+f.f):(t%9<.07||(t%9>.15&&t%9<.2))?.2:.95+.05*Math.sin(t*3)));
  for(const p of V.polvo){p.y-=p.v*dt;if(p.y<130){p.y=M.h;p.x=azar(40,M.w-40)}p.s.position.set(p.x+Math.sin(t*.6+p.f)*9,p.y);p.s.alpha=p.b*(.6+.4*Math.sin(t*2+p.f))}
  V.chispa=V.chispa.filter(c=>{c.t+=dt;c.vy+=c.g*dt;c.x+=c.vx*dt;c.y+=c.vy*dt;c.s.position.set(c.x,c.y);c.s.alpha=1-(c.t/c.d)**2;if(c.t<c.d)return true;c.s.destroy();return false});
  const k=dt?Math.min(1,dt*(q?20:5)):1;cam.x+=(yo.x-cam.x)*k;cam.z+=(yo.z-cam.z)*k;const[cx,cy]=dondeCam();V.mundo.scale.set(esc);if(V.nace>0){V.nace-=dt;V.mueble.trampilla.alpha=lim(1-V.nace/1.4);V.temblor=.1}V.temblor=Math.max(0,(V.temblor||0)-dt);const te=q?0:V.temblor*14;V.mundo.position.set(-cx*esc+azar(-te,te),-cy*esc+azar(-te,te));avisa('cuadro')}
 
-return{ponDiscos,get lugares(){return abiertos()},LUGAR,montar,ve,abreTrampilla,despierta,CHISME,habla0(){const a=Z.gente[0];a&&dice(a)},get mapa(){return donde_},
+return{hueco,deja,gesto,
+ // Enseña u oculta piezas de un mapa y suma los choques de las que se ven
+ muestra(id,f){const m=MAPA[id].v.mueble;for(const n in m)m[n].visible=!!f(n)},
+ choques(id,l){const z=MAPA[id];z.choque=[...z.fijo,...l];mallar(z);if(z===Z&&yo&&!libre(yo.x,yo.z)){const k=celda(yo);yo.x=aX(k%NX);yo.z=aZ(k/NX|0);yo.ruta=[]}},
+ oculta(id,l,si){MAPA[id].lugar.find(x=>x.id===l).oculto=!!si},
+ // Objetos pequeños colocados sobre los muebles
+ pega(id,l){const z=MAPA[id];for(const s of z.pegado||[])s.destroy();en(z,()=>z.pegado=l.map(o=>{const s=new PIXI.Sprite(nitida(o.c));s.anchor.set(.5,.93);s.scale.set(.62);s.position.set(enX(o.x),enY(.4)-o.y*M.cf*M.u);s.zIndex=o.z;z.v.cosas.addChild(s);return s}))},
+ lamina(id){const z=MAPA[id];return{img:Object.values(z.v.mueble)[0].texture.source.resource,de:n=>{const m=z.m.muebles.find(m=>m.n===n);return[...m.p,m.c[2]*2,m.c[3]*2]}}},
+ avisos(q){for(const a of MAPA.sala.gente){const k=q[a.id]||'';if((a.avk||'')===k)continue;a.avk=k;a.av?.destroy();a.av=null;if(k){a.av=new PIXI.Sprite(avi(k));a.av.anchor.set(.5,.5);a.av.scale.set(1.8);a.av.y=-104;a.c.addChild(a.av)}}},
+ invita(g,x,z,di,id){const a=en(MAPA.sala,()=>crea(g,x,z));MAPA.sala.v.cosas.addChild(a.c);a.inv=1;a.di=di;a.id=id;MAPA.sala.gente.push(a);en(MAPA.sala,()=>{chispas(enX(x),enY(z)-40,14,z)});return a},
+ manda(a,x,z){a.ruta=en(MAPA.sala,()=>camino(a,{x,z}))},
+ echa(a){const G=MAPA.sala.gente,i=G.indexOf(a);if(i<0)return;G.splice(i,1);a.c.destroy({children:true});a.tex.source.destroy()},
+ diceA:(a,x)=>{if(donde_==='sala')dice(a,x)},baila(si){V.baile=si},notas:a=>nota_(a),cerca:a=>donde_==='sala'?Math.hypot(a.x-yo.x,a.z-yo.z):99,
+ flash(a){if(donde_!=='sala'||suave.matches)return;const s=pon(luz('255,255,255'),enX(a.x)+azar(-60,60),enY(a.z)-azar(20,90),130,130,V.luces,{c:1,add:1});V.chispa.push({s,x:s.x,y:s.y,vx:0,vy:0,g:0,t:0,d:.28})},
+ // A dormir en un sitio: x, z donde se levanta; a, b donde se tumba
+ duerme(s){finGesto();acuesta(s)},
+ ponDiscos,get lugares(){return abiertos()},LUGAR,montar,ve,abreTrampilla,despierta,CHISME,habla0(){const a=Z.gente[0];a&&dice(a)},get mapa(){return donde_},
  busca:id=>Object.values(MAPA).flatMap(m=>m.lugar).find(l=>l.id===id),
  // Pasa a otro mapa y aparece en un punto
- irA(id,x,z,v='f'){despierta();if(raton)quitaRaton();activa(id);yo.x=x;yo.z=z;yo.v=v;yo.salto=0;cam={x,z};encuadre(W,A)},
+ irA(id,x,z,v='f'){despierta();finGesto();if(raton)quitaRaton();activa(id);yo.x=x;yo.z=z;yo.v=v;yo.salto=0;cam={x,z};encuadre(W,A)},
  // La estatua se abre: chispas, temblor y un susto
  secreto(){abreTrampilla(true);const m=V.mueble.trampilla;m.alpha=0;V.nace=1.4;chispas(enX(0),enY(14),40,15);yo.salto=0;if(yo.z>13&&Math.abs(yo.x)<1.5)yo.z=15},
  golpe(){V.temblor=.35;yo.salto=0;chispas(enX(0),enY(1.6)-60,8,3)},
  vestir(g){quien=g;if(yo){viste(yo,g);personal()}},
  // Entras desde la calle y das unos pasos solo
- llegar(){if(donde_!=='sala')activa('sala');ocio=0;yo.x=0;yo.z=25.6;yo.v='e';cam={x:0,z:22.5};yo.ruta=[{x:0,z:22.3}];meta=null;for(const a of gente)a.vio=0},
+ llegar(){finGesto();if(donde_!=='sala')activa('sala');ocio=0;yo.x=0;yo.z=25.6;yo.v='e';cam={x:0,z:22.5};yo.ruta=[{x:0,z:22.3}];meta=null;for(const a of gente)a.vio=0},
  // Al volver de un juego, el gato da un salto
  volver(){yo.v='f';yo.salto=0},
  congela(v){quieta=v;ocio=0;if(v)sueltaTodo()},
