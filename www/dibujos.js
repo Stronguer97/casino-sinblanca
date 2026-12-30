@@ -20,9 +20,10 @@ const chapa=()=>sobre(lienzo(15,15),()=>layer(()=>{for(let i=0;i<10;i++)px(7+Mat
 const canto=c=>sobre(lienzo(34,12),()=>{layer(()=>{E(16.5,5,15,3.6,c);R(2,5,30,4,c);E(16.5,8,15,2.6,c);for(const x of[5,13,20,28])R(x,7,3,3,'#fff');E(16.5,4,9,1.8,'#fff');E(16.5,4,7,1.2,c)},'#0b0722',34,12)});
 
 /* ---------- Tarjeta de 150x90 ---------- */
-const FONDO=[['#0d4b54','Petróleo'],['#98103b','Frambuesa'],['#241d32','Negro'],['#5b2f86','Morado'],['#1a6b42','Verde'],['#c8541a','Naranja'],['#1f4fa8','Azul'],['#e8709a','Rosa'],['#c89a2a','Dorado'],['#c8d0e8','Plata']];
+const FONDO=[['#0d4b54','Petróleo'],['#98103b','Frambuesa'],['#241d32','Negro'],['#5b2f86','Morado'],['#1a6b42','Verde'],['#c8541a','Naranja'],['#1f4fa8','Azul'],['#e8709a','Rosa'],['#c89a2a','Dorado'],['#c8d0e8','Plata'],['#ffffff','Blanco'],['#7af0ff','Celeste'],['#c8f060','Lima'],['#ff4f5a','Coral'],['#7a4a30','Chocolate']];
 const TINTA=[['#ffffff','Blanco'],['#ffd23f','Oro'],['#ffb0d0','Rosa'],['#7af0ff','Neón'],['#1a1030','Negro']];
-const DIBUJO=[['liso','Lisa'],['degradado','Degradado'],['rayas','Rayas'],['rombos','Rombos'],['lunares','Lunares'],['huellas','Huellas'],['estrellas','Estrellas'],['olas','Olas'],['ciudad','Ciudad'],['holo','Holográfica']];
+const DIBUJO=[['liso','Lisa'],['degradado','Degradado'],['rayas','Rayas'],['rombos','Rombos'],['lunares','Lunares'],['huellas','Huellas'],['estrellas','Estrellas'],['olas','Olas'],['ciudad','Ciudad'],['holo','Holográfica'],['damero','Damero'],['corazones','Corazones'],['atardecer','Atardecer'],['circuito','Circuito'],['camuflaje','Camuflaje']];
+const MARCO=[['','Sin marco'],['#ffd23f','Oro'],['#dfe4fa','Plata'],['#ff4f8b','Neón rosa'],['#4fe3ec','Neón azul']],PINTA=['','#ffffff','#0b0722','#ff3b5c','#ffd23f','#5cf08a','#4fb8f0','#a24bff','#ff9ac0','#ff8a3a','#8a4a24','#8a86a8'];
 const CHIP=[['#ffd23f','Dorado'],['#dfe4fa','Plateado'],['#ff9ac0','Rosa']];
 const pat={liso(){},degradado(a,b){grad(0,0,150,90,[a,b])},rayas(a,b){for(let y=0;y<90;y++)for(let x=0;x<150;x++)if((x+y)%22<9)px(x,y,b)},
  rombos(a,b){for(let y=0;y<90;y++)for(let x=0;x<150;x++){const d=Math.abs(x%24-12)+Math.abs(y%24-12);if(d===11||d<3)px(x,y,b)}},lunares(a,b){for(let j=0;j<6;j++)for(let i=0;i<9;i++)E(i*18+(j%2)*9,j*17+4,4,4,b)},
@@ -30,6 +31,10 @@ const pat={liso(){},degradado(a,b){grad(0,0,150,90,[a,b])},rayas(a,b){for(let y=
  estrellas(a,b){let s=9;const r=()=>(s=s*16807%2147483647)/2147483647;for(let i=0;i<46;i++){const x=r()*150|0,y=r()*90|0;px(x,y,b);if(i%3===0){R(x-2,y,5,1,b);R(x,y-2,1,5,b)}}},
  olas(a,b){for(let x=0;x<150;x++)for(let j=0;j<4;j++){const y=30+j*17+Math.sin(x/11+j*1.4)*5;R(x,y,1,j===3?40:4,b)}},
  ciudad(a,b){let s=4;const r=()=>(s=s*16807%2147483647)/2147483647;E(122,20,9,9,'#ffe98a');for(let x=0;x<150;x+=13){const h=22+r()*34|0;R(x,90-h,12,h,b);for(let y=93-h;y<88;y+=5)for(let i=2;i<10;i+=4)if(r()>.45)R(x+i,y,2,2,'#ffd23f')}},
+ damero(a,b){for(let y=0;y<90;y+=10)for(let x=0;x<150;x+=10)if((x+y)/10%2)R(x,y,10,10,b)},corazones(a,b){for(let j=0;j<5;j++)for(let i=0;i<8;i++){const x=i*20+(j%2)*10,y=j*20+6;E(x-2,y,2.5,2.5,b);E(x+3,y,2.5,2.5,b);P([[x-5,y+1],[x+6,y+1],[x+.5,y+7]],b)}},
+ atardecer(a,b){grad(0,0,150,62,['#3a1670','#a83a90','#ff7a5a','#ffd23f']);E(75,56,20,20,'#fff0a0');R(0,62,150,28,b);for(let y=64;y<90;y+=4)R(75-(90-y),y,(90-y)*2,1,'#fff0a0')},
+ circuito(a,b){let s=11;const r=()=>(s=s*16807%2147483647)/2147483647;for(let i=0;i<26;i++){let x=r()*150|0,y=r()*90|0;for(let j=0;j<4;j++){const d=6+r()*20|0;if(j%2){R(x,y,1,d,b);y+=d}else{R(x,y,d,1,b);x+=d}}R(x-1,y-1,3,3,b)}},
+ camuflaje(a,b){let s=7;const r=()=>(s=s*16807%2147483647)/2147483647;for(let i=0;i<34;i++)E(r()*150,r()*90,5+r()*11,3+r()*7,i%3?b:'#00000055')},
  holo(){const c=['#ff9ad8','#c8a4ff','#9ad0ff','#9affd8','#fff0a0','#ffb8a0'];for(let y=0;y<90;y++)for(let x=0;x<150;x++){const v=(x*.6+y+Math.sin(y/9)*9)/18,i=Math.floor(v);px(x,y,c[((v-i)*16>B[(x&3)+(y&3)*4]?i+1:i)%6])}}};
 const letra=(t,x,y,c,o={})=>{const l=lienzo(170,30),q=l.getContext('2d',{willReadFrequently:true});q.font='18.6667px "Jersey 10"';q.textBaseline='alphabetic';q.fillText(t,2,20);const d=q.getImageData(0,0,170,30).data,w=Math.min(168,Math.ceil(q.measureText(t).width)),dx=o.der?x-w:x;for(let j=0;j<30;j++)for(let i=0;i<170;i++)if(d[(j*170+i)*4+3]>110)px(dx+i-2,y+j-20,c)};
 const luz=c=>parseInt(c.slice(1,3),16)*.3+parseInt(c.slice(3,5),16)*.6+parseInt(c.slice(5),16)*.1;
@@ -37,9 +42,12 @@ const tarjeta=(k,c)=>{c??=lienzo(150,90);if(c.width!==150||c.height!==90){c.widt
  const f=lienzo(150,90);sobre(f,()=>{R(0,0,150,90,k.col);pat[k.pat]?.(k.col,k.col2);
   // letras con sombra para que se lean sobre cualquier dibujo
   const clara=luz(k.tinta)>120,s=clara?'#0b0722':'#ffffff',t=(a,x,y,o)=>{for(const[i,j]of[[-1,0],[1,0],[0,-1],[0,1],[1,1]])letra(a,x+i,y+j,s,o);letra(a,x,y,k.tinta,o)};
-  T.imageSmoothingEnabled=false;if(SIMBOLO[k.pic])T.drawImage(simbolo(k.pic),88,20,56,56);
-  layer(()=>{R(9,27,19,14,k.chip);R(10,26,17,16,k.chip);R(9,33,6,1,'#0b0722');R(22,33,6,1,'#0b0722');R(15,27,1,14,'#0b0722');R(21,27,1,14,'#0b0722')},'#0b0722',150,90);
-  t(k.banco||'Banco Miau',9,17);t((k.num||'').replace(/(.{4})(?=.)/g,'$1 '),9,59);t(k.name||'Don Sin Blanca',9,78);
+  const v=k.ver||{},z=56*(k.tam||1);T.imageSmoothingEnabled=false;if(SIMBOLO[k.pic])T.drawImage(simbolo(k.pic),116-z/2,48-z/2,z,z);
+  if(v.chip)layer(()=>{R(9,27,19,14,k.chip);R(10,26,17,16,k.chip);R(9,33,6,1,'#0b0722');R(22,33,6,1,'#0b0722');R(15,27,1,14,'#0b0722');R(21,27,1,14,'#0b0722')},'#0b0722',150,90);
+  if(k.dib)for(let i=0;i<3375;i++){const c=PINTA[parseInt(k.dib[i],16)];if(c)R(i%75*2,(i/75|0)*2,2,2,c)}
+  for(const p of k.peg||[])if(SIMBOLO[p.s]){const w=28*p.z;T.drawImage(simbolo(p.s),Math.round(p.x-w/2),Math.round(p.y-w/2),w,w)}
+  if(v.banco)t(k.banco||'Banco Miau',9,17);if(v.num)t((k.num||'').replace(/(.{4})(?=.)/g,'$1 '),9,59);if(v.name)t(k.name||'Don Sin Blanca',9,78);
+  if(k.marco){for(const[i,c]of[[0,k.marco],[1,k.marco],[2,'#0b0722']]){R(i,i,150-2*i,1,c);R(i,89-i,150-2*i,1,c);R(i,i,1,90-2*i,c);R(149-i,i,1,90-2*i,c)}}
   R(1,0,148,1,'#ffffff66');R(0,1,1,88,'#ffffff44');R(1,89,148,1,'#00000066');R(149,1,1,88,'#00000055')});
  T.drawImage(f,0,0);for(const[x,y]of[[0,0],[148,0],[0,88],[148,88]])T.clearRect(x,y,2,2);T.fillStyle='#ffffff66';})};
-return{SIMBOLO,SLOT,simbolo,ficha,chapa,canto,tarjeta,FONDO,TINTA,DIBUJO,CHIP}})();
+return{SIMBOLO,SLOT,simbolo,ficha,chapa,canto,tarjeta,FONDO,TINTA,DIBUJO,CHIP,MARCO,PINTA}})();
