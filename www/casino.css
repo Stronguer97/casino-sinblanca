@@ -122,3 +122,6 @@ dl.datos{margin-bottom:0}
 .boletos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:4px}.boletos button{background:#2a1e60;box-shadow:0 0 0 4px #3a2c78;padding:10px 4px;display:grid;justify-items:center;gap:6px;font:400 30px/1 var(--pix);color:#ffd23f}.boletos button:disabled{opacity:.45}.boletos canvas{width:66px}.datos .mini{width:28px;height:28px;display:block}.datos dd{align-self:center}
 #rs{touch-action:none}#rA.gana{color:#ffd23f;font-size:32px}
 #kMan #kSu{font-size:30px;min-height:58px;width:100%}@media (max-height:700px){#kMan>div{gap:10px}#kMan #kSu{min-height:48px;font-size:26px}#kMan .fila .px{min-height:46px;font-size:24px}.kj{font-size:17px;min-width:66px}.kj span{font-size:21px}.kq{font-size:18px}.kn{font-size:25px}}
+/* mis discos */
+.discos .mio{display:flex;gap:14px;align-items:stretch}.mio [data-m]{flex:1;min-width:0}.mio [data-m] span{min-width:0;overflow-wrap:anywhere}.discos .mio .px{flex:none;width:60px;justify-content:center;padding:0 0 5px;font-size:26px}
+.plato.lp{width:168px}.lps{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:18px 4px 18px}.lps button{height:44px;box-shadow:0 0 0 4px #3a2c78}.lps [aria-pressed=true]{box-shadow:0 0 0 4px #fff}
