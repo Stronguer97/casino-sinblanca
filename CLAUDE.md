@@ -6,10 +6,10 @@ App de Android (Capacitor) con juegos de casino de mentira. Todo el texto, en es
   - `casino.js`: partida guardada, marcadores, ventanas (recepción, vestidor, ajustes, resumen) y paso entre pantallas. `banco.js`: cuentas, tarjetas y bolsa; todo pago en bigotes pasa por `Banco.paga` o `Banco.mueve`. `cuidar.js`: necesidades del gato y la barra. `gramola.js`: los discos y sus escondites. `recreo.js`: pesca, garra y dardos. `repe.js`: repetición de premios y vídeo para compartir. `novedades.js`: historial y actualizaciones.
   - `sala.js`: los mapas por los que anda el gato (`MAPA`). Para ampliarlos: mueble en `arte/<mapa>.html` y su `lugar` y `choque` en `sala.js`.
   - `miau.js`: la tragaperras de gatos, reglas incluidas. `escenario.js`: el lienzo de PixiJS que comparten la sala y los juegos.
-  - `blackjack.js`, `ruleta.js`: un juego por archivo, con `montar`, `entrar`, `salir` y `ocupada`; se dan de alta en `JUEGOS` (`casino.js`). El resultado se guarda antes de animarlo. `cartas.js`: la baraja. `fiesta.js`: relojes, premios y monedas que comparten.
+  - `blackjack.js`, `ruleta.js`: un juego por archivo, con `montar`, `entrar`, `salir` y `ocupada`; se dan de alta en `JUEGOS` (`casino.js`). El resultado se guarda antes de animarlo. `paco.js`, `neon.js`: las otras dos tragaperras, con `rodillos.js` en común. `cartas.js`: la baraja. `fiesta.js`: relojes, premios y monedas que comparten.
   - `gatos.js`: razas, ropa y posturas. Una prenda nueva es una entrada en `ROPA`. `dibujos.js`: símbolos, fichas y tarjeta. `pixel.js`: trazos básicos, compartidos con `arte/`.
   - `entrada.js`: la fachada. `sonido.js` y `musica.js`: todo el audio, generado sin archivos.
-- `arte/`: dibuja las capas de `www/img/`. No van a mano: se cambia el dibujo y se ejecuta `sh arte/generar.sh [entrada|sala|sotano|patio|miau|blackjack]`.
+- `arte/`: dibuja las capas de `www/img/`. No van a mano: se cambia el dibujo y se ejecuta `sh arte/generar.sh [entrada|sala|sotano|patio|miau|blackjack|paco|neon]`.
 - `android/`: proyecto nativo. `UpdaterPlugin.java` descarga e instala las actualizaciones; `CopiaPlugin.java` guarda y abre la copia de seguridad y comparte vídeos.
 - `.github/workflows/apk.yml`: cada subida a `main` compila, firma y publica la versión `0.1.N`.
 - Firma: está solo en el secreto `FIRMA` de GitHub. Nunca se escribe en el repositorio.
@@ -21,4 +21,5 @@ App de Android (Capacitor) con juegos de casino de mentira. Todo el texto, en es
 - No cambiar `appId`, la clave de firma ni la clave de guardado `sinblanca1`: se perderían las actualizaciones o las partidas.
 - El repositorio es la fuente de actualizaciones y debe ser público. No subir nada privado.
 - La tragaperras devuelve el 94,4 % exacto. Si se tocan `STR` o `PAY`, recalcularlo y corregir el texto de Premios (`miau.js`).
+- Bar Paco devuelve el 94,5 % con los avances bien jugados (`Paco.RTP` lo calcula) y Neón, el 96,0 %. Si se tocan `T` o `PAY`, recalcularlo y corregir su texto de Premios.
 - Nunca dinero real, anuncios ni marcas reales de bancos.

@@ -12,6 +12,26 @@ const SIMBOLO={
  huella:['Huella',G28(()=>{E(14,18,7,6,'#ff9ac0');E(5,12,2.500,3.5,'#ff9ac0');E(10,6,2.5,3.5,'#ff9ac0');E(18,6,2.500,3.5,'#ff9ac0');E(23,12,2.5,3.5,'#ff9ac0')})],
  corazon:['Corazón',G28(()=>{E(9,10,6,6,'#ff3b6c');E(19,10,6,6,'#ff3b6c');P([[3,12],[25,12],[14,25]],'#ff3b6c');R(6,7,3,2,'#ffc0d0')})],
  luna:['Luna',G28(()=>{for(let y=2;y<27;y++)for(let x=2;x<27;x++)if(Math.hypot(x-13,y-14)<11&&Math.hypot(x-18,y-11)>9)px(x,y,'#ffe98a')})]};
+// La fruta de Bar Paco y los tubos de Neón van aparte: no salen ni en la garra ni en las tarjetas
+const FRUTA={siete:SIMBOLO.siete,bar:['BAR',G28(()=>{for(const y of[2,11,20]){R(2,y,24,7,'#0b0722');R(3,y+1,22,5,'#e8305a')}word('BAR',5,11,1,'#fff');R(5,4,18,1,'#ffb3c0');R(5,22,18,1,'#ffb3c0')})],
+ campana:['Campana',G28(()=>{E(14,11,8,8,'#ffd23f');P([[6,11],[22,11],[25,21],[3,21]],'#ffd23f');R(2,20,24,3,'#e8a020');E(14,24,3,2.5,'#c8741e');R(9,7,2,9,'#fff6c0');R(12,2,4,2,'#c8741e')})],
+ sandia:['Sandía',G28(()=>{for(let y=6;y<25;y++)for(let x=1;x<27;x++){const d=Math.hypot(x-14,y-6);if(d<13)px(x,y,d>11.5?'#1f7a3a':d>9.8?'#c8f0a0':'#e8304a')}for(const[x,y]of[[8,9],[14,8],[20,9],[11,13],[17,13],[14,16]])R(x,y,1,2,'#2a0c14')})],
+ uvas:['Uvas',G28(()=>{for(const[x,y]of[[7,10],[14,9],[21,10],[10,15],[18,15],[14,20],[14,14]]){E(x,y,4,4,'#8a3ad0');R(x-2,y-2,2,2,'#d8a8ff')}R(13,1,2,5,'#6a4a20');P([[15,4],[23,1],[21,7]],'#4fb84f')})],
+ naranja:['Naranja',G28(()=>{E(14,15,11,11,'#ff8a1a');E(13,14,9,9,'#ffa03a');for(const[x,y]of[[10,18],[16,20],[19,14],[14,11]])px(x,y,'#e06a08');R(7,9,4,2,'#ffe0b0');P([[14,5],[22,1],[20,7]],'#4fb84f')})],
+ limon:['Limón',G28(()=>{E(14,14,11,8.5,'#ffe03a');E(3,14,2.5,2.5,'#ffe03a');E(25,14,2.5,2.5,'#ffe03a');E(13,13,8,5.5,'#fff06a');R(7,9,5,2,'#fffbd0');for(const[x,y]of[[12,18],[17,17],[19,12]])px(x,y,'#d8a818')})],
+ cerezas:SIMBOLO.cerezas};
+const tubo=(c,l,extra)=>()=>{const v=(k,g)=>{for(const p of l)for(let i=0;i<p.length-1;i++){const[a,b]=p[i],[x,y]=p[i+1],n=Math.max(1,Math.ceil(Math.hypot(x-a,y-b)*1.5));for(let j=0;j<=n;j++)R(Math.round(a+(x-a)*j/n)-g,Math.round(b+(y-b)*j/n)-g,1+g*2,1+g*2,k)}};v(c+'38',2);v(c,1);v('#ffffff',0);extra?.()},arco=(x,y,r,a=0,b=6.29,s=1)=>Array.from({length:19},(_,i)=>{const t=a+(b-a)*i/18;return[x+Math.cos(t)*r,y+Math.sin(t)*r*s]});
+const TUBO={gato:['Gato, comodín',tubo('#ffe04a',[[[5,12],[5,4],[10,8],[18,8],[23,4],[23,12],[23,18],[19,23],[9,23],[5,18],[5,12]],[[10,13],[10,16]],[[18,13],[18,16]],[[13,19],[15,19]]])],
+ rayo:['Rayo, tiradas gratis',tubo('#fff04a',[[[17,3],[7,15],[13,15],[10,25],[21,12],[15,12],[17,3]]])],
+ diamante:['Diamante',tubo('#5ad8ff',[[[8,5],[20,5],[25,11],[14,24],[3,11],[8,5]],[[3,11],[25,11]],[[10,11],[14,23],[18,11]]])],
+ corazon:['Corazón',tubo('#ff3a7a',[[[14,24],[4,14],[4,8],[8,5],[12,6],[14,10],[16,6],[20,5],[24,8],[24,14],[14,24]]])],
+ luna:['Luna',tubo('#c88aff',[[...arco(13,14,10,-1.0,-5.2)],[[18.4,5.5],[13,10],[12,15],[14,19],[17.8,22.8]]])],
+ copa:['Copa',tubo('#4affb0',[[[4,5],[24,5],[14,16],[4,5]],[[14,16],[14,24]],[[9,24],[19,24]],[[17,9],[22,2]]])],
+ pez:['Pez',tubo('#ff9a3a',[arco(11,14,8,0,6.29,.7),[[19,14],[25,8],[25,20],[19,14]],[[7,12],[7,13]]])],
+ nota:['Nota',tubo('#ff7ae0',[arco(8,21,3,0,6.29,.8),arco(20,18,3,0,6.29,.8),[[11,20],[11,6],[23,3],[23,17]]])],
+ cereza:['Cereza',tubo('#ff5a5a',[arco(8,20,4.5),arco(20,20,4.5),[[9,15],[16,4],[20,15]],[[16,4],[23,5]]])]};
+const PACO=['siete','bar','campana','sandia','uvas','naranja','limon','cerezas'],NEON=['gato','rayo','diamante','corazon','luna','copa','pez','nota','cereza'];
+const fruta=n=>sobre(lienzo(28,28),()=>FRUTA[n][1]()),neon=n=>sobre(lienzo(28,28),()=>TUBO[n][1]());
 const SLOT=['levi','nobara','lumiere','isa','nami','sardina','ovillo','raton'];
 const simbolo=n=>sobre(lienzo(28,28),()=>SIMBOLO[n][1]());
 const ficha=(c='#e8305a')=>sobre(lienzo(15,15),()=>layer(()=>{E(7,7,6,6,c);for(const[a,b]of[[-1,-6],[-1,5],[-6,-1],[5,-1]])R(7+a,7+b,2,2,'#fff');E(7,7,3,3,'#fff');E(7,7,2,2,c)},'#0b0722',15,15));
@@ -50,4 +70,4 @@ const tarjeta=(k,c)=>{c??=lienzo(150,90);if(c.width!==150||c.height!==90){c.widt
   if(k.marco){for(const[i,c]of[[0,k.marco],[1,k.marco],[2,'#0b0722']]){R(i,i,150-2*i,1,c);R(i,89-i,150-2*i,1,c);R(i,i,1,90-2*i,c);R(149-i,i,1,90-2*i,c)}}
   R(1,0,148,1,'#ffffff66');R(0,1,1,88,'#ffffff44');R(1,89,148,1,'#00000066');R(149,1,1,88,'#00000055')});
  T.drawImage(f,0,0);for(const[x,y]of[[0,0],[148,0],[0,88],[148,88]])T.clearRect(x,y,2,2);T.fillStyle='#ffffff66';})};
-return{SIMBOLO,SLOT,simbolo,ficha,chapa,canto,tarjeta,FONDO,TINTA,DIBUJO,CHIP,MARCO,PINTA}})();
+return{FRUTA,TUBO,PACO,NEON,fruta,neon,SIMBOLO,SLOT,simbolo,ficha,chapa,canto,tarjeta,FONDO,TINTA,DIBUJO,CHIP,MARCO,PINTA}})();
