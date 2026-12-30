@@ -243,7 +243,7 @@ const pays=()=>open(`<h2 id="dt">Premios</h2><p>Tres iguales en una línea. Con 
  <p>El comodín vale por cualquier símbolo. Se juegan siempre las cinco líneas:</p>
  <div class="lines">${LIN.map((l,i)=>`<svg viewBox="0 0 60 60" aria-hidden="true">${[0,1,2].map(r=>[0,1,2].map(c=>`<rect x="${c*20+1}" y="${r*20+1}" width="18" height="18" rx="4" fill="${l[c]===r?LC[i]:'#0000001a'}"/>`).join('')).join('')}</svg>`).join('')}</div>
  <p>La máquina devuelve a la larga el 94,4 % de lo apostado, así que la banca siempre acaba ganando. 10 ${T().cur} equivalen a 1 €.</p>
- <p class="n">Llevas ${N(S.spins)} tiradas y tu mejor premio es de ${N(S.best)}.</p>
+ <p class="n">Llevas ${N(S.spins)} tiradas y tu mejor premio es de ${N(S.best)}.${mine.version?` Versión ${esc(mine.version)}.`:''}</p>
  <button class="ghost" id="zero">Empezar de cero</button>`)||($('zero').onclick=e=>{if(e.target.dataset.ok){S={...S,bal:200,bet:10,wag:0,won:0,dep:0,spins:0,best:0};save();clear();paint();net();$('prize').textContent=0;say(T().idle);D.close()}else{e.target.dataset.ok=1;e.target.textContent='¿Seguro? Pulsa otra vez para borrar la partida'}});
 const themes=()=>{open(`<h2 id="dt">Tema</h2><p>Cambia el aspecto. El saldo y los premios son los mismos.</p>${Object.entries(TH).map(([k,t])=>`<button class="th" data-t="${k}" aria-pressed="${k===S.t}" style="background:${t.col}">${use(k,k==='gatos'?4:7)}<span><b>${t.name}</b>${t.desc}</span></button>`).join('')}`);
  D.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{S.t=b.dataset.t;save();theme();paint();D.close()})};
