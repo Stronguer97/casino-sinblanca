@@ -12,22 +12,25 @@ Gabriel pidió el 30-12-2026 hacer todo lo hablado del tirón, sin parar entre e
 4. **Secretos, copia de seguridad y resumen.** Hecha con la 0.1.6.
 5. **Economía, banco, bolsa y cuidar del gato.** Hecha con la 0.1.7 (ver abajo).
 6. **Blackjack y ruleta.** Hechos con la 0.1.8. Blackjack: seis barajas, Levi se planta en 17, 3 a 2, una separación. Ruleta europea.
-7. **Más satisfacción:** gramola con discos escondidos, repetición a cámara lenta, minijuegos sin apostar y vibración acompasada. Hecha con la 0.1.9: siete discos, jardín tras la puerta del fondo con pesca, garra y dardos. Los peluches de la garra (`S.rec.pelu`) son para el apartamento.
+7. **Más satisfacción:** gramola con discos escondidos, repetición a cámara lenta, minijuegos sin apostar y vibración acompasada. Hecha con la 0.1.9: siete discos, jardín tras la puerta del fondo con pesca, garra y dardos. Los peluches de la garra (`S.rec.pelu`) se exponen en la galería.
 8. **Bar Paco y Neón.** Hechos con la 0.1.10. Bar Paco: una línea, avances (con el consejo de Paco) y doble o nada; 94,5 %. Neón: cinco rodillos, 243 formas y 8 tiradas gratis con multiplicador; 96 %.
 9. **Casino con vida.** Hecha con la 0.1.11: tres clientes con historia en cinco capítulos (uno al día o cada 12 jugadas), hasta tres encargos al día, tres sorpresas (apagón, concierto y famosos), Navidad, Halloween, noche y cumpleaños, ascensor a la azotea y al piso (200 bigotes, diez huecos con tres muebles), vitrina de 20 trofeos y cinco gestos según el cariño. La zona "bar" se da por cubierta con la barra de Nobara; la sala VIP llega con el póker.
-10. **Rasca y gana, y póker** contra los gatos, cada uno con su forma de jugar.
+10. **Rasca y gana, y póker.** Hechos con la 0.1.12. Rasca: tres precios, 92 %, premio decidido al comprar. Sala VIP por el ascensor a partir de 50 jugadas. Póker Texas Hold'em sin límite contra Nobara (calcula), Levi (va de farol) y Lumiere (prudente); no ven cartas ajenas y la casa no se queda nada.
+
+11. **Solo casino.** Hecha con la 0.1.12. Gabriel decidió el 30-12-2026 sacar del casino las necesidades del gato y el piso con sus muebles. Lo pagado se devuelve al banco una vez; `S.vida` y `S.piso` se guardan sin usarse. En su lugar, la galería: vitrina, estante de peluches, pared de la fama y estatua. El cariño sube jugando, con caricias y con caprichos de la barra, con tope diario, y nunca baja.
+
+Con esto queda hecho todo lo hablado. Lo siguiente sale de lo que Gabriel vaya probando y de "Otras ideas".
 
 Las ideas nuevas se apuntan debajo.
 
-## Economía, banco y tamagotchi
+## Economía y banco
 
 Aprobada por Gabriel (30-12-2026). La moneda se llama **bigotes** (elegido por Gabriel: "más gracioso"), nunca euros. El nombre está solo en `MONEDA` (`casino.js`). Un bigote son 10 fichas.
 
-- **Tres monedas.** Los bigotes viven en las cuentas y pagan comida, apartamento, acciones y fichas. Las fichas solo sirven para apostar y se cambian de vuelta al salir. Las chapas se ganan jugando, son para cosméticos y no se cambian.
+- **Tres monedas.** Los bigotes viven en las cuentas y pagan fichas, acciones y caprichos. Las fichas solo sirven para apostar y se cambian de vuelta al salir. Las chapas se ganan jugando, son para cosméticos y no se cambian.
 - **Se acaba el dinero gratis.** El saldo de antes pasa a la cuenta Diario (mínimo 100). Paga diaria de 30 a 60 según los días seguidos. Quien se arruina friega platos en la barra (10 por ronda, 3 al día salvo que esté arruinado): nunca se queda sin jugar.
 - **Banco.** Varias cuentas y traspasos. Cada tarjeta va unida a una cuenta, con su diseño y un límite opcional.
 - **Acciones.** Empresas inventadas con noticias que mueven los precios, sin conexión. Un paso por minuto, también con la app cerrada, y los precios tienden a su valor base.
-- **Tamagotchi.** Hambre, energía, higiene y ánimo. Un gato contento trae regalos y desbloquea gestos. Nunca enferma ni muere.
 
 ## Decisiones
 
@@ -58,12 +61,12 @@ Todas le gustan a Gabriel. Lo prioritario es "Más satisfacción" y "Útiles".
 - **Útiles:** copia de seguridad de la partida · resumen de rachas, premios y juego favorito.
 - **Easter eggs:** puerta secreta a un sótano clandestino · ratón que da chapas si lo pillas · máquina rota que funciona a golpes · dormirse en un sofá y soñar · cosas según la hora o la fecha (noche, Navidad, Halloween, cumpleaños).
 - **Un casino con vida:** clientes habituales con historias que avanzan · encargos del personal · eventos sorpresa (apagón, concierto, famoso) · zonas nuevas (bar, azotea, sala VIP, jardín).
-- **Tu rincón:** apartamento para decorar · vitrina de trofeos · gestos del gato (bailar, tumbarse, tirar un vaso).
+- **Tu rincón:** vitrina de trofeos · gestos del gato (bailar, tumbarse, tirar un vaso).
 
 ## Otras ideas
 
+- En qué gastar bigotes, propuesto a Gabriel y sin decidir: barajas, tapetes y fichas a tu gusto, y mesas y salas que se abren pagando
 - Fichas que se arrastran, se apilan y suenan distinto según el montón
 - Celebraciones por tamaño: de un detalle a la sala entera
 - Retos diarios, álbum de logros y gatos que reaccionan a las rachas
 - Cosméticos: dorsos de cartas, fichas, tapetes, tarjetas y sombreros para los gatos
-- Póker: Levi va de farol y Lumiere es prudente

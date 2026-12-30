@@ -17,14 +17,15 @@ const MAPA={sala:{lugar:[
  {id:'suerte',n:'Gato de la suerte',que:'Acariciar',x:-1.75,z:12.2,mira:'d',fx:0,fz:11.9,m:['suerte'],alto:3.6},
  {id:'gramola',n:'Gramola',que:'Elegir música',x:-8.95,z:23.6,mira:'e',m:['gramola'],alto:2.3},
  {id:'ascensor',n:'Ascensor',que:'Subir en ascensor',x:-8.85,z:16.65,mira:'e',m:['ascensor'],alto:2.5},
+ {id:'quiosco',n:'Rasca y gana',que:'Comprar un rasca',x:8.9,z:16.35,mira:'e',m:['quiosco'],alto:2.7},
  {id:'arbol',n:'Árbol de Navidad',que:'Buscar tu regalo',x:3,z:23.6,mira:'e',m:['arbol'],alto:3.6,oculto:1},
  {id:'calabazas',n:'Calabazas',que:'¿Truco o trato?',x:3,z:23.2,mira:'e',m:['calabazas'],alto:1.2,oculto:1},
  {id:'jardin',n:'Jardín',que:'Salir al jardín',x:0,z:1.3,mira:'e',alto:2.9,caja:[-1.4,0,1.4,.6]},
  {id:'trampilla',n:'Escalera secreta',que:'Bajar',x:0,z:14.95,mira:'e',m:['trampilla'],alto:.6,oculto:1},
  {id:'calle',n:'La calle',que:'Salir',x:0,z:25.4,mira:'f',alto:.4,fz:25.9,caja:[-1.7,25.7,1.7,27]}],
  // Rectángulos por los que no se pasa: x0, z0, x1, z1
- choque:[[-9.1,0,-2,2.9],[-9.65,14.85,-8,15.95],[2.1,0,4.2,2.9],[5.1,0,10,3.4],[-8.200,10.2,-4.2,12.9],[4.4,10.2,8,12.9],[-1.25,10.6,1.25,12.6],[3.6,17.4,8.8,20.8],[-8.6,17.6,-3.8,18.3],[8.35,22.2,9.6,23.05],[-9.6,22.1,-8.3,22.9],[-9.5,20,-7.4,20.6],[-4.95,19.9,-3.3,20.7],
- [-9.7,7,-8.4,9.500],[8.4,7,9.7,9.5],...[[-9.3,4.4],[9.3,5],[9.3,15],[-2.6,24.9],[2.6,24.9],[-9.3,24.8],[9.3,24.8],[-1.9,6.6],[1.9,6.6],[-1.9,17],[1.9,17]].map(([x,z])=>[x-.3,z-.25,x+.3,z+.25])],
+ choque:[[-9.1,0,-2,2.9],[8.2,14.7,9.7,15.65],[-9.65,14.85,-8,15.95],[2.1,0,4.2,2.9],[5.1,0,10,3.4],[-8.200,10.2,-4.2,12.9],[4.4,10.2,8,12.9],[-1.25,10.6,1.25,12.6],[3.6,17.4,8.8,20.8],[-8.6,17.6,-3.8,18.3],[8.35,22.2,9.6,23.05],[-9.6,22.1,-8.3,22.9],[-9.5,20,-7.4,20.6],[-4.95,19.9,-3.3,20.7],
+ [-9.7,7,-8.4,9.500],[8.4,7,9.7,9.5],...[[-9.3,4.4],[9.3,5],[-2.6,24.9],[2.6,24.9],[-9.3,24.8],[9.3,24.8],[-1.9,6.6],[1.9,6.6],[-1.9,17],[1.9,17]].map(([x,z])=>[x-.3,z-.25,x+.3,z+.25])],
  lx:9.65,z0:.75,z1:25.7,
  sofas:[{x:-9,z:9.9,a:-8.95,b:8.5},{x:9,z:9.9,a:8.95,b:8.5}],
  luces:g=>({farol:[[-1.9,6.6],[1.9,6.6],[-1.9,17],[1.9,17]].flatMap(([x,z])=>[g('255,214,150',x,z,2.55,110,110,.6),g('255,170,90',x,z+.3,0,230,150,.2)]),
@@ -45,17 +46,16 @@ patio:{lugar:[
  {id:'dardos',n:'Dardos',que:'Lanzar dardos',x:5.4,z:3,mira:'e',m:['dardos'],alto:2.9}],
  choque:[[-2.1,5.9,2.1,8.1],[-1.55,5.1,1.55,8.85],[-6.4,1.4,-4.4,2.85],[3.9,.5,6.9,1.3],[6.2,3.7,7.2,4.7],[-7.1,10.4,-6.2,12.4],...[[-1.7,3.2],[1.7,3.2],[-1.8,13],[1.8,13]].map(([x,z])=>[x-.25,z-.2,x+.25,z+.2]),...[[-7,7],[7,8],[7,12.5],[-4.4,14.3],[4.6,14.4],[-3,1.3],[3,1.3]].map(([x,z])=>[x-.55,z-.15,x+.55,z+.2])],lx:7.55,z0:.7,z1:15.7,polvo:[0xe8ff80,0xb8ff90,0xfff2a0],
  luces:g=>({farol:[[-1.7,3.2],[1.7,3.2],[-1.8,13],[1.8,13]].flatMap(([x,z])=>[g('255,226,170',x,z,2.35,120,120,.65),g('255,190,110',x,z+.3,0,230,150,.2)]),pant:[g('255,110,180',-5.4,2.8,1.5,170,170,.32)],neon:[g('0,0,0',0,0,0,1,1,0),g('90,200,255',0,7,1,330,260,.26),g('255,180,90',5.4,1.1,1.7,190,150,.24)]})},
-piso:{lugar:[
+galeria:{lugar:[
  {id:'bajar',n:'Ascensor',que:'Coger el ascensor',x:0,z:9.25,mira:'f',alto:.4,fz:9.6,caja:[-1.2,9.5,1.2,10.6]},
- {id:'catalogo',n:'Catálogo',que:'Amueblar el piso',x:0,z:1.6,mira:'e',m:['ventana'],alto:2.6,fz:.2},
- {id:'cama',n:'Cama',que:'Dormir',x:-2.55,z:3,mira:'i',m:['cama1','cama2','cama3'],alto:1.2,fx:-4.2,fz:2.4},
- {id:'sofa',n:'Sofá',que:'Echarme un rato',x:-3.5,z:6.4,mira:'i',m:['sofa1','sofa2','sofa3'],alto:1.2,fx:-4.7,fz:6.4,oculto:1},
- {id:'ocio',n:'Ocio',que:'Entretenerme',x:4.6,z:5.8,mira:'e',m:['ocio1','ocio2','ocio3'],alto:1.700,fz:4.7,oculto:1},
- {id:'rascador',n:'Rascador',que:'Afilar las uñas',x:3.6,z:8.1,mira:'d',m:['rascador1','rascador2','rascador3'],alto:1.900,fx:4.8,fz:8.1,oculto:1},
- {id:'vitrina',n:'Vitrina',que:'Ver los trofeos',x:2.55,z:1.6,mira:'e',m:['vitrina'],alto:2.2,fz:.6},
- {id:'estante',n:'Estante',que:'Saludar a los peluches',x:4.5,z:1.500,mira:'e',m:['estante'],alto:2.9,fz:.4}],
- choque:[[1.6,0,3.5,.95],[3.4,0,6,.85]],lx:5.6,z0:.75,z1:9.6,
- luces:g=>({farol:[g('255,214,150',0,5.6,0,560,400,.2)],pant:[],neon:[g('0,0,0',0,0,0,1,1,0),g('120,140,255',0,.6,1.6,220,170,.24),g('255,220,150',2.55,.7,1.3,120,130,.26)]})},
+ {id:'vitrina',n:'Vitrina',que:'Ver los trofeos',x:-3.75,z:1.6,mira:'e',m:['vitrina'],alto:2.7,fz:.6},
+ {id:'fama',n:'Pared de la fama',que:'Ver mis jugadas',x:0,z:1.3,mira:'e',m:['fama'],alto:3.2,fz:.2},
+ {id:'estante',n:'Peluches',que:'Saludar a los peluches',x:3.75,z:1.600,mira:'e',m:['estante'],alto:3,fz:.4},
+ {id:'estatua',n:'Tu estatua',que:'Admirarla',x:0,z:6.5,mira:'e',m:['pedestal'],alto:3,fz:4.7},
+ {id:'banco',n:'Banco',que:'Echarme un rato',x:-4.6,z:7.7,mira:'e',m:['banco0'],alto:.9,fz:6.7},
+ {id:'banco2',n:'Otro banco',que:'Echarme un rato',x:4.6,z:7.7,mira:'e',m:['banco1'],alto:.9,fz:6.7,otra:1}],
+ choque:[[-5.05,0,-2.45,.95],[2.5,0,5,.85],[-1.1,3.6,1.1,5.8],[-2.1,3.6,-1.7,5.8],[1.7,3.6,2.1,5.8],[-5.7,6.2,-3.5,7.15],[3.5,6.2,5.7,7.15],[-5.75,8.8,-4.85,9.2],[4.85,8.8,5.75,9.2]],lx:5.6,z0:.75,z1:9.6,polvo:[0xfff0c0,0xffffff,0xffd880],
+ luces:g=>({farol:[g('255,220,150',0,4.8,1.600,260,240,.3),g('255,230,170',-1.45,.2,3.17,110,110,.5),g('255,230,170',0,.2,3.17,130,120,.5),g('255,230,170',1.45,.2,3.17,110,110,.5)],pant:[g('110,180,255',-3.75,.9,1.400,220,190,.28)],neon:[g('0,0,0',0,0,0,1,1,0),g('255,150,210',3.75,.9,1.600,200,180,.2)]})},
 azotea:{lugar:[
  {id:'bajar',n:'Ascensor',que:'Coger el ascensor',x:0,z:10.2,mira:'f',alto:.4,fz:10.6,caja:[-1.3,10.5,1.3,11.6]},
  {id:'telescopio',n:'Telescopio',que:'Mirar el cielo',x:-4.8,z:3,mira:'e',m:['telescopio'],alto:2,fz:2},
@@ -64,9 +64,18 @@ azotea:{lugar:[
  {id:'pista',n:'Pista de baile',que:'Bailar',x:0,z:6.8,mira:'f',alto:.6,fz:4.3}],
  choque:[[-5.3,1.3,-4.3,2.3],[3.5,3,6.500,4.15],[-1.3,1.6,1.3,2.6],[-2.8,.6,-1.8,1.4],[1.8,.6,2.8,1.4],[-6.2,7.5,-3.8,8.5]],lx:6.6,z0:1,z1:10.5,polvo:[0xffffff,0xc8d8ff,0xffe9c0],
  luces:g=>({farol:[g('255,214,150',-4,0,2.4,260,120,.22),g('255,214,150',4,0,2.4,260,120,.22),g('255,190,110',-5,8,1,200,160,.24)],pant:[g('255,90,190',-1.2,5.6,0,240,170,.34),g('90,220,255',1.2,7.4,0,240,170,.34),g('255,220,90',1.4,5.4,0,200,150,.26)],neon:[g('0,0,0',0,0,0,1,1,0),g('190,130,255',0,2.2,1.4,300,170,.28)]})}};
+Object.assign(MAPA,{vip:{lugar:[
+ {id:'bajar',n:'Ascensor',que:'Coger el ascensor',x:0,z:9.25,mira:'f',alto:.4,fz:9.6,caja:[-1.2,9.5,1.2,10.6]},
+ {id:'poker',n:'Póker',que:'Jugar',x:0,z:7.3,mira:'e',m:['poker'],alto:1.3,fz:5},
+ {id:'chimenea',n:'Chimenea',que:'Calentarme las patas',x:0,z:1.900,mira:'e',m:['chimenea'],alto:2.3,fz:.6},
+ {id:'cuadro',n:'Retrato',que:'Mirar el cuadro',x:-4,z:1.4,mira:'e',m:['cuadro'],alto:3,fz:0},
+ {id:'carrito',n:'Carrito',que:'Servirme algo',x:4.4,z:3,mira:'e',m:['carrito'],alto:1.900,fz:1.7},
+ {id:'sillon',n:'Sillón',que:'Echarme un rato',x:-4.8,z:9.2,mira:'e',m:['sillon'],alto:1.600,fz:7.6}],
+ choque:[[-1.45,0,1.45,1],[3.45,1.2,5.4,2.2],[-2.55,3.6,2.55,6.6],[-3.3,4.7,3.3,5.5],[-5.75,7.2,-3.85,8.600],[4.7,8.3,6,8.900],[4.7,3.9,6,4.5]],lx:5.6,z0:.75,z1:9.6,polvo:[0xffb060,0xffd080,0xff8040],
+ luces:g=>({farol:[g('255,190,110',0,5.1,1,420,300,.2),g('255,214,150',-2.1,.2,2.55,130,130,.5),g('255,214,150',2.1,.2,2.55,130,130,.5)],pant:[g('255,140,60',0,1.3,.4,260,200,.4)],neon:[g('0,0,0',0,0,0,1,1,0)]})}});
 // Los muebles y adornos que se ponen y se quitan suman aquí sus choques
 for(const k in MAPA){MAPA[k].fijo=MAPA[k].choque;MAPA[k].cosas=[]}
-const ENTRADA={sala:[0,22],patio:[0,15],sotano:[0,3.6],piso:[0,9],azotea:[0,10]};
+const ENTRADA={sala:[0,22],patio:[0,15],sotano:[0,3.6],galeria:[0,9],azotea:[0,10],vip:[0,9]};
 let Z=MAPA.sala,donde_='sala';const LUGAR=MAPA.sala.lugar,abiertos=()=>Z.lugar.filter(l=>!l.oculto),RADIO=.34;
 const PERSONAL=[{de:'levi',x:-6.2,z:10,lleva:{cab:'chistera',cue:'pajarita',cue2:'chaleco'},di:['Siéntate. Hoy reparto yo.','Yo nunca voy de farol. Casi nunca.','El veintiuno es un número precioso.']},
  {de:'nami',x:6.2,z:10,lleva:{cue:'pajarita',cue2:'chaleco'},di:['Si la bola se mueve, la persigo. No lo puedo evitar.','La ruleta está recién engrasada.','Rojo. O negro. O verde.']},
@@ -151,7 +160,7 @@ const encuadre=(w,h)=>{W=w;A=h;esc=Math.max(Math.min(w/355,h/600),w/(M.w-24),h/(
 const dondeCam=()=>{const vw=W/esc,vh=A/esc,x=lim(enX(cam.x)-vw/2,12,M.w-vw-12),y=lim(enY(cam.z)-42-vh*.52,-50,Math.max(-50,M.h-vh+70));return[x,y]};
 function toca(gx,gy){const[cx,cy]=dondeCam(),x=gx/esc+cx,y=gy/esc+cy;
  if(raton&&Math.hypot(x-enX(raton.x),y-enY(raton.z)+8)<34){cazado();return}
- if(Math.hypot(x-enX(yo.x),y-enY(yo.z)+38)<30){acaricia(yo);return}
+ if(Math.hypot(x-enX(yo.x),y-enY(yo.z)+38)<30){acaricia(yo);Mimos.da(1,'caricia');return}
  const g=gente.filter(a=>Math.hypot(x-enX(a.x),y-enY(a.z)+38)<32).sort((a,b)=>b.z-a.z)[0];
  const l=abiertos().find(l=>l.m?.some(n=>{const s=M.muebles.find(m=>m.n===n).c;return V.mueble[n].visible&&x>s[0]&&x<s[0]+s[2]&&y>s[1]&&y<s[1]+s[3]})||l.caja&&x>enX(l.caja[0])&&x<enX(l.caja[2])&&y>enY(l.caja[1])-l.alto*M.cf*M.u&&y<enY(l.caja[3]));
  const h=g||gente.find(a=>a.av&&Math.hypot(x-enX(a.x),y-enY(a.z)+104)<24);if(h){const c=h.id?avisa('charla',h.id):0;if(c===1||c&&!l){h.feliz=1;h.salto=0;return}if(c)return ve(l)}
@@ -231,8 +240,7 @@ return{hueco,deja,gesto,
  choques(id,l){const z=MAPA[id];z.choque=[...z.fijo,...l];mallar(z);if(z===Z&&yo&&!libre(yo.x,yo.z)){const k=celda(yo);yo.x=aX(k%NX);yo.z=aZ(k/NX|0);yo.ruta=[]}},
  oculta(id,l,si){MAPA[id].lugar.find(x=>x.id===l).oculto=!!si},
  // Objetos pequeños colocados sobre los muebles
- pega(id,l){const z=MAPA[id];for(const s of z.pegado||[])s.destroy();en(z,()=>z.pegado=l.map(o=>{const s=new PIXI.Sprite(nitida(o.c));s.anchor.set(.5,.93);s.scale.set(.62);s.position.set(enX(o.x),enY(.4)-o.y*M.cf*M.u);s.zIndex=o.z;z.v.cosas.addChild(s);return s}))},
- lamina(id){const z=MAPA[id];return{img:Object.values(z.v.mueble)[0].texture.source.resource,de:n=>{const m=z.m.muebles.find(m=>m.n===n);return[...m.p,m.c[2]*2,m.c[3]*2]}}},
+ pega(id,l){const z=MAPA[id];for(const s of z.pegado||[])s.destroy();en(z,()=>z.pegado=l.map(o=>{const s=new PIXI.Sprite(nitida(o.c));s.anchor.set(.5,.93);s.scale.set(o.s||.62);s.position.set(enX(o.x),enY(o.p??.4)-o.y*M.cf*M.u);s.zIndex=o.z;z.v.cosas.addChild(s);return s}))},
  avisos(q){for(const a of MAPA.sala.gente){const k=q[a.id]||'';if((a.avk||'')===k)continue;a.avk=k;a.av?.destroy();a.av=null;if(k){a.av=new PIXI.Sprite(avi(k));a.av.anchor.set(.5,.5);a.av.scale.set(1.8);a.av.y=-104;a.c.addChild(a.av)}}},
  invita(g,x,z,di,id){const a=en(MAPA.sala,()=>crea(g,x,z));MAPA.sala.v.cosas.addChild(a.c);a.inv=1;a.di=di;a.id=id;MAPA.sala.gente.push(a);en(MAPA.sala,()=>{chispas(enX(x),enY(z)-40,14,z)});return a},
  manda(a,x,z){a.ruta=en(MAPA.sala,()=>camino(a,{x,z}))},
