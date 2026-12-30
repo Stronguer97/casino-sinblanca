@@ -2,7 +2,7 @@
 
 App de Android (Capacitor) con juegos de casino de mentira. Todo el texto, en español de España.
 
-- `www/index.html`: el juego entero (dibujos, reglas y pantallas). Sin compilar ni librerías.
+- `www/index.html`: el juego entero (dibujos, reglas y pantallas). Sin compilar. Única librería permitida: PixiJS, guardada en `www/` para funcionar sin conexión.
 - `android/`: proyecto nativo. `UpdaterPlugin.java` descarga e instala las actualizaciones.
 - `.github/workflows/apk.yml`: cada subida a `main` compila, firma y publica la versión `0.1.N`.
 - Firma: está solo en el secreto `FIRMA` de GitHub. Nunca se escribe en el repositorio.
