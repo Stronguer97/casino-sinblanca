@@ -19,12 +19,12 @@ const carga=d=>{let g={};try{g=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}c
  for(const k in n)if(typeof n[k]==='number'&&!Number.isFinite(S[k]))S[k]=n[k];
  // Las tiradas de antes del resumen también cuentan
  if(!g.est&&S.spins)S.est.juegos.miau={n:S.spins,ap:S.wag,ga:S.won};
- if(S.est.dia!==hoy()){const ayer=new Date(Date.now()-864e5).toLocaleDateString('sv');S.est.seguidos=S.est.dia===ayer?S.est.seguidos+1:1;S.est.dias++;S.est.dia=hoy()}if(!Miau.BETS.includes(S.bet))S.bet=10;if(!Array.isArray(S.tiene))S.tiene=[];if(!Array.isArray(S.jugadas))S.jugadas=[];Banco.carga(api,g.bal!==undefined);Cuidar.carga(api);Recreo.carga(api);Gramola.carga(api)};
+ if(S.est.dia!==hoy()){const ayer=new Date(Date.now()-864e5).toLocaleDateString('sv');S.est.seguidos=S.est.dia===ayer?S.est.seguidos+1:1;S.est.dias++;S.est.dia=hoy()}if(!Miau.BETS.includes(S.bet))S.bet=10;if(!Array.isArray(S.tiene))S.tiene=[];if(!Array.isArray(S.jugadas))S.jugadas=[];Banco.carga(api,g.bal!==undefined);Cuidar.carga(api);Recreo.carga(api);Gramola.carga(api);Paco.carga(api);Neon.carga(api)};
 // Las mejores jugadas se guardan para volver a verlas
 const jugada=p=>{p.f=hoy();S.jugadas.push(p);S.jugadas.sort((a,b)=>b.x-a.x||b.w-a.w);S.jugadas.length=Math.min(5,S.jugadas.length);guarda();return p};
 
 // Cada jugada de cualquier juego pasa por aquí
-const JUEGO={miau:'Miau',blackjack:'Blackjack',ruleta:'Ruleta'},JUEGOS={miau:Miau,blackjack:Blackjack,ruleta:Ruleta};
+const JUEGO={miau:'Miau',blackjack:'Blackjack',ruleta:'Ruleta',paco:'Bar Paco',neon:'Neón'},JUEGOS={miau:Miau,blackjack:Blackjack,ruleta:Ruleta,paco:Paco,neon:Neon};
 const anota=(j,ap,ga)=>{const e=S.est,q=e.juegos[j]??={n:0,ap:0,ga:0};q.n++;q.ap+=ap;q.ga+=ga;if(ga>ap){e.racha++;e.seca=0;e.mejor=Math.max(e.mejor,e.racha)}else{e.racha=0;e.seca++;e.peor=Math.max(e.peor,e.seca)}
  if(ga>ap){e.top.push({j,w:ga,x:+(ga/ap).toFixed(1),f:hoy()});e.top.sort((a,b)=>b.w-a.w);e.top.length=Math.min(3,e.top.length)}};
 
@@ -121,7 +121,7 @@ const ajustes=()=>{ventana(`<h2 id="dt">Ajustes</h2><label class="desl">Música<
  <button class="px" id="cero">Empezar de cero</button>`,guarda);$('aRes').onclick=()=>{Sonido.toque();resumen()};$('aCop').onclick=()=>{Sonido.toque();copia()};
  $('vM').oninput=e=>{S.vol.mus=e.target.value/100;Musica.volumen(S.vol.mus)};$('vF').oninput=e=>{S.vol.fx=e.target.value/100;Sonido.volumen(S.vol.fx)};$('vF').onchange=()=>Sonido.ficha(4);
  $('vS').onclick=e=>{S.snd=!S.snd;sonido();e.target.textContent='Sonido: '+(S.snd?'sí':'no');Sonido.toque()};$('vV').onclick=e=>{S.vol.vib=!S.vol.vib;e.target.textContent='Vibración: '+(S.vol.vib?'sí':'no');vibrar(40);Sonido.toque()};
- $('cero').onclick=e=>{if(!e.target.dataset.ok){e.target.dataset.ok=1;e.target.textContent='¿Seguro? Se borra todo';e.target.classList.add('rojo');return}const v=S.visto,vol=S.vol,snd=S.snd;for(const k in S)delete S[k];Object.assign(S,nueva(),{visto:v,vol,snd});Banco.carga(api,false);Cuidar.carga(api);Recreo.carga(api);Gramola.carga(api);Sala.abreTrampilla(false);Sala.ponDiscos();guarda();fichas(S.bal);chapas();D.close();vista('entrada')}};
+ $('cero').onclick=e=>{if(!e.target.dataset.ok){e.target.dataset.ok=1;e.target.textContent='¿Seguro? Se borra todo';e.target.classList.add('rojo');return}const v=S.visto,vol=S.vol,snd=S.snd;for(const k in S)delete S[k];Object.assign(S,nueva(),{visto:v,vol,snd});Banco.carga(api,false);Cuidar.carga(api);Recreo.carga(api);Gramola.carga(api);Paco.carga(api);Neon.carga(api);Sala.abreTrampilla(false);Sala.ponDiscos();guarda();fichas(S.bal);chapas();D.close();vista('entrada')}};
 
 /* ---------- Resumen ---------- */
 const SUENOS=[['sardinas','sardina','Las sardinas vuelan y tú también. Aterrizar da pereza.'],['estatua','corona','La estatua te susurra: «Siete caricias seguidas. Ni una más, ni una menos».'],['alquiler','raton','Un ratón con corbata te cobra el alquiler. Dice que si lo pillas, paga él.'],['ovillo','ovillo','Tiras de un ovillo que no se acaba. Al otro lado, alguien también tira.'],['sietes','siete','Llueven sietes. Abres la boca y saben a sandía.'],['golpes','isa','Una máquina rota te guiña un rodillo: «A golpes también se quiere».'],['luna','luna','La luna es un cuenco de leche. Está demasiado alta. Siempre está demasiado alta.'],['espejo','levi','Te miras al espejo y eres Levi. Levi se mira y eres tú. Nadie dice nada.']];
@@ -150,12 +150,11 @@ const confirma=j=>{const p=j.partida;ventana(`<h2 id="dt">¿Recuperar esta?</h2>
  $('cNo').onclick=()=>copia();$('cSi').onclick=()=>{try{localStorage.setItem(KEY+'-antes',JSON.stringify(S));localStorage.setItem(KEY,JSON.stringify(p))}catch{return copia('No queda sitio en el móvil. Tu partida no ha cambiado.')}recarga=true;location.reload()}};
 
 /* ---------- Sala ---------- */
-const PRONTO={bar:['Bar Paco','La máquina del bar de toda la vida, con sus frutas y sus campanas. Paco ha ido a por cambio.'],neon:['Neón','Una tragaperras con tiradas gratis. Están enchufando los tubos.']};
 const abre=l=>{if(D.open||cruzando)return;esconde();const f={recepcion:()=>{Sonido.toque();recepcion()},vestidor:()=>{Sonido.toque();vestidor()},calle:salir,barra(){Sonido.toque();Cuidar.barra()},cajero(){Sonido.datafono();Banco.abre()},subir:()=>pasa('sala',0,15,'f'),trampilla:()=>pasa('sotano',-4.4,2.7,'f'),jardin:()=>pasa('patio',0,15,'e'),adentro:()=>pasa('sala',0,1.5,'f'),gramola(){Sonido.palanca();Gramola.abre()},fuente(){Sonido.burbuja();Recreo.pescar()},garra(){Sonido.toque();Recreo.garra()},dardos(){Sonido.toque();Recreo.dardos()},rota:golpear,puesto,barriles(){Sonido.golpe();globo(elige(['Suena a lleno. Huele a sardina.','Pone «Cosecha del 82». No pone de qué.','Algo ha maullado ahí dentro. O ha sido tu tripa.']),Sala.yoDonde)},cajas(){Sonido.impresora();globo(elige(['Bigotes postizos. Cajas y cajas.','Un manual: «Cómo parecer un humano».','Facturas a nombre de un ratón.']),Sala.yoDonde)},
  suerte(){const s=S.sec,T=Date.now();s.caricias=T-(suerteT||0)<6000?s.caricias+1:1;suerteT=T;if(!s.sotano&&s.caricias>=7){s.sotano=true;guarda();Sonido.rumor();vibrar([30,60,30,60,30,60,400]);Sala.secreto();globo('…y siete. Pasa, pasa. No se lo digas a nadie.',()=>Sala._pantalla(0,11.9,3.9));return}
   if(!s.sotano&&s.caricias>=3){Sonido.miau(0);Sonido.parada(s.caricias%3);vibrar(25);Sala.festeja();globo(['¿Has oído un clic?','Otro clic. Viene de abajo.','El suelo ha temblado un poco.','Una más. Por favor, una más.'][s.caricias-3],()=>Sala._pantalla(0,11.9,3.9));return}
   Sonido.miau(0);Sonido.ronroneo(0,.4);Sala.festeja();globo(elige(['Hoy es buen día para una siesta.','La suerte es un ratón: si la persigues, corre.','Quien no tiene blanca, tiene gato.','Una pata levantada vale más que mil fichas.','El siete te mira. Disimula.']),()=>Sala._pantalla(0,11.9,3.9))}}[l.id];
- if(f)return f();if(JUEGOS[l.id])return juega(l.id);const[t,x]=PRONTO[l.id];Sonido.toque();ventana(`<h2 id="dt">${t}</h2><p>${x}</p><button class="px oro mid" data-x>Vale</button>`)};
+ if(f)return f();return juega(l.id)};
 let suerteT=0,golpes=0,aguanta=4;
 const pasa=(m,x,z,v)=>{const e=$('telon');Sonido.paso(0);Sonido.paso(1,.16);Sonido.paso(0,.32);Sala.congela(true);e.classList.add('v');setTimeout(()=>{Sala.irA(m,x,z,v);Musica.en(m);Sala.congela(false);e.classList.remove('v');if(m==='sotano'&&!S.sec.visto){S.sec.visto=1;guarda();setTimeout(()=>Sala.habla0(),900)}},330)};
 // La máquina rota solo funciona a golpes, y una vez al día
@@ -174,7 +173,7 @@ const finSueno=()=>{const e=$('sueno');if(!e.classList.contains('v'))return;e.cl
 let gDonde=null,gT=0;const globo=(t,d)=>{const e=$('globo');e.textContent=t;e.classList.remove('v');void e.offsetWidth;e.classList.add('v');gDonde=d;sitioGlobo();clearTimeout(gT);gT=setTimeout(esconde,1500+t.length*55)},esconde=()=>{$('globo').classList.remove('v');gDonde=null};
 const sitioGlobo=()=>{if(!gDonde)return;const e=$('globo'),[x,y]=gDonde(),w=e.offsetWidth,h=e.offsetHeight,a=Math.max(14,Math.min(innerWidth-w-14,x-w/2)),b=Math.max(margen().a+76,y-h-14);e.style.transform=`translate(${Math.round(a)}px,${Math.round(b)}px)`;e.style.setProperty('--dx',Math.max(12-w/2,Math.min(w/2-12,x-a-w/2))+'px')};
 let cercaL=null;const cerca=l=>{cercaL=l;const b=$('accion');b.hidden=!l||D.open;if(l){b.textContent=l.que==='Jugar'?`Jugar a ${l.n}`:l.que==='Mirar'?l.n:l.que;b.style.animation='none';void b.offsetWidth;b.style.animation=''}};
-const sitios=()=>{ventana(`<h2 id="dt">¿Adónde vas?</h2><p>Toca un sitio y tu gato va solo.</p><ul class="lista">${Sala.lugares.filter(l=>!l.otra).map(l=>`<li><button class="px" data-l="${l.id}">${l.n}<small>${l.pronto?'Próximamente':l.que}</small></button></li>`).join('')}</ul>`);D.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{cierra();Sala.ve(Sala.lugares.find(l=>l.id===b.dataset.l))})};
+const sitios=()=>{ventana(`<h2 id="dt">¿Adónde vas?</h2><p>Toca un sitio y tu gato va solo.</p><ul class="lista">${Sala.lugares.filter(l=>!l.otra).map(l=>`<li><button class="px" data-l="${l.id}">${l.n}<small>${l.que}</small></button></li>`).join('')}</ul>`);D.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{cierra();Sala.ve(Sala.lugares.find(l=>l.id===b.dataset.l))})};
 let pT=0;const pista=(t,s=7)=>{const e=$('pista');clearTimeout(pT);e.textContent=t;e.classList.add('v');pT=setTimeout(()=>e.classList.remove('v'),s*1000)};
 
 /* ---------- Pasar de un sitio a otro ---------- */
@@ -201,7 +200,7 @@ const revive=p=>{cierra();const va=()=>juega(p.j).then(()=>root.dataset.v===p.j&
 $('eIn').onclick=entrar;$('hIzq').onclick=()=>{if(Repe.viendo)return;Sonido.toque();juego()?alSalon():sitios()};$('hAj').innerHTML=ico(IC.tuerca);$('hAj').onclick=()=>{if(Repe.viendo||juego()?.ocupada)return;Sonido.toque();ajustes()};$('accion').onclick=()=>cercaL&&Sala.ve(cercaL);
 $('sueno').onclick=()=>{Sala.despierta();finSueno()};
 $('eSnd').onclick=()=>{S.snd=!S.snd;guarda();sonido();Sonido.toque()};
-D.addEventListener('close',()=>cerca(cercaL));addEventListener('visibilitychange',()=>{if(document.hidden){Sala.despierta();guarda();Miau.para()}});
+D.addEventListener('close',()=>cerca(cercaL));addEventListener('visibilitychange',()=>{if(document.hidden){Sala.despierta();guarda();for(const k in JUEGOS)JUEGOS[k].para?.()}});
 
 const api={S,guarda,esc,N,BI,hoy,pinta,bigote,habla,retratos,bigotes,anota,jugada,cierra,ventana,vibrar,fichas,margen,chapas:n=>chapas(n),turno:()=>++job,get job(){return job},abierta:()=>D.open,
  sinFichas(){const n=Banco.enCuentas();ventana(`<h2 id="dt">Sin fichas</h2><p>${n?`En el banco tienes ${BI(n)}. En recepción te los cambian por fichas.`:'Ni fichas ni bigotes. En la barra pagan por fregar platos.'}</p><button class="px oro mid" id="arec">${n?'Ir a recepción':'Ir a la barra'}</button>`);$('arec').onclick=()=>{cierra();vista('sala');Sala.ve(Sala.busca(n?'recepcion':'barra'))}},

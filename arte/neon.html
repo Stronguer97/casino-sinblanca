@@ -1,0 +1,27 @@
+<!doctype html><meta charset="utf-8"><title>Tragaperras Neón</title>
+<script type="importmap">{"imports":{"three":"/arte/node_modules/three/build/three.module.js"}}</script>
+<script>let T=null</script><script src="/www/pixel.js"></script>
+<script type="module">
+// Cinco rodillos entre tubos de luz, con la ciudad y la carretera de rejilla detrás.
+import{H,S,r,tx,mt,lit,col,neon,add,bx,pl,pt,enCapa,foto,fuera,exposicion}from'/arte/comun.js';
+const W=520,HH=1000,MX=65,MY=78,cam=new H.PerspectiveCamera(27.5,390/844,.1,90);cam.position.set(0,3.8,31);cam.lookAt(0,2.55,0);cam.updateMatrixWorld();
+const ref=cam.clone(),pr=(x,y,z)=>{const v=new H.Vector3(x,y,z).project(ref);return[+((v.x+1)*195).toFixed(1),+((1-v.y)*422).toFixed(1)]};
+exposicion(.95);const negro=col('#141030',{roughness:.3,metalness:.3});
+const tubo=(p,c,g=.055,k=1.6)=>{const q=add(new H.TubeGeometry(new H.CatmullRomCurve3(p.map(a=>new H.Vector3(...a)),false,'catmullrom',.05),60,g,8),neon(c,k),0,0,0);q.castShadow=false};
+enCapa('fondo',()=>{
+ pl(18,23,new H.MeshBasicMaterial({map:tx(234,299,()=>{grad(0,0,234,170,['#0a0628','#160a48','#3a1070','#8a1a88','#e83a8a','#ff8a5a']);for(let i=0;i<110;i++)px(r()*234,r()*90,'#c8b8ff');for(let y=62;y<150;y++)for(let x=60;x<174;x++)if(Math.hypot(x-117,y-118)<52&&!(y>112&&(y-112)%9<(y-112)/9)){px(x,y,y<92?'#ffe98a':y<112?'#ffb05a':y<130?'#ff6a7a':'#e83a9a')}for(let i=0;i<30;i++){const x=i*8.2-4,h=18+r()*44;if(x>70&&x<158)continue;R(x,170-h,8,h,'#140a38');for(let y=172-h;y<166;y+=4)for(let q=1;q<7;q+=3)if(r()>.55)px(x+q,y,r()>.5?'#4fe3ec':'#ff5ab0')}R(0,170,234,129,'#0a0428');for(let i=0;i<15;i++)R(0,170+i*i*.62,234,1,i<3?'#8a2a9a':'#d83ac0');for(let i=-22;i<=22;i++)for(let y=0;y<129;y++)px(117+i*(3+y*.36),170+y,y<14?'#8a2a9a':'#c838b8')})}),0,1.2,-5).castShadow=false});
+enCapa('maquina',()=>{
+ bx(5.55,6.7,1.2,negro,0,2.7,-1.1);bx(5.2,3.3,.1,col('#080418'),0,2.55,-.42);
+ pl(5.1,1.5,lit(tx(110,32,()=>{R(0,0,110,32,'#0d0828');for(let y=0;y<32;y+=2)R(0,y,110,1,'#120c34');const L=[['#5a1050',12,6],['#ff4fa8',11,5]];for(const[c,x,y]of L){word('NE',x,y,3,c);word('N',x+54,y,3,c)}word('O',49,6,3,'#0a4a58');word('O',48,5,3,'#4fe3ec');P([[53,3],[60,0],[58,3]],'#4fe3ec');E(95,18,9,7,'#ffe04a');E(95,18,7,5,'#120c34');P([[86,16],[87,5],[94,12]],'#ffe04a');P([[104,16],[103,5],[96,12]],'#ffe04a');P([[88,13],[88,9],[91,12]],'#120c34');P([[102,13],[102,9],[99,12]],'#120c34');R(91,16,2,4,'#ffe04a');R(98,16,2,4,'#ffe04a');R(11,29,72,1,'#ff4fa8')}),1),0,5.2,-.44);
+ const mar=(w,h,x,y,c,z=-.4,g=.05)=>tubo([[x-w/2,y-h/2,z],[x-w/2,y+h/2,z],[x+w/2,y+h/2,z],[x+w/2,y-h/2,z],[x-w/2,y-h/2,z]],c,g);
+ mar(5.45,6.6,0,2.7,'#ff3aa0',-.45,.07);for(const k of[-1,1])for(let i=0;i<4;i++)bx(.05,.5,.05,neon(i%2?'#4fe3ec':'#ff3aa0'),k*2.9,-.2+i*.75,-.6);
+ pl(4.6,.8,lit(tx(100,18,()=>{R(0,0,100,18,'#120c34');for(let i=0;i<9;i++){const x=4+i*11;P([[x+5,2],[x+1,9],[x+4,9],[x+2,16],[x+8,7],[x+5,7],[x+7,2]],i%2?'#4fe3ec':'#ff4fa8')}}),.7),0,.1,-.44);bx(6,.3,1.6,negro,0,-.75,-.9)});
+enCapa('marco',()=>{const c='#4fe3ec',z=-.2,g=.055;tubo([[-2.62,.9,z],[-2.62,4.2,z],[2.62,4.2,z],[2.62,.9,z],[-2.62,.9,z]],c,g);for(let i=0;i<4;i++)bx(.035,3.2,.05,neon('#5a3aa8',1.1),-1.56+i*1.04,2.55,-.25).castShadow=false});
+pt('#ff3aa0',18,-3.4,5,1.5,9);pt('#4fe3ec',14,3.6,1,2,9);S.add(new H.HemisphereLight('#9a8cff','#5a2080',1.6));
+const dim=[390,844],caja=[-MX,-MY,W,HH],M={mx:MX,my:MY,capas:{}},rec=(x0,y0,x1,y1,z)=>{const a=pr(x0,y1,z),b=pr(x1,y0,z);return[a[0],a[1],+(b[0]-a[0]).toFixed(1),+(b[1]-a[1]).toFixed(1)]};
+for(const n of['fondo','maquina'])foto(n,cam,dim,c=>c===n,()=>false,caja);
+{const c=M.capas.marco=rec(-2.85,.7,2.85,4.4,0).map(Math.floor);foto('marco',cam,dim,q=>q==='marco',()=>false,c)}
+M.rodillos=[-2,-1,0,1,2].map(k=>rec(k*1.04-.5,.98,k*1.04+.5,4.12,-.3));M.arriba=pr(0,6.1,0)[1];M.abajo=pr(0,-.9,0)[1];M.panel=pr(0,.1,-.44);
+M.bombillas=[];for(let i=0;i<18;i++)M.bombillas.push(pr(-2.72+i*.32,6,-.4));for(let i=0;i<18;i++)M.bombillas.push(pr(2.72-i*.32,-.6,-.4));
+window.capas=fuera;window.medidas=M;
+</script>

@@ -1,0 +1,31 @@
+<!doctype html><meta charset="utf-8"><title>Tragaperras Bar Paco</title>
+<script type="importmap">{"imports":{"three":"/arte/node_modules/three/build/three.module.js"}}</script>
+<script>let T=null</script><script src="/www/pixel.js"></script>
+<script type="module">
+// La máquina del bar de toda la vida, con la barra, los azulejos y el jamón detrás.
+import{H,S,r,tx,mt,lit,col,neon,add,bx,pl,cil,gold,pt,madera,enCapa,foto,fuera,exposicion}from'/arte/comun.js';
+const W=520,HH=1000,MX=65,MY=78,cam=new H.PerspectiveCamera(27.5,390/844,.1,90);cam.position.set(0,3.8,31);cam.lookAt(0,2.55,0);cam.updateMatrixWorld();
+const ref=cam.clone(),pr=(x,y,z)=>{const v=new H.Vector3(x,y,z).project(ref);return[+((v.x+1)*195).toFixed(1),+((1-v.y)*422).toFixed(1)]};
+exposicion(.9);const plata=col('#c8d0e8',{roughness:.3,metalness:.45}),rojo=mt(tx(64,64,()=>{R(0,0,64,64,'#a81c34');for(let i=0;i<200;i++)R(r()*64,r()*64,1,3,r()>.5?'#b82840':'#941428')}));
+enCapa('fondo',()=>{
+ pl(16,9,mt(tx(160,90,()=>{R(0,0,160,90,'#e8c890');for(let i=0;i<500;i++)px(r()*160,r()*90,'#dcb878')})),0,9,-5);
+ pl(16,6.5,mt(tx(160,66,()=>{for(let y=0;y<66;y+=11)for(let x=0;x<160;x+=11){R(x,y,11,11,'#f0ead8');R(x,y,11,1,'#b8b098');R(x,y,1,11,'#b8b098');if(((x+y)/11|0)%2){E(x+5.5,y+5.5,3.5,3.5,'#2f6fb8');R(x+5,y+2,2,8,'#f0ead8');R(x+2,y+5,8,2,'#f0ead8')}else{px(x+2,y+2,'#2f6fb8');px(x+9,y+2,'#2f6fb8');px(x+2,y+9,'#2f6fb8');px(x+9,y+9,'#2f6fb8');R(x+5,y+5,2,2,'#e8a020')}}}),{roughness:.5}),0,1.4,-4.98);
+ bx(16,.25,.4,mt(madera()),0,4.7,-4.8);bx(16,.2,1.1,mt(madera()),0,7.6,-4.5);
+ for(let i=0;i<20;i++){const c=['#2fb87a','#8a3a1c','#ffb02e','#e8305a','#d8e8f0','#4fb8f0'][i%6],x=-4.9+i*.52+r()*.1,h=.7+i%3*.18,m=col(c,{emissive:c,emissiveIntensity:.22,roughness:.25});cil(.15,.15,h,m,x,7.7+h/2,-4.4,10);cil(.06,.1,.3,m,x,7.85+h,-4.4,8);bx(.2,.24,.06,col('#fff0d0'),x,7.95,-4.24)}
+ for(const[x,y]of[[-3.3,9.6],[-2.3,9.9],[2.4,9.8],[3.4,9.5]]){const j=add(new H.SphereGeometry(.5,12,10),mt(tx(24,24,()=>{R(0,0,24,24,'#8a3a24');for(let i=0;i<50;i++)R(r()*24,r()*24,2,2,r()>.5?'#a84a30':'#6a2818');R(0,4,24,3,'#c87858')})),x,y,-3.8);j.scale.set(.85,1.6,.7);cil(.1,.2,.7,col('#c87858'),x,y+.95,-3.8,8);cil(.1,.1,.22,col('#1a1014'),x,y+1.35,-3.8,8);cil(.02,.24,.3,col('#fff6e0'),x,y-.92,-3.6,10);cil(.02,.02,2,gold,x,y+2.1,-3.8,4)}
+ bx(16,.35,2,mt(madera('#7a3a24','#5a2818','#9a5434')),0,-1.2,-1.5);bx(16,6,1.6,mt(tx(80,60,()=>{R(0,0,80,60,'#5a2030');for(let x=0;x<80;x+=20){R(x+2,3,16,54,'#6a2a3a');R(x+2,3,16,1,'#8a4454')}}),{}),0,-4.4,-1.4)});
+enCapa('maquina',()=>{
+ bx(5.2,7.3,1.5,[rojo,rojo,rojo,rojo,rojo,rojo],0,2.9,-1.1);for(const k of[-1,1])bx(.16,7.4,1.6,plata,k*2.6,2.9,-1.02);bx(5.4,.18,1.7,plata,0,6.6,-1.05);
+ bx(5.1,1.35,.5,[gold,gold,gold,gold,lit(tx(120,32,()=>{R(0,0,120,32,'#ffcf4a');R(2,2,116,28,'#7c1226');grad(3,3,114,26,['#a8182e','#7c1226']);word('BAR',12,8,3,'#5a0a18');word('BAR',11,7,3,'#ffe98a');word('PACO',68,12,2,'#5a0a18');word('PACO',67,11,2,'#fff')}),.95),gold],0,5.75,-.35);
+ pl(4.7,.72,lit(tx(110,17,()=>{R(0,0,110,17,'#1c5a3a');R(1,1,108,15,'#227048');for(let i=0;i<3;i++){const x=8+i*13;P([[x,3],[x+9,3],[x+9,5],[x+5,14],[x+2,14],[x+5,6],[x,6]],'#ffd23f')}E(58,10,5,5,'#fff');R(53,6,10,3,'#fff');E(58,7,4,1.5,'#8a5030');R(63,8,3,3,'#fff');R(51,15,14,1,'#ffd23f');for(const x of[78,86,94])E(x,9,4,4,'#ffd23f'),R(x-1,6,2,6,'#c8741e')}),.7),0,4.62,-.33);
+ bx(4.4,3.6,.1,col('#120828'),0,2.27,-.34);bx(4.7,.55,.7,plata,0,-.02,-.2);[-1.45,0,1.45].forEach((x,i)=>bx(1.05,.3,.2,neon(['#ffcf4a','#ff8a4a','#ffcf4a'][i],1.1),x,.02,.2));bx(3,.5,.5,col('#1a0c14'),0,-.6,-.2);bx(3.2,.1,.6,plata,0,-.36,-.15)});
+enCapa('marco',()=>{const m=(w,h,x,y)=>bx(w,h,.5,plata,x,y,-.15);m(4.65,.2,0,4.12);m(4.65,.2,0,.42);m(.2,3.9,-2.23,2.27);m(.2,3.9,2.23,2.27);[-.72,.72].forEach(x=>bx(.1,3.6,.3,plata,x,2.27,-.12));for(const k of[-1,1]){const e=add(new H.ConeGeometry(.17,.34,3),neon('#ff3b4a',1.5),k*2.2,2.27,.16);e.rotation.z=k*Math.PI/2}});
+pt('#ffcf80',16,0,8.6,1.5,10);pt('#ff8a5a',9,-3.4,5,1.5,9);pt('#ffe0a0',9,3.6,1,2,9);
+const l=new H.SpotLight('#fff0d0',150,40,.45,.7,1.6);l.position.set(-3,10,12);l.target.position.set(0,2.5,0);l.castShadow=true;l.shadow.mapSize.set(2048,2048);l.shadow.bias=-.002;S.add(l,l.target,new H.HemisphereLight('#ffe8c8','#6a3420',1.1));
+const dim=[390,844],caja=[-MX,-MY,W,HH],M={mx:MX,my:MY,capas:{}},rec=(x0,y0,x1,y1,z)=>{const a=pr(x0,y1,z),b=pr(x1,y0,z);return[a[0],a[1],+(b[0]-a[0]).toFixed(1),+(b[1]-a[1]).toFixed(1)]};
+for(const n of['fondo','maquina'])foto(n,cam,dim,c=>c===n,()=>false,caja);
+{const c=M.capas.marco=rec(-2.6,.2,2.6,4.4,.1).map(Math.floor);foto('marco',cam,dim,q=>q==='marco',()=>false,c)}
+M.rodillos=[-1,0,1].map(k=>rec(k*1.45-.67,.55,k*1.45+.67,3.99,-.28));M.arriba=pr(0,6.7,0)[1];M.abajo=pr(0,-.9,0)[1];
+M.bombillas=[];for(let i=0;i<16;i++)M.bombillas.push(pr(-2.4+i*.32,6.36,-.05));for(let i=15;i>=0;i--)M.bombillas.push(pr(-2.4+i*.32,5.13,-.05));
+window.capas=fuera;window.medidas=M;
+</script>
