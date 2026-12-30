@@ -24,5 +24,7 @@ def va(e):
         t.save(S+'/muebles.webp',quality=88,method=6);print('muebles',t.size)
     if e=='miau':
         for n in('fondo','rayos','maquina','marco','patas','cola'):A(n).save(S+f'/{n}.webp',quality=88,method=6)
+    if e=='blackjack':
+        A('fondo').convert('RGB').save(S+'/fondo.webp',quality=84,method=6);A('mesa').save(S+'/mesa.webp',quality=88,method=6)
     json.dump(M,open(S+'/medidas.json','w'),separators=(',',':'))
-for e in sys.argv[1:] or['entrada','sala','sotano','miau']:va(e)
+for e in sys.argv[1:] or['entrada','sala','sotano','miau','blackjack']:va(e)

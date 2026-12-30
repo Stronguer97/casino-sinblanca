@@ -6,9 +6,10 @@ App de Android (Capacitor) con juegos de casino de mentira. Todo el texto, en es
   - `casino.js`: partida guardada, marcadores, ventanas (recepción, vestidor, ajustes, resumen) y paso entre pantallas. `banco.js`: cuentas, tarjetas y bolsa; todo pago en bigotes pasa por `Banco.paga` o `Banco.mueve`. `cuidar.js`: necesidades del gato y la barra. `novedades.js`: historial y actualizaciones.
   - `sala.js`: los mapas por los que anda el gato (`MAPA`). Para ampliarlos: mueble en `arte/<mapa>.html` y su `lugar` y `choque` en `sala.js`.
   - `miau.js`: la tragaperras de gatos, reglas incluidas. `escenario.js`: el lienzo de PixiJS que comparten la sala y los juegos.
+  - `blackjack.js`, `ruleta.js`: un juego por archivo, con `montar`, `entrar`, `salir` y `ocupada`; se dan de alta en `JUEGOS` (`casino.js`). El resultado se guarda antes de animarlo. `cartas.js`: la baraja. `fiesta.js`: relojes, premios y monedas que comparten.
   - `gatos.js`: razas, ropa y posturas. Una prenda nueva es una entrada en `ROPA`. `dibujos.js`: símbolos, fichas y tarjeta. `pixel.js`: trazos básicos, compartidos con `arte/`.
   - `entrada.js`: la fachada. `sonido.js` y `musica.js`: todo el audio, generado sin archivos.
-- `arte/`: dibuja las capas de `www/img/`. No van a mano: se cambia el dibujo y se ejecuta `sh arte/generar.sh [entrada|sala|sotano|miau]`.
+- `arte/`: dibuja las capas de `www/img/`. No van a mano: se cambia el dibujo y se ejecuta `sh arte/generar.sh [entrada|sala|sotano|miau|blackjack]`.
 - `android/`: proyecto nativo. `UpdaterPlugin.java` descarga e instala las actualizaciones; `CopiaPlugin.java` guarda y abre la copia de seguridad.
 - `.github/workflows/apk.yml`: cada subida a `main` compila, firma y publica la versión `0.1.N`.
 - Firma: está solo en el secreto `FIRMA` de GitHub. Nunca se escribe en el repositorio.

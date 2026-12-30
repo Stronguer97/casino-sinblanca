@@ -38,6 +38,10 @@ const S={
  bocado(t){soplo(t,.05,.3,1500,700,{eco:0});soplo(t+.05,.04,.18,900,500,{eco:0})},
  burbuja(t){const f=500+Math.random()*700;nota(f,t,.06,.09,{f:f*1.7,eco:0})},
  frota(t){const f=1300+Math.random()*500;nota(f,t,.07,.035,{f:f*1.25,eco:0});soplo(t,.05,.06,2600,1800,{eco:0})},
+ // cartas y ruleta
+ carta(t,g){soplo(t,g?.05:.09,.2,g?2600:1500,g?4200:3600,{q:1.6,eco:0});if(!g)nota(210,t+.07,.03,.05,{eco:0})},
+ bolita(t,v=.5){soplo(t,.05,.03+.05*v,1500,1300,{q:7,eco:0})},
+ clic(t){const f=2100+Math.random()*700;nota(f,t,.03,.1,{w:'triangle',eco:0});soplo(t,.012,.12,4200,3000,{eco:0})},
  // secretos
  raton(t){for(const[d,f]of[[0,2300],[.09,2700],[.17,2400]])nota(f,t+d,.06,.07,{f:f*1.25})},
  rumor(t){nota(48,t,1.5,.4,{w:'triangle',f:38,a:.3,eco:0});for(let i=0;i<14;i++)soplo(t+i*.1,.09,.2,300+Math.random()*200,160,{eco:0});[392,466,587,784].forEach((f,i)=>campana(f,t+1.3+i*.12,.08,.9))},

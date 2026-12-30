@@ -11,7 +11,7 @@ Gabriel pidió el 30-12-2026 hacer todo lo hablado del tirón, sin parar entre e
 
 4. **Secretos, copia de seguridad y resumen.** Hecha con la 0.1.6.
 5. **Economía, banco, bolsa y cuidar del gato.** Hecha con la 0.1.7 (ver abajo).
-6. **Blackjack y ruleta.**
+6. **Blackjack y ruleta.** Hechos con la 0.1.8. Blackjack: seis barajas, Levi se planta en 17, 3 a 2, una separación. Ruleta europea.
 7. **Más satisfacción:** gramola con discos escondidos, repetición a cámara lenta, minijuegos sin apostar y vibración acompasada.
 8. **Bar Paco y Neón.** Bar Paco vuelve como máquina propia (sus dibujos antiguos están en el historial de git). Neón lleva tiradas gratis.
 9. **Casino con vida:** clientes con historia, encargos, eventos, zonas nuevas, apartamento, vitrina, gestos y cosas según la fecha.
@@ -66,5 +66,4 @@ Todas le gustan a Gabriel. Lo prioritario es "Más satisfacción" y "Útiles".
 - Celebraciones por tamaño: de un detalle a la sala entera
 - Retos diarios, álbum de logros y gatos que reaccionan a las rachas
 - Cosméticos: dorsos de cartas, fichas, tapetes, tarjetas y sombreros para los gatos
-- Ruleta: Nami persigue la bola
 - Póker: Levi va de farol y Lumiere es prudente

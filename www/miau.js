@@ -56,7 +56,7 @@ const encuadre=(w,h)=>{W=w;A=h;const st=C.margen(),ar=st.a+66,ab=st.b+($('mMando
 /* ---------- Pantalla ---------- */
 const N=n=>n.toLocaleString('es-ES',{useGrouping:'always'});
 const di=(m,c='')=>{const e=$('mMsg');e.textContent=m;e.className=c};
-const cartel=(a,b='',n=0)=>{const e=$('mCartel');e.className=a?'v n'+n:'';if(a){$('mTit').innerHTML=[...a].map((h,i)=>`<i style="--i:${i}">${h===' '?'&nbsp;':h}</i>`).join('');$('mSub').textContent=b}};
+const cartel=(a,b='',n=0)=>{const e=$('mCartel');e.className='cartel '+(a?'v n'+n:'');if(a){$('mTit').innerHTML=[...a].map((h,i)=>`<i style="--i:${i}">${h===' '?'&nbsp;':h}</i>`).join('');$('mSub').textContent=b}};
 const pinta=()=>{const S=C.S;$('mAp').textContent=S.bet;$('mMenos').disabled=busy||auto||S.bet===BETS[0];$('mMas').disabled=busy||auto||S.bet===BETS.at(-1);$('mGo').textContent=auto?'Basta':busy?'Parar':'Girar';$('mGo').classList.toggle('para',busy||auto);$('mAuto').setAttribute('aria-pressed',auto)};
 const pasoAp=d=>{if(busy)return;const S=C.S;S.bet=BETS[lim(BETS.indexOf(S.bet)+d,0,BETS.length-1)];Sonido.ficha(BETS.indexOf(S.bet)*3);C.guarda();pinta();if(S.bal<S.bet)di('No te llega para esa apuesta');else di('')};
 const pon_auto=v=>{auto=v;pinta()};

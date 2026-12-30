@@ -10,8 +10,8 @@ const MAPA={sala:{lugar:[
  {id:'vestidor',n:'Vestidor',que:'Cambiarme',x:-6.2,z:19.5,mira:'e',m:['vestidor','perchero','sombreros'],alto:3},
  {id:'bar',n:'Bar Paco',que:'Mirar',x:-3.1,z:3.4,mira:'e',m:['bar'],alto:2.9,pronto:1},
  {id:'neon',n:'Neón',que:'Mirar',x:3.1,z:3.4,mira:'e',m:['neon'],alto:2.9,pronto:1},
- {id:'blackjack',n:'Blackjack',que:'Mirar',x:-6.2,z:13.6,mira:'e',m:['blackjack'],alto:1.2,pronto:1},
- {id:'ruleta',n:'Ruleta',que:'Mirar',x:6.2,z:13.6,mira:'e',m:['ruleta'],alto:1.2,pronto:1},
+ {id:'blackjack',n:'Blackjack',que:'Jugar',x:-6.2,z:13.6,mira:'e',m:['blackjack'],alto:1.2},
+ {id:'ruleta',n:'Ruleta',que:'Jugar',x:6.2,z:13.6,mira:'e',m:['ruleta'],alto:1.2},
  {id:'barra',n:'Barra',que:'Pedir algo',x:7.4,z:4,mira:'e',m:['barra','botellas'],alto:1.3},
  {id:'cajero',n:'Cajero',que:'Abrir el banco',x:8.9,z:23.6,mira:'e',m:['cajero'],alto:2.1},
  {id:'suerte',n:'Gato de la suerte',que:'Acariciar',x:-1.75,z:12.2,mira:'d',fx:0,fz:11.9,m:['suerte'],alto:3.6},
@@ -35,8 +35,8 @@ sotano:{lugar:[
  choque:[[-5.4,0,-3.4,1.9],[-1,0,1,1.8],[3.3,0,6,1.4],[4.7,1.3,6,2.45],[-1.45,5,1.45,7.05],[2.35,4.8,5.6,6.5],[-6,8.8,-3.55,10]],lx:5.65,z0:.75,z1:10.6,
  luces:g=>({farol:[g('255,220,150',0,6,3,170,150,.7),g('255,190,110',0,6.4,0,460,300,.24)],pant:[],neon:[g('0,0,0',0,0,0,1,1,0),g('255,120,80',-4.4,1,1.500,220,220,.2),g('120,130,255',4.4,1,1.500,220,200,.16)]})}};
 let Z=MAPA.sala,donde_='sala';const LUGAR=MAPA.sala.lugar,abiertos=()=>Z.lugar.filter(l=>!l.oculto),RADIO=.34;
-const PERSONAL=[{de:'levi',x:-6.2,z:10,lleva:{cab:'chistera',cue:'pajarita',cue2:'chaleco'},di:['Hoy no se reparte. Las cartas están en la tintorería.','Yo nunca voy de farol. Casi nunca.','El veintiuno es un número precioso.']},
- {de:'nami',x:6.2,z:10,lleva:{cue:'pajarita',cue2:'chaleco'},di:['Si la bola se mueve, la persigo. No lo puedo evitar.','La ruleta abre pronto. La estoy engrasando.','Rojo. O negro. O verde.']},
+const PERSONAL=[{de:'levi',x:-6.2,z:10,lleva:{cab:'chistera',cue:'pajarita',cue2:'chaleco'},di:['Siéntate. Hoy reparto yo.','Yo nunca voy de farol. Casi nunca.','El veintiuno es un número precioso.']},
+ {de:'nami',x:6.2,z:10,lleva:{cue:'pajarita',cue2:'chaleco'},di:['Si la bola se mueve, la persigo. No lo puedo evitar.','La ruleta está recién engrasada.','Rojo. O negro. O verde.']},
  {de:'lumiere',x:6.2,z:19.2,lleva:{cue:'perlas'},di:['¡Bienvenido! Las fichas, aquí conmigo.','Aceptamos todas las tarjetas que no existen.','Tu dinero de mentira está a salvo.']},
  {de:'nobara',x:7.1,z:1.9,lleva:{cab:'flor',cue:'panuelo'},di:['¿Leche templada o del tiempo?','Lo he visto todo. Con un ojo me basta.','Invita la casa. La casa no paga.']}];
 const CHISME={de:'mio',pelo:'#8a8fb0',marca:'rayas',ojos:'#ffd23f',lleva:{cab:'gangster',cara:'bigote',cue2:'gabardina'}};

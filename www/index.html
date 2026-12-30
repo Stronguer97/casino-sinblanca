@@ -19,17 +19,23 @@
 <div class="saldo" id="hFi"><canvas width="15" height="15"></canvas><b id="bal">0</b><span class="oculto">fichas</span></div>
 <div class="saldo" id="hCh"><canvas width="15" height="15"></canvas><b id="cha">0</b><span class="oculto">chapas</span></div>
 <button id="hAj" class="px chico" aria-label="Ajustes"></button></header>
-<div id="sUi"><button id="gatoB" aria-label="Mi gato"><canvas></canvas><span></span></button><button id="bigB" aria-label="Banco"><canvas></canvas><b id="bigN">0</b></button><div id="globo" role="status"></div><p id="pista"></p><button id="accion" class="px oro" hidden></button></div>
+<div id="sUi"><button id="gatoB" aria-label="Mi gato"><canvas></canvas><span></span></button><button id="bigB" aria-label="Banco"><canvas></canvas><b id="bigN">0</b></button><div id="globo" class="globo" role="status"></div><p id="pista"></p><button id="accion" class="px oro" hidden></button></div>
 <div id="telon"></div><div id="sueno" role="status" aria-hidden="true"></div>
-<main id="mUi"><div id="mCartel" role="status"><b id="mTit"></b><span id="mSub"></span></div>
-<div id="mMandos"><p id="mMsg" role="status"></p>
+<main id="mUi" class="jUi" data-j="miau"><div id="mCartel" class="cartel" role="status"><b id="mTit" class="tit"></b><span id="mSub" class="sub"></span></div>
+<div id="mMandos" class="mandos"><p id="mMsg" class="msg" role="status"></p>
 <div class="fila"><div class="apu"><small>Apuesta</small><div><button id="mMenos" class="px chico" aria-label="Bajar apuesta">−</button><b id="mAp">10</b><button id="mMas" class="px chico" aria-label="Subir apuesta">+</button></div></div><button id="mGo" class="px rojo">Girar</button></div>
 <div class="fila"><button id="mPre" class="px">Premios</button><button id="mAuto" class="px" aria-pressed="false">Automático</button></div></div></main>
+<main id="mBj" class="jUi" data-j="blackjack"><button id="bRe" class="px chico info" aria-label="Reglas">?</button><div id="bGlobo" class="globo" role="status"></div><div id="bEl" class="tot" hidden></div><div id="bT0" class="tot" hidden></div><div id="bT1" class="tot" hidden></div>
+<div id="bMan" class="mandos" data-f="apuesta"><div class="juego"><div class="fila"><button id="bPe" class="px verde mid">Pedir</button><button id="bPl" class="px rojo mid">Plantarse</button></div><div class="fila"><button id="bDo" class="px">Doblar</button><button id="bSe" class="px">Separar</button></div></div>
+<div class="apuesta"><p id="bAp" class="msg" role="status"></p><div id="bFi" class="fichas"></div><div class="fila"><button id="bVa" class="px" style="flex:.6">Quitar</button><button id="bGo" class="px oro mid">Repartir</button></div></div></div></main>
+<main id="mRul" class="jUi" data-j="ruleta"><button id="rIn" class="px chico info" aria-label="Reglas">?</button><div id="rHi" aria-label="Últimos números"></div><div id="rTap"></div>
+<div id="rMan" class="mandos"><div id="rFi" class="fichas"></div><div class="fila"><button id="rDe" class="px">Deshacer</button><button id="rRe" class="px">Repetir</button><button id="rGo" class="px rojo">Girar</button></div></div></main>
+<div id="fCartel" class="cartel" role="status"><b class="tit"></b><span class="sub"></span></div>
 </section>
 <dialog id="dlg" aria-labelledby="dt"></dialog>
 <script>let T=null</script>
 <script src="pixi.min.js"></script><script src="pixel.js"></script><script src="gatos.js"></script><script src="dibujos.js"></script>
 <script src="sonido.js"></script><script src="musica.js"></script><script src="escenario.js"></script>
-<script src="banco.js"></script><script src="cuidar.js"></script><script src="entrada.js"></script><script src="sala.js"></script><script src="miau.js"></script>
+<script src="banco.js"></script><script src="cuidar.js"></script><script src="fiesta.js"></script><script src="cartas.js"></script><script src="entrada.js"></script><script src="sala.js"></script><script src="miau.js"></script><script src="blackjack.js"></script><script src="ruleta.js"></script>
 <script src="casino.js"></script><script src="novedades.js"></script>
 </body></html>
