@@ -58,7 +58,7 @@ async function juega(q){const b=V.b;if(busy||!jugando||!b)return;const m=b.yo[b.
  while(b.i<b.yo.length&&b.yo[b.i].fin)b.i++;C.guarda();if(b.i>=b.yo.length)return acaba();yo.forEach((x,h)=>x.forEach(o=>{if(o.q.tint!==0x9a8ab0)o.q.tint=yo.length>1&&h!==b.i?0xb8b0d0:0xffffff}));busy=false;if(total(b.yo[b.i].c).t>15&&Math.random()<.6)di('alto');ui()}
 async function acaba(){const b=V.b;busy=true;ui();
  // Levi roba y se cobra ya; lo que sigue es solo enseñarlo
- const ex=sirveLevi(b),sep=b.yo.length>1,ap0=b.yo.reduce((a,m)=>a+m.ap,0),win=b.yo.reduce((a,m)=>a+paga(m,b.el,sep),0),antes=S.bal;S.bal+=win;S.wag+=ap0;S.won+=win;S.best=Math.max(S.best,win);S.chapas++;S.bj=null;C.anota('blackjack',ap0,win);C.guarda();
+ const ex=sirveLevi(b),sep=b.yo.length>1,ap0=b.yo.reduce((a,m)=>a+m.ap,0),win=b.yo.reduce((a,m)=>a+paga(m,b.el,sep),0),antes=S.bal;S.bal+=win;S.wag+=ap0;S.won+=win;S.best=Math.max(S.best,win);S.chapas++;S.bj=null;C.anota('blackjack',ap0,win);if(!alto)Rivales.mesa('levi',win>ap0?1:win<ap0?-1:0);C.guarda();
  yo.flat().forEach(o=>{if(o.q.tint!==0x9a8ab0)o.q.tint=0xffffff});const vivo=b.yo.some(m=>total(m.c).t<=21);await F.espera(vivo?260:120);await el[1].gira();etiquetas();for(const c of ex){await F.espera(380);await da(c,-1)}await F.espera(320);
  const e=total(b.el).t,cy=oy+290*esc;if(e>21){Sonido.nada();ojos='cerrados';ojosT=1.4}
  if(win>ap0){const nat=!sep&&bj(b.yo[0].c);ojos='';di(nat?'bj':e>21?'meP':'gana');salto=0;await F.premio(win,nat?3:win/ap0,{antes,t:nat?'¡BLACKJACK!':'¡Ganas!',cy,x:W/2,y:oy+620*esc})}
