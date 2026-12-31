@@ -241,7 +241,7 @@ const pasoGesto=(anda,dt)=>{const g=ges;if(!g)return;if(anda||quieta||g.t>({bail
  if(g.k==='caja'){const s=g.p[0];s.scale.set(1.9*(1+Math.sin(n*17)*Math.exp(-n*6)*.12),1.9*(1-Math.sin(n*17)*Math.exp(-n*6)*.12));yo.q.y=-2+(q?0:Math.max(0,Math.sin(n*1.7))*-6)}};
 const nota_=a=>{const x=V.ras.notas_??=nitida(Gatos.dibujo('notas','#ffe04a')),s=new PIXI.Sprite(x);s.anchor.set(.5);s.scale.set(2);V.luces.addChild(s);V.chispa.push({s,x:enX(a.x)+azar(-24,24),y:enY(a.z)-78,vx:azar(-14,14),vy:-34,g:0,t:0,d:1.3})};
 // Avisos sobre la cabeza: ! si tiene un encargo, … si tiene algo que contar
-const AV={};const avi=c=>AV[c]??=nitida(Gatos.sobre(Gatos.lienzo(15,17),()=>layer(()=>{E(7,6.5,6,5.5,c==='!'?'#ffd23f':'#fff');P([[5,11],[10,11],[7,15]],c==='!'?'#ffd23f':'#fff');if(c==='!'){R(6,3,3,5,'#8a1a30');R(6,9,3,2,'#8a1a30')}else for(const x of[3,6,9])R(x,6,2,2,'#1a1040')},'#0b0722',15,17)));
+const AV={};const avi=c=>AV[c]??=nitida(Gatos.sobre(Gatos.lienzo(15,17),()=>layer(()=>{E(7,6.5,6,5.5,c==='!'?'#ffd23f':c==='VS'?'#e8305a':'#fff');P([[5,11],[10,11],[7,15]],c==='!'?'#ffd23f':c==='VS'?'#e8305a':'#fff');if(c==='!'){R(6,3,3,5,'#8a1a30');R(6,9,3,2,'#8a1a30')}else if(c==='VS'){R(3,3,5,7,'#ffd0dc');R(6,4,5,7,'#fff');R(8,6,2,2,'#e8305a')}else for(const x of[3,6,9])R(x,6,2,2,'#1a1040')},'#0b0722',15,17)));
 
 function paso(dt){t+=dt;const q=suave.matches;pasoDiscos(dt);pasoCosas(dt);avisa('paso',dt);pasoRaton(dt);pasoSiesta(dt);
  let vx=0,vz=0,anda=false,vel=4.6;if(palo){vx=palo.x;vz=palo.y}else for(const k of teclas){vx+=TEC[k][0];vz+=TEC[k][1]}

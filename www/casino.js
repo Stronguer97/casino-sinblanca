@@ -21,12 +21,12 @@ const carga=d=>{let g={};try{g=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}c
  if(!g.est&&S.spins)S.est.juegos.miau={n:S.spins,ap:S.wag,ga:S.won};
  if(S.est.dia!==hoy()){const ayer=new Date(Date.now()-864e5).toLocaleDateString('sv');S.est.seguidos=S.est.dia===ayer?S.est.seguidos+1:1;S.est.dias++;S.est.dia=hoy()}if(!Miau.BETS.includes(S.bet))S.bet=10;if(!Array.isArray(S.tiene))S.tiene=[];if(!Array.isArray(S.jugadas))S.jugadas=[];reparte(g.bal!==undefined)};
 // Cada parte del juego pone en orden lo suyo dentro de S
-const reparte=vieja=>{Banco.carga(api,vieja);for(const m of[Carne,Mimos,Recreo,Gramola,Paco,Neon,Galeria,Tienda,Vida,Rasca,Poker,Carreras,Plinko,Dados])m.carga(api)};
+const reparte=vieja=>{Banco.carga(api,vieja);for(const m of[Carne,Mimos,Recreo,Gramola,Paco,Neon,Galeria,Tienda,Vida,Rasca,Poker,Carreras,Plinko,Dados,Rivales])m.carga(api)};
 // Las mejores jugadas se guardan para volver a verlas
 const jugada=p=>{p.f=hoy();S.jugadas.push(p);S.jugadas.sort((a,b)=>b.x-a.x||b.w-a.w);S.jugadas.length=Math.min(5,S.jugadas.length);guarda();return p};
 
 // Cada jugada de cualquier juego pasa por aquí
-const JUEGO={miau:'Miau',blackjack:'Blackjack',ruleta:'Ruleta',paco:'Bar Paco',neon:'Neón',poker:'Póker',rasca:'Rasca y gana',carreras:'Carreras',plinko:'Plinko',dados:'Dados'},JUEGOS={miau:Miau,blackjack:Blackjack,ruleta:Ruleta,paco:Paco,neon:Neon,poker:Poker,carreras:Carreras,plinko:Plinko,dados:Dados};
+const JUEGO={miau:'Miau',blackjack:'Blackjack',ruleta:'Ruleta',paco:'Bar Paco',neon:'Neón',poker:'Póker',rasca:'Rasca y gana',carreras:'Carreras',plinko:'Plinko',dados:'Dados',duelo:'Siete y media'},JUEGOS={miau:Miau,blackjack:Blackjack,ruleta:Ruleta,paco:Paco,neon:Neon,poker:Poker,carreras:Carreras,plinko:Plinko,dados:Dados};
 const anota=(j,ap,ga)=>{Mimos.da(.5,'jugar');Carne.jugada(j,ap,ga);const e=S.est,q=e.juegos[j]??={n:0,ap:0,ga:0};q.n++;q.ap+=ap;q.ga+=ga;if(ga>ap){q.g=(q.g||0)+1;e.racha++;e.seca=0;e.mejor=Math.max(e.mejor,e.racha)}else{e.racha=0;e.seca++;e.peor=Math.max(e.peor,e.seca)}
  if(ga>ap){e.top.push({j,w:ga,x:+(ga/ap).toFixed(1),f:hoy()});e.top.sort((a,b)=>b.w-a.w);e.top.length=Math.min(3,e.top.length)}};
 
