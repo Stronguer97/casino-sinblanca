@@ -48,11 +48,15 @@ const ROPA={
  gabardina:{t:'cue2',n:'Gabardina',p:150,sot:1,f(v,y){for(let j=0;j<14;j++){const w=8+(j>8?1:0);R(X-w,y+21+j,w*2+1,1,'#b08a58')}R(X-8,y+28,17,2,'#6a4a2a');if(v==='f'){R(X,y+22,1,13,'#7a5a38');P([[X-7,y+20],[X,y+20],[X-3,y+27]],'#d0aa78');P([[X+7,y+20],[X,y+20],[X+3,y+27]],'#d0aa78');px(X-3,y+31,'#5a3a20');px(X+3,y+31,'#5a3a20')}if(v==='d')P([[23,y+20],[31,y+20],[28,y+27]],'#d0aa78')}},
  navidad:{t:'cab',n:'Gorro de Navidad',p:0,don:1,f(v,y){P([[X-10,y+2],[X+10,y+2],[X+(v==='d'?-7:8),y-11]],'#e02b4c');P([[X+2,y-6],[X+10,y-9],[X+13,y-2],[X+8,y-3]],'#b81c3c');E(X+12,y-1,2.5,2.5,'#fff');R(X-11,y+1,22,4,'#fff');R(X-11,y+4,22,1,'#cdd4f0')}},
  bruja:{t:'cab',n:'Sombrero de bruja',p:0,don:1,f(v,y){R(X-15,y+1,31,3,'#3a1a70');R(X-13,y,27,1,'#6a3ab0');P([[X-8,y+1],[X+9,y+1],[X+5,y-9],[X+10,y-13]],'#4a2490');R(X-8,y-2,16,3,'#ff8a2a');R(X-2,y-3,5,5,'#ffd23f');R(X-1,y-2,3,3,'#4a2490')}},
+ broche:{t:'cue',n:'Broche de plata',p:0,don:1,f(v,y){R(15,y+20,15,2,'#3a4470');if(v!=='e'){const x=v==='d'?28:X;P([[x,y+18],[x+4,y+22],[x,y+27],[x-4,y+22]],'#dfe8ff');R(x-1,y+21,2,2,'#4fb8f0');px(x-1,y+20,'#fff')}}},
+ chistera_oro:{t:'cab',n:'Chistera de oro',p:0,don:1,f(v,y){R(X-10,y,21,2,'#c8741e');R(X-10,y,21,1,'#ffd23f');R(X-6,y-11,13,11,'#ffd23f');R(X-6,y-3,13,3,'#8a1a40');R(X-4,y-10,2,7,'#fff6c0');R(X+4,y-11,3,8,'#e8a020')}},
+ frac:{t:'cue2',n:'Frac',p:0,don:1,f(v,y){for(let j=0;j<12;j++){const w=Math.round(8.4*Math.sqrt(1-((j-5)/9)**2));R(X-w,y+22+j,w*2+1,1,'#1a1838')}if(v==='f'){P([[17,y+21],[28,y+21],[22,y+31]],'#fff');for(const j of[27,30])px(X,y+j,'#1a1838');P([[X,y+22],[X-4,y+20],[X-4,y+25]],'#fff');P([[X,y+22],[X+4,y+20],[X+4,y+25]],'#fff');px(X+6,y+26,'#ff3b5c')}if(v==='d'){P([[25,y+21],[31,y+21],[29,y+30]],'#fff');P([[12,y+27],[17,y+27],[10,y+37]],'#1a1838')}if(v==='e'){P([[15,y+30],[21,y+30],[17,y+39]],'#1a1838');P([[23,y+30],[29,y+30],[27,y+39]],'#1a1838')}}},
  queso:{t:'ras',n:'Trocitos de queso',p:60,sot:1,c:['#ffd23f']},
+ diamantes:{t:'ras',n:'Lluvia de diamantes',p:0,don:1,c:['#8af0ff','#ffffff','#c89aff']},
  huellas:{t:'ras',n:'Huellas',p:40,c:['#ff9ac0']},corazon:{t:'ras',n:'Corazones',p:60,c:['#ff3b6c']},chispas:{t:'ras',n:'Chispas',p:70,c:['#ffd23f','#fff','#ff8fb4']},notas:{t:'ras',n:'Notas de jazz',p:80,c:['#4fe3ec','#c89aff']},monedas:{t:'ras',n:'Monedas',p:150,c:['#ffd23f']}
 };
 // Dibujitos de 9x9 para el rastro
-const RAS={queso(c){P([[1,7],[8,7],[8,2]],c);R(5,5,1,1,'#c8741e');R(7,4,1,1,'#c8741e')},huellas(c){E(4,6,2.5,2,c);px(1,3,c);R(3,1,1,2,c);R(5,1,1,2,c);px(7,3,c)},corazon(c){E(2.5,3,2,2,c);E(5.500,3,2,2,c);P([[1,4],[8,4],[4,8]],c)},chispas(c){R(4,1,1,7,c);R(1,4,7,1,c);R(3,3,3,3,c)},notas(c){E(2,6,2,1.5,c);R(4,1,1,6,c);R(5,1,2,2,c)},monedas(c){E(4,4,3.5,3.5,c);R(4,2,1,5,'#c8741e')}};
+const RAS={diamantes(c){P([[1,3],[3,1],[6,1],[8,3],[4.5,8]],c);R(3,1,3,1,'#fff');px(3,3,'#fff')},queso(c){P([[1,7],[8,7],[8,2]],c);R(5,5,1,1,'#c8741e');R(7,4,1,1,'#c8741e')},huellas(c){E(4,6,2.5,2,c);px(1,3,c);R(3,1,1,2,c);R(5,1,1,2,c);px(7,3,c)},corazon(c){E(2.5,3,2,2,c);E(5.500,3,2,2,c);P([[1,4],[8,4],[4,8]],c)},chispas(c){R(4,1,1,7,c);R(1,4,7,1,c);R(3,3,3,3,c)},notas(c){E(2,6,2,1.5,c);R(4,1,1,6,c);R(5,1,2,2,c)},monedas(c){E(4,4,3.5,3.5,c);R(4,2,1,5,'#c8741e')}};
 
 /* v: f, e, d · paso: 0-3 · ojos: '' | cerrados | feliz */
 function pinta(g,v,paso=0,ojos='',cola=0,tuerta){
