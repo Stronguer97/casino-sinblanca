@@ -83,6 +83,10 @@ sofa('sofa1',-9.1,8.3,1);sofa('sofa2',9.1,8.3,-1);
 // --- Luces ---
 const foco=(c,i,x,z,y=3.6,d=8)=>pt(c,i,x,y,z,d);
 foco('#ffb060',9,-6.9,3,2.4,6);foco('#ff6a60',7,-3.1,3,2.4,5);foco('#7a6aff',9,3.1,3,2.4,5);foco('#4fe3ec',7,7.4,2.2,3,6);foco('#ff4f8b',12,0,1.6,4,7);
+// torneos: las copas y el cartel
+mueble('torneos',8.05,()=>{const x=5.4,z=7.5;bx(2.8,.85,.9,mt(madera('#2a3a7a','#1c2a5a','#4a60b0')),x,.43,z);bx(3,.12,1.1,gold,x,.9,z);bx(2.8,.05,.95,col('#a81e44',{roughness:.95}),x,.97,z);for(const k of[-1.35,1.35])cil(.06,.06,2.5,gold,x+k,1.25,z-.4,8);
+ bx(3,.62,.14,[gold,gold,gold,gold,lit(tx(60,13,()=>{R(0,0,60,13,'#ffd23f');R(1,1,58,11,'#1c2a6a');word('TORNEOS',10,3,1,'#fff');for(const u of[4,54])P([[u,3],[u+1,6],[u+3,6],[u+1,7],[u+2,10],[u,8],[u-2,10],[u-1,7],[u-3,6],[u-1,6]],'#ffd23f')}),.85),gold],x,2.4,z-.35);
+ const copa=(d,h,s,m)=>{bx(.5*s,.14*s,.4*s,col('#3a1a14'),x+d,h+.07*s,z);cil(.06*s,.12*s,.24*s,m,x+d,h+.26*s,z,10);cil(.3*s,.1*s,.46*s,m,x+d,h+.6*s,z,14);for(const k of[-1,1]){const q=add(new H.TorusGeometry(.14*s,.035*s,6,12),m,x+d+k*.3*s,h+.62*s,z)}};bx(.7,.26,.6,col('#3a4a9a'),x,1.1,z);copa(0,1.22,1.05,gold);copa(-.85,.98,.85,mt(tx(4,4,()=>R(0,0,4,4,'#c8d4f0'))));copa(.85,.98,.75,mt(tx(4,4,()=>R(0,0,4,4,'#c87a48'))))});
 // tienda de barajas, tapetes y fichas
 mueble('tienda',8.05,()=>{const x=-5.4,z=7.5;bx(3,.85,.9,mt(madera('#6a2a5a','#4a1a40','#8a4078')),x,.43,z);bx(3.2,.12,1.1,gold,x,.9,z);for(const k of[-1.45,1.45])cil(.06,.06,2.5,gold,x+k,1.25,z-.4,8);
  const to=bx(3.4,.08,1.2,mt(tx(34,12,()=>{for(let i=0;i<34;i+=6){R(i,0,3,12,'#e8305a');R(i+3,0,3,12,'#fff6e0')}})),x,2.45,z-.05);to.rotation.x=.35;for(let i=0;i<9;i++)cil(.19,.19,.06,col(i%2?'#fff6e0':'#e8305a'),x-1.52+i*.38,2.2,z+.52,14).rotation.x=Math.PI/2;
