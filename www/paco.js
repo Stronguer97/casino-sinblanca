@@ -4,7 +4,7 @@ window.Paco=(()=>{
    Tres rodillos de 20 posiciones. PAY multiplica la apuesta; una o dos cerezas por la izquierda también pagan.
    Tras una tirada sin premio, una de cada cinco veces hay avances (1, 2 o 3): cada uno baja un rodillo un paso.
    VALOR dice cuánto vale cada parada jugando bien los avances; de ahí sale el consejo de Paco. */
-const T=[[0,6,5,4,7,6,3,5,2,6,4,7,5,1,6,3,7,5,4,6],[5,1,6,4,7,3,5,6,0,7,4,6,2,5,3,7,6,4,5,7],[4,6,0,5,3,6,7,2,5,4,6,1,3,5,6,7,4,2,6,5]],L=20,PAY=[200,80,40,25,15,10,8,12],DOS=3,UNA=1,CADA=5,BETS=[5,10,25,50,100],TOPE=4;
+const T=[[0,6,5,4,7,6,3,5,2,6,4,7,5,1,6,3,7,5,4,6],[5,1,6,4,7,3,5,6,0,7,4,6,2,5,3,7,6,4,5,7],[4,6,0,5,3,6,7,2,5,4,6,1,3,5,6,7,4,2,6,5]],L=20,PAY=[200,80,40,25,15,10,8,12],DOS=3,UNA=1,CADA=5,BETS=[5,10,25,50,100,250,500,1000,2500],tope=()=>BETS.indexOf(Carne.tope('paco')),TOPE=4;
 const mod=(a,b)=>((a%b)+b)%b,paga=st=>{const s=st.map((p,r)=>T[r][mod(p+1,L)]);return s[0]===s[1]&&s[1]===s[2]?PAY[s[0]]:s[0]===7?s[1]===7?DOS:UNA:0};
 const VALOR=(()=>{const v=[new Float32Array(8000)],id=s=>s[0]*400+s[1]*20+s[2],cada=f=>{for(let i=0;i<8000;i++)f([i/400|0,(i/20|0)%20,i%20],i)};cada((s,i)=>v[0][i]=paga(s));for(let n=1;n<4;n++){v[n]=new Float32Array(8000);cada((s,i)=>v[n][i]=v[0][i]||Math.max(...[0,1,2].map(k=>v[n-1][id(s.map((p,j)=>j===k?mod(p-1,L):p))])))}return{de:(s,n)=>v[n][id(s)],v}})();
 const consejo=(s,n)=>{const l=[0,1,2].map(k=>VALOR.de(s.map((p,j)=>j===k?mod(p-1,L):p),n-1)),m=Math.max(...l);return m?l.indexOf(m):-1};
@@ -27,8 +27,8 @@ const encuadre=(w,h)=>{W=w;A=h;const st=C.margen(),ar=st.a+70,ab=st.b+($('pMando
  // el fondo va a la misma escala que la máquina para que la barra coincida; si no llega a los bordes, crece
  const e=Math.max(esc,w/515);V.fondo.width=520*e;V.fondo.height=1000*e;V.fondo.position.set(w/2-260*e,oy+M.abajo*esc-(M.abajo+M.my)*e);V.tapa??=(()=>{const g=new PIXI.Graphics();V.nodo.addChildAt(g,0);return g})();V.tapa.clear().rect(0,0,w,h/2).fill(0x6a4a2a).rect(0,h/2,w,h/2).fill(0x3a1420);V.halo.position.set(w/2,oy+380*esc);V.mon.position.set(w/2,oy+380*esc);V.f=[w/2,oy+437*esc]};
 const pone=m=>{modo=m;$('pMandos').dataset.f=m;pinta()};
-const pinta=()=>{const p=S.paco;$('pAp').textContent=p.ap;$('pMenos').disabled=busy||auto||p.ap===BETS[0];$('pMas').disabled=busy||auto||p.ap===BETS.at(-1);$('pGo').textContent=auto?'Basta':busy?'Parar':'Girar';$('pGo').classList.toggle('para',busy||auto);$('pAuto').setAttribute('aria-pressed',auto);$('pAvi').textContent=p.av===1?'Un avance':`${p.av} avances`;if(doble)$('pDob').textContent=`Doblar ${N(doble.w)}`};
-const apuesta=d=>{if(busy)return;const p=S.paco,i=BETS.indexOf(p.ap)+d;p.ap=BETS[Math.max(0,Math.min(BETS.length-1,i))];Sonido.ficha(i*3);C.guarda();di(S.bal<p.ap?'No te llega para esa apuesta':'');pinta()};
+const pinta=()=>{const p=S.paco;$('pAp').textContent=C.N(p.ap);$('pMenos').disabled=busy||auto||p.ap===BETS[0];$('pMas').disabled=busy||auto||BETS.indexOf(p.ap)>=tope();$('pGo').textContent=auto?'Basta':busy?'Parar':'Girar';$('pGo').classList.toggle('para',busy||auto);$('pAuto').setAttribute('aria-pressed',auto);$('pAvi').textContent=p.av===1?'Un avance':`${p.av} avances`;if(doble)$('pDob').textContent=`Doblar ${N(doble.w)}`};
+const apuesta=d=>{if(busy)return;const p=S.paco,i=BETS.indexOf(p.ap)+d;p.ap=BETS[Math.max(0,Math.min(tope(),i))];Sonido.ficha(i*3);C.guarda();di(S.bal<p.ap?'No te llega para esa apuesta':'');pinta()};
 const ponAuto=v=>{auto=v;pinta()};
 const NADA=['Nada, chaval','La siguiente es la buena','Paco niega con la cabeza','Casi, casi','Ponme otra','Se oye el telediario','Ni para pipas'];
 // La jugada otra vez, despacio. No toca la partida

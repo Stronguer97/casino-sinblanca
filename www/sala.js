@@ -74,14 +74,26 @@ Object.assign(MAPA,{vip:{lugar:[
  {id:'sillon',n:'Sillón',que:'Echarme un rato',x:-4.8,z:9.2,mira:'e',m:['sillon'],alto:1.600,fz:7.6}],
  choque:[[-1.45,0,1.45,1],[3.45,1.2,5.4,2.2],[-2.55,3.6,2.55,6.6],[-3.3,4.7,3.3,5.5],[-5.75,7.2,-3.85,8.600],[4.7,8.3,6,8.900],[4.7,3.9,6,4.5]],lx:5.6,z0:.75,z1:9.6,polvo:[0xffb060,0xffd080,0xff8040],
  luces:g=>({farol:[g('255,190,110',0,5.1,1,420,300,.2),g('255,214,150',-2.1,.2,2.55,130,130,.5),g('255,214,150',2.1,.2,2.55,130,130,.5)],pant:[g('255,140,60',0,1.3,.4,260,200,.4)],neon:[g('0,0,0',0,0,0,1,1,0)]})}});
+Object.assign(MAPA,{socios:{lugar:[
+ {id:'bajar',n:'Ascensor',que:'Coger el ascensor',x:0,z:10.2,mira:'f',alto:.4,fz:10.6,caja:[-1.3,10.5,1.3,11.6]},
+ {id:'blackjack_alta',n:'Blackjack de socios',que:'Jugar',x:-4.1,z:7.2,mira:'e',m:['mesa_bj'],alto:1.2},
+ {id:'ruleta_alta',n:'Ruleta de socios',que:'Jugar',x:4.1,z:7.3,mira:'e',m:['mesa_ru'],alto:1.2},
+ {id:'leche',n:'Fuente de leche',que:'Dar un lametón',x:0,z:5.4,mira:'e',m:['leche'],alto:2,fz:3.7},
+ {id:'atril',n:'Libro de socios',que:'Ver mi carné',x:-5.7,z:2.1,mira:'e',m:['atril'],alto:1.300,fz:1.1},
+ {id:'retrato',n:'Tu retrato',que:'Admirarlo',x:0,z:1.4,mira:'e',m:['retrato'],alto:3.5,fz:0},
+ {id:'divan',n:'Diván',que:'Echarme un rato',x:-5.6,z:9.8,mira:'e',m:['divan'],alto:1.500,fz:8.3}],
+ choque:[[-6.1,3.7,-2.1,6.6],[2.35,3.6,5.85,6.8],[-1.15,2.7,1.15,4.75],[-6.2,.6,-5.2,1.5],[-6.6,7.9,-4.6,9.3],[-4.1,1.1,-2.4,1.5],[2.4,1.1,4.1,1.5],[-6.7,2.8,-5.9,3.2],[5.9,2,6.7,2.4],[5.9,9.6,6.7,10],[-2.8,10,-2,10.4],[2,10,2.8,10.4]],lx:6.6,z0:.75,z1:10.6,polvo:[0xffe9a0,0xffffff,0xc8d8ff],
+ luces:g=>({farol:[g('255,220,150',-4.1,5.2,1.1,330,260,.24),g('255,220,150',4.1,5.2,1.2,330,260,.24),g('255,220,150',0,.2,2.4,240,200,.26)],pant:[],neon:[g('0,0,0',0,0,0,1,1,0),g('230,240,255',0,3.7,1,220,190,.24)]})}});
 // Los muebles y adornos que se ponen y se quitan suman aquí sus choques
 for(const k in MAPA){MAPA[k].fijo=MAPA[k].choque;MAPA[k].cosas=[]}
-const ENTRADA={sala:[0,22],patio:[0,15],sotano:[0,3.6],galeria:[0,9],azotea:[0,10],vip:[0,9]};
+const ENTRADA={sala:[0,22],patio:[0,15],sotano:[0,3.6],galeria:[0,9],azotea:[0,10],vip:[0,9],socios:[0,10]};
 let Z=MAPA.sala,donde_='sala';const LUGAR=MAPA.sala.lugar,abiertos=()=>Z.lugar.filter(l=>!l.oculto),RADIO=.34;
 const PERSONAL=[{de:'levi',x:-6.2,z:10,lleva:{cab:'chistera',cue:'pajarita',cue2:'chaleco'},di:['Siéntate. Hoy reparto yo.','Yo nunca voy de farol. Casi nunca.','El veintiuno es un número precioso.']},
  {de:'nami',x:6.2,z:10,lleva:{cue:'pajarita',cue2:'chaleco'},di:['Si la bola se mueve, la persigo. No lo puedo evitar.','La ruleta está recién engrasada.','Rojo. O negro. O verde.']},
  {de:'lumiere',x:6.2,z:19.2,lleva:{cue:'perlas'},di:['¡Bienvenido! Las fichas, aquí conmigo.','Aceptamos todas las tarjetas que no existen.','Tu dinero de mentira está a salvo.']},
  {de:'nobara',x:7.1,z:1.9,lleva:{cab:'flor',cue:'panuelo'},di:['¿Leche templada o del tiempo?','Lo he visto todo. Con un ojo me basta.','Invita la casa. La casa no paga.']}];
+const CRUPIER=[[{de:'mio',pelo:'#e8c090',marca:'calcetines',ojos:'#4fb8f0',lleva:{cue:'pajarita',cue2:'frac'}},-4.1,3.35,['Aquí las fichas pesan más. Cuidado con las patas.','Mi primo reparte abajo. Yo reparto mejor.','Tómese su tiempo. El mármol no se va a ningún sitio.']],
+ [{de:'mio',pelo:'#8a8fb0',marca:'peluche',ojos:'#ffd23f',lleva:{cue:'perlas',cue2:'chaleco'}},4.1,3.25,['La rueda es de nogal. La bola, de caprichosa.','Diez mil a rojo. Qué elegancia.','No persigo la bola. Lo dejé.']]];
 const CHISME={de:'mio',pelo:'#8a8fb0',marca:'rayas',ojos:'#ffd23f',lleva:{cab:'gangster',cara:'bigote',cue2:'gabardina'}};
 let M,V={},t=0,W=390,A=844,esc=1,yo,gente=[],quien={de:'isa'},cam={x:0,z:22},palo=null,dedo=null,meta=null,cerca=null,avisa=()=>{},habla=()=>{},vibra=0,quieta=false,paseo=0;
 
@@ -135,7 +147,8 @@ const activa=id=>{if(Z.v?.mundo)Z.v.mundo.visible=false;Z=MAPA[id];donde_=id;M=Z
  if(yo){V.cosas.addChild(yo.c);V.bajo.addChild(V.marca);V.luces.addChild(V.flecha);yo.ruta=[];meta=null;V.marca.visible=false}};
 async function montar(o){
  avisa=o.avisa;habla=o.habla;const nodo=V.nodo=new PIXI.Container();V.ras={};for(const id in MAPA)await prepara(id);
- activa('sotano');{const a=crea(CHISME,3.9,4.3);a.di=['Yo no te he visto. Tú a mí tampoco.','Mercancía de primera. No preguntes de dónde.','¿Vienes de parte de la estatua?','El ratón me debe tres quesos.'];gente.push(a)}activa('sala');
+ activa('sotano');{const a=crea(CHISME,3.9,4.3);a.di=['Yo no te he visto. Tú a mí tampoco.','Mercancía de primera. No preguntes de dónde.','¿Vienes de parte de la estatua?','El ratón me debe tres quesos.'];gente.push(a)}
+ activa('socios');for(const[g,x,z,di]of CRUPIER){const a=crea(g,x,z);a.di=di;gente.push(a)}activa('sala');
  // marca del sitio al que vas y flecha del lugar cercano
  V.marca=new PIXI.Graphics();for(let i=0;i<8;i++){const a=i/8*6.283;V.marca.rect(Math.cos(a)*17-2,Math.sin(a)*12-2,4,4).fill(0xffd23f)}V.marca.visible=false;V.bajo.addChild(V.marca);
  V.flecha=new PIXI.Graphics();[[-10,0,20],[-8,2,16],[-6,4,12],[-4,6,8],[-2,8,4]].forEach(([x,y,a])=>V.flecha.rect(x-2,y-2,a+4,6).fill(0x0b0722));[[-10,0,20],[-8,2,16],[-6,4,12],[-4,6,8],[-2,8,4]].forEach(([x,y,a])=>V.flecha.rect(x,y,a,2).fill(0xffd23f));V.flecha.visible=false;V.luces.addChild(V.flecha);
@@ -250,7 +263,7 @@ return{hueco,deja,gesto,
  flash(a){if(donde_!=='sala'||suave.matches)return;const s=pon(luz('255,255,255'),enX(a.x)+azar(-60,60),enY(a.z)-azar(20,90),130,130,V.luces,{c:1,add:1});V.chispa.push({s,x:s.x,y:s.y,vx:0,vy:0,g:0,t:0,d:.28})},
  // A dormir en un sitio: x, z donde se levanta; a, b donde se tumba
  duerme(s){finGesto();acuesta(s)},
- ponDiscos,get lugares(){return abiertos()},LUGAR,montar,ve,abreTrampilla,despierta,CHISME,habla0(){const a=Z.gente[0];a&&dice(a)},get mapa(){return donde_},
+ CRUPIER,ponDiscos,get lugares(){return abiertos()},LUGAR,montar,ve,abreTrampilla,despierta,CHISME,habla0(){const a=Z.gente[0];a&&dice(a)},get mapa(){return donde_},
  busca:id=>Object.values(MAPA).flatMap(m=>m.lugar).find(l=>l.id===id),
  // Pasa a otro mapa y aparece en un punto
  irA(id,x,z,v='f'){despierta();finGesto();if(raton)quitaRaton();activa(id);yo.x=x;yo.z=z;yo.v=v;yo.salto=0;cam={x,z};encuadre(W,A)},

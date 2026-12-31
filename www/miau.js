@@ -4,7 +4,7 @@ window.Miau=(()=>{
    Cada rodillo tiene 24 posiciones y el azar elige una con la misma probabilidad.
    El símbolo 0 es comodín. PAY multiplica la apuesta de una línea (apuesta total / 5). */
 const STR=[[0,5,3,7,6,1,4,5,7,2,6,3,5,7,0,4,6,1,7,5,3,2,6,4],[6,2,7,4,5,0,3,6,7,1,5,4,6,3,7,5,2,4,6,0,7,3,5,1],[7,3,6,0,5,4,7,2,5,6,1,3,7,4,5,6,0,3,7,1,4,6,5,2]];
-const L=24,PAY=[250,35,25,20,12,8,6,5],LIN=[[1,1,1],[0,0,0],[2,2,2],[0,1,2],[2,1,0]],LC=[0xffe04a,0x4fe3ec,0xff7ab8,0x8affa0,0xffa04a],BETS=[5,10,25,50,100];
+const L=24,PAY=[250,35,25,20,12,8,6,5],LIN=[[1,1,1],[0,0,0],[2,2,2],[0,1,2],[2,1,0]],LC=[0xffe04a,0x4fe3ec,0xff7ab8,0x8affa0,0xffa04a],BETS=[5,10,25,50,100,250,500,1000,2500],tope=()=>BETS.indexOf(Carne.tope('miau'));
 const mod=(a,b)=>((a%b)+b)%b;
 const rnd=n=>{const u=new Uint32Array(1),m=Math.floor(2**32/n)*n;do crypto.getRandomValues(u);while(u[0]>=m);return u[0]%n};
 const line=a=>{const b=a.find(x=>x);return b===undefined?PAY[0]:a.every(x=>!x||x===b)?PAY[b]:0};
@@ -57,8 +57,8 @@ const encuadre=(w,h)=>{W=w;A=h;const st=C.margen(),ar=st.a+66,ab=st.b+($('mMando
 const N=n=>n.toLocaleString('es-ES',{useGrouping:'always'});
 const di=(m,c='')=>{const e=$('mMsg');e.textContent=m;e.className=c};
 const cartel=(a,b='',n=0)=>{const e=$('mCartel');e.className='cartel '+(a?'v n'+n:'');if(a){$('mTit').innerHTML=[...a].map((h,i)=>`<i style="--i:${i}">${h===' '?'&nbsp;':h}</i>`).join('');$('mSub').textContent=b}};
-const pinta=()=>{const S=C.S;$('mAp').textContent=S.bet;$('mMenos').disabled=busy||auto||S.bet===BETS[0];$('mMas').disabled=busy||auto||S.bet===BETS.at(-1);$('mGo').textContent=auto?'Basta':busy?'Parar':'Girar';$('mGo').classList.toggle('para',busy||auto);$('mAuto').setAttribute('aria-pressed',auto)};
-const pasoAp=d=>{if(busy)return;const S=C.S;S.bet=BETS[lim(BETS.indexOf(S.bet)+d,0,BETS.length-1)];Sonido.ficha(BETS.indexOf(S.bet)*3);C.guarda();pinta();if(S.bal<S.bet)di('No te llega para esa apuesta');else di('')};
+const pinta=()=>{const S=C.S;$('mAp').textContent=C.N(S.bet);$('mMenos').disabled=busy||auto||S.bet===BETS[0];$('mMas').disabled=busy||auto||BETS.indexOf(S.bet)>=tope();$('mGo').textContent=auto?'Basta':busy?'Parar':'Girar';$('mGo').classList.toggle('para',busy||auto);$('mAuto').setAttribute('aria-pressed',auto)};
+const pasoAp=d=>{if(busy)return;const S=C.S;S.bet=BETS[lim(BETS.indexOf(S.bet)+d,0,tope())];Sonido.ficha(BETS.indexOf(S.bet)*3);C.guarda();pinta();if(S.bal<S.bet)di('No te llega para esa apuesta');else di('')};
 const pon_auto=v=>{auto=v;pinta()};
 
 /* ---------- Tirada ---------- */

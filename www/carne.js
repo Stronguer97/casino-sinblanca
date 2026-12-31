@@ -1,0 +1,48 @@
+/* El carné de socio: puntos por jugar y por cumplir retos, niveles que abren cosas y los retos del día y de la semana.
+   Los puntos cuentan jugadas, nunca lo apostado ni lo perdido, y ningún nivel cambia las probabilidades de nada. */
+window.Carne=(()=>{
+const $=i=>document.getElementById(i),D=$('dlg');let C,S;
+// [nombre, puntos, bigotes de más en la paga, prenda, colores del carné, lo que abre]
+const NIVEL=[['Bronce',0,0,'',['#e8a068','#a85a2c','#5a2814'],['Tu carné y los retos']],
+ ['Plata',100,5,'broche',['#f0f4ff','#9aa8d0','#28305c'],['Miau y Bar Paco, hasta 500 por tirada','Neón, hasta 1.000 por tirada']],
+ ['Oro',300,10,'chistera_oro',['#fff0a0','#f0b030','#8a4a10'],['El salón de socios, en el ascensor','Blackjack y ruleta con fichas de hasta 10.000']],
+ ['Platino',800,20,'frac',['#e8fffc','#6ad0d8','#103c58'],['Póker con 25.000 fichas']],
+ ['Diamante',2000,40,'diamantes',['#ffe8ff','#b87aff','#3a1a90'],['Miau y Bar Paco, hasta 2.500 por tirada','Neón, hasta 5.000 por tirada']]];
+const TOPE={miau:[100,500,500,500,2500],paco:[100,500,500,500,2500],neon:[500,1000,1000,1000,5000],poker:[5000,5000,5000,25000,25000]};
+const jug=()=>Object.values(S.est.juegos).reduce((a,q)=>a+q.n,0),gana=()=>Object.values(S.est.juegos).reduce((a,q)=>a+(q.g||0),0),j=k=>()=>S.est.juegos[k]?.n||0,g=k=>()=>S.est.juegos[k]?.g||0,peces=()=>Object.values(S.rec.peces).reduce((a,b)=>a+b,0);
+// id: [texto, cuántas, contador que solo sube, si se puede pedir]
+const DIA={miau:['Gira Miau 15 veces',15,j('miau')],paco:['Tira 10 veces en Bar Paco',10,j('paco')],neon:['Gira Neón 10 veces',10,j('neon')],bj:['Juega 5 manos de blackjack',5,j('blackjack')],bjg:['Gana 2 manos de blackjack',2,g('blackjack')],rul:['Gira la ruleta 5 veces',5,j('ruleta')],rulg:['Acierta 2 veces en la ruleta',2,g('ruleta')],rasca:['Rasca 2 boletos',2,j('rasca')],poker:['Juega 3 manos de póker',3,j('poker'),()=>jug()>=50],peces:['Saca 3 piezas de la fuente',3,peces],dardos:['Tira 2 rondas de dardos',2,()=>S.rec.dardos_||0],enc:['Cumple un encargo',1,()=>S.enc?.total||0],raton:['Pilla al ratón',1,()=>S.ratones],x5:['Cobra 5 veces lo apostado',1,()=>S.carne.x5],vario:['Juega a 3 juegos distintos',3,()=>S.carne.dif]};
+const SEM={jug:['Juega 100 veces a lo que sea',100,jug],gana:['Gana 30 jugadas',30,gana],enc:['Cumple 6 encargos',6,()=>S.enc?.total||0],peces:['Saca 12 piezas de la fuente',12,peces],retos:['Cumple 10 retos del día',10,()=>S.carne.hechos],x20:['Cobra 20 veces lo apostado',1,()=>S.carne.x20],vario:['Juega a 3 juegos distintos, 4 días',12,()=>S.carne.dif]};
+const PD=[20,15,8],PT=[15,20,15],PS=[80,60,40]; // puntos, bigotes y chapas: por reto, por los tres y por el de la semana
+const semana=()=>{const d=new Date();d.setDate(d.getDate()-(d.getDay()+6)%7);return d.toLocaleDateString('sv')};
+const saca=(L,n,no=[])=>{const l=Object.keys(L).filter(k=>!no.includes(k)&&L[k][3]?.()!==false),r=[];while(r.length<n){const k=l.splice(Math.random()*l.length|0,1)[0];r.push({k,b:L[k][2](),ok:0})}return r};
+const lleva=(L,r)=>Math.min(L[r.k][1],Math.max(0,L[r.k][2]()-r.b)),listo=(L,r)=>lleva(L,r)>=L[r.k][1];
+const carga=c=>{C=c;S=c.S;const v=S.carne;S.carne={p:jug(),num:1000+Math.random()*9000|0,visto:0,x5:0,x20:0,dif:0,hoy:[],hechos:0,dia:'',d:[],tres:0,sem:'',s:[],...v};for(const[k,L]of[['d',DIA],['s',SEM]])S.carne[k]=(Array.isArray(S.carne[k])?S.carne[k]:[]).filter(r=>L[r?.k]);if(v&&S.carne.d.length!==3)S.carne.dia=''};
+const nivel=()=>{let n=0;NIVEL.forEach((x,i)=>{if(S.carne.p>=x[1])n=i});return n},tope=k=>TOPE[k][S.carne.visto],paga=()=>NIVEL[S.carne.visto][2];
+const da=([p,b,c],que)=>{S.carne.p+=p;S.chapas+=c;Banco.ingresa(b,que)};
+const cobra=(L,r,p)=>{r.ok=1;if(L===DIA)S.carne.hechos++;da(p,L===DIA?'Reto del día':'Reto de la semana')},los3=()=>{const m=S.carne;if(m.tres||m.d.some(r=>!r.ok))return false;m.tres=1;da(PT,'Los tres retos');return true};
+// Al cambiar de día se cobra solo lo que quedara cumplido
+const pon=()=>{const m=S.carne;if(m.dia!==C.hoy()){for(const r of m.d)if(!r.ok&&listo(DIA,r))cobra(DIA,r,PD);if(m.d.length)los3();const ayer=m.d.map(r=>r.k);m.dia=C.hoy();m.hoy=[];m.tres=0;m.d=saca(DIA,3,ayer)}
+ if(m.sem!==semana()){for(const r of m.s)if(!r.ok&&listo(SEM,r))cobra(SEM,r,PS);m.sem=semana();m.s=saca(SEM,2,m.s.map(r=>r.k))}};
+const pend=()=>S.carne.d.filter(r=>!r.ok&&listo(DIA,r)).length+S.carne.s.filter(r=>!r.ok&&listo(SEM,r)).length;
+// Cada jugada de cualquier juego: un punto
+const jugada=(k,ap,ga)=>{const m=S.carne;pon();m.p++;if(ga>=ap*5)m.x5++;if(ga>=ap*20)m.x20++;if(!m.hoy.includes(k)){m.hoy.push(k);if(m.hoy.length<4)m.dif++}};
+let antes=0;const marca=()=>{pon();const n=pend(),b=$('carB');b.classList.toggle('hay',n>0||nivel()>S.carne.visto);b.lastElementChild.textContent=n?`${n} ${n===1?'reto listo':'retos listos'}`:`Retos: ${S.carne.d.filter(r=>r.ok).length} de 3`;if(n>antes&&!D.open&&document.documentElement.dataset.v==='sala'){Sonido.marimba(784);Sonido.marimba(1047,.1);C.globo('¡Reto cumplido! Cóbralo en tu carné.',Sala.yoDonde)}antes=n};
+// Subir de nivel se celebra al volver a la sala
+const sube=()=>{const m=S.carne;if(nivel()<=m.visto)return 0;const n=++m.visto,x=NIVEL[n],r=x[3],b=n*40,c=n*30;if(!S.tiene.includes(r))S.tiene.push(r);S.chapas+=c;Banco.ingresa(b,`Socio de ${x[0].toLowerCase()}`);C.guarda();
+ C.ventana(`<h2 id="dt">¡Socio de ${x[0].toLowerCase()}!</h2><canvas id="caV" class="carne"></canvas><p>Desde ahora tienes:</p><ul class="abre">${[...x[5],`${x[2]} bigotes más en la paga diaria`,`${Gatos.ROPA[r].n}, en tu vestidor`].map(t=>`<li>${t}</li>`).join('')}</ul><p style="text-align:center"><b>+${C.BI(b)} y ${c} chapas</b></p><button class="px oro mid" data-x>¡Vamos!</button>`,()=>{C.chapas(c);C.bigotes(1);Sala.festeja();marca();C.saluda()});dibuja($('caV'),n);Sonido.premio(3);C.vibrar([40,40,60,40,140]);return 1};
+
+/* ---------- El carné, dibujado ---------- */
+const dibuja=(c,n=S.carne.visto)=>{const[l,m,o]=NIVEL[n][4];c.width=150;c.height=88;Gatos.sobre(c,()=>{R(2,0,146,88,o);R(0,2,150,84,o);grad(2,2,146,84,[l,m,m,m]);for(let y=2;y<86;y++)for(let x=2;x<148;x++)if((x*2+y)%46<5&&y>1)px(x,y,l);R(2,2,146,17,o);word('SINBLANCA',8,7,1,l);R(8,25,42,50,o);R(10,27,38,46,'#1c1244');for(let i=0;i<5;i++)R(10,27+i*9,38,1,'#3a2c78');T.save();T.beginPath();T.rect(10,27,38,46);T.clip();T.drawImage(Gatos.foto(S.gato||{de:'isa'},'f'),7,26);T.restore();
+ T.font='19px "Jersey 10"';T.fillStyle=o;T.fillText(Gatos.nombre(S.gato).slice(0,12),56,38);T.font='14px "Jersey 10"';T.fillText(`Socio n.º ${S.carne.num}`,56,51);T.fillText(NIVEL[n][0],56,64);for(let i=0;i<5;i++){const x=60+i*13,y=73,k=i<=n?o:m;P([[x,y-5],[x+2,y-1],[x+6,y-1],[x+3,y+2],[x+4,y+6],[x,y+3],[x-4,y+6],[x-3,y+2],[x-6,y-1],[x-2,y-1]],i<=n?o:l)}})};
+const MO={b:()=>C.bigote(),c:()=>Dibujos.chapa()},pre=([p,b,c])=>`<span class="pre">${p} ptos.<canvas data-mo="b"></canvas>${b}<canvas data-mo="c"></canvas>${c}</span>`;
+const fila=(L,r,q,i,p)=>{const[t,n]=L[r.k],v=lleva(L,r);return`<li class="${r.ok?'ok':v>=n?'ya':''}"><div><b>${t}</b>${r.ok?'<span class="pre">Cobrado</span>':pre(p)}</div>${r.ok?'':v>=n?`<button class="px verde" data-co="${q}${i}">Cobrar</button>`:`<span class="va">${v}/${n}</span>`}<i style="width:${v/n*100}%"></i></li>`};
+const abre=()=>{pon();C.guarda();const m=S.carne,n=m.visto,sig=NIVEL[n+1],d=new Date(),h=24-d.getHours(),ds=7-(d.getDay()+6)%7;
+ C.ventana(`<h2 id="dt">Tu carné</h2><canvas id="caV" class="carne" role="img" aria-label="Socio de ${NIVEL[n][0]}"></canvas>${sig?`<div class="total" style="font-size:24px;margin-top:10px"><span>${C.N(m.p)} puntos</span><span>${sig[0]}: ${C.N(sig[1])}</span></div><div class="cari dorada"><i style="width:${Math.min(100,(m.p-NIVEL[n][1])/(sig[1]-NIVEL[n][1])*100)}%"></i></div>`:`<p style="text-align:center;margin:10px 0 0">${C.N(m.p)} puntos. Más arriba solo está el tejado.</p>`}
+ <h3>Retos de hoy</h3><ul class="retos">${m.d.map((r,i)=>fila(DIA,r,'d',i,PD)).join('')}</ul><p class="nota">${m.tres?'Los tres, hechos. ':`Por cumplir los tres: ${PT[1]} bigotes y ${PT[2]} chapas más. `}Mañana hay otros${h<4?`, en ${h} ${h===1?'hora':'horas'}`:''}.</p>
+ <h3>Retos de la semana</h3><ul class="retos">${m.s.map((r,i)=>fila(SEM,r,'s',i,PS)).join('')}</ul><p class="nota">Cambian ${ds===1?'mañana':`dentro de ${ds} días`}.</p>
+ <h3>Niveles</h3><ul class="escala">${NIVEL.map((x,i)=>`<li class="${i<=n?'si':''}"><canvas data-n="${i}"></canvas><div><b>${x[0]}</b><small>${i?`${C.N(x[1])} puntos`:'Al entrar'}</small>${[...x[5],...(x[2]?[`+${x[2]} bigotes de paga diaria`]:[]),...(x[3]?[Gatos.ROPA[x[3]].n]:[])].map(t=>`<span>${t}</span>`).join('')}</div></li>`).join('')}</ul><p class="nota">Cada jugada da un punto, apuestes lo que apuestes. Los retos dan más. El nivel no cambia las probabilidades.</p>`,()=>{marca();if(nivel()>S.carne.visto)C.saluda()});
+ dibuja($('caV'));D.querySelectorAll('[data-n]').forEach(c=>dibuja(c,+c.dataset.n));D.querySelectorAll('[data-mo]').forEach(c=>C.pinta(c,MO[c.dataset.mo]()));
+ D.querySelectorAll('[data-co]').forEach(b=>b.onclick=()=>{const q=b.dataset.co[0],r=m[q][b.dataset.co[1]],L=q==='d'?DIA:SEM,p=q==='d'?PD:PS;if(r.ok||!listo(L,r))return;cobra(L,r,p);const t=q==='d'&&los3();C.guarda();C.chapas(p[2]+(t?PT[2]:0));C.bigotes(1);Sonido.premio(t||q==='s'?2:1);Sonido.monedas(8,.2);C.vibrar(t?[30,30,30,30,90]:[20,40,50]);const y=D.scrollTop;if(nivel()>m.visto)D.close();else{abre();D.scrollTop=y}})};
+const mini=c=>{c.width=18;c.height=12;Gatos.sobre(c,()=>{R(0,0,18,12,'#5a2814');R(1,1,16,10,'#ffd23f');R(1,1,16,2,'#c8701e');R(3,4,5,6,'#5a2814');R(10,5,6,1,'#8a4a10');R(10,7,4,1,'#8a4a10')})};
+return{mini,carga,nivel,tope,paga,jugada,marca,sube,abre,NIVEL,DIA,SEM,dibuja,get visto(){return S.carne.visto},_pon:pon,_pend:pend}})();
