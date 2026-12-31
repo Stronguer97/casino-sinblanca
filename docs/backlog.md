@@ -24,7 +24,7 @@ Gabriel pidió el 30-12-2026 hacer todo lo hablado del tirón, sin parar entre e
 15. **Tanda larga** (OK de Gabriel el 31-12-2026, publicando cada parte sin preguntar). Orden: repaso a fondo · carné de socio, mesas altas y retos · carreras de ratones, Plinko y dados · rivales, diálogos y torneos, con más ropa, barajas, tapetes, gestos y frases.
     - **Repaso.** Hecho con la 0.1.15: pruebas tocando al azar por todo el casino. Tres fallos (Paco sin avances, empezar de cero sin tienda, lista de sitios desbordada) y la bolsa, que multiplicaba por 40 al mes comprando barato; ahora ronda por 2 en el mejor caso y cobra un 1 % de comisión.
     - **Carné, mesas altas y retos.** Hecho con la 0.1.16 (`carne.js`): cinco niveles por jugadas, nunca por lo apostado; tres retos al día y dos a la semana; salón de socios con blackjack y ruleta de fichas altas; topes de apuesta y prendas por nivel.
-   - Hecho: la planta loca (mapa `feria`) con carreras de ratones y Plinko.
+    - **La planta loca** (mapa `feria`). Hecho: carreras de ratones y Plinko con la 0.1.17; dados con la 0.1.18.
 16. **Para otra tanda, aprobado y sin empezar:** bingo, videopóker, tragaperras con bote que crece, álbum de cromos, escenario con espectáculos, historia de misterio por capítulos y más secretos.
 
 Con esto queda hecho todo lo hablado. Lo siguiente sale de lo que Gabriel vaya probando y de "Otras ideas".
