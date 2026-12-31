@@ -27,6 +27,7 @@ Gabriel pidió el 30-12-2026 hacer todo lo hablado del tirón, sin parar entre e
     - **La planta loca** (mapa `feria`). Hecho: carreras de ratones y Plinko con la 0.1.17; dados con la 0.1.18.
     - **Rivales y charlas.** Hecho con la 0.1.19 (`rivales.js`): ocho personajes con cuatro charlas de tres respuestas, trato, memoria de duelos y manos, revanchas y duelos a las siete y media.
     - **Torneos.** Hecho con la 0.1.20 (`torneos.js`): póker con ciegas que suben y blackjack a ocho manos, con copas y premio repartido entero.
+    - **Más contenido.** Hecho con la 0.1.21: 16 prendas y rastros, tres barajas, tres tapetes, dos fichas, tres gestos y frases nuevas. Con esto acaba la tanda.
 16. **Para otra tanda, aprobado y sin empezar:** bingo, videopóker, tragaperras con bote que crece, álbum de cromos, escenario con espectáculos, historia de misterio por capítulos y más secretos.
 
 Con esto queda hecho todo lo hablado. Lo siguiente sale de lo que Gabriel vaya probando y de "Otras ideas".
