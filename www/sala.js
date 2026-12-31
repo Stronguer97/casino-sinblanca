@@ -84,14 +84,26 @@ Object.assign(MAPA,{socios:{lugar:[
  {id:'divan',n:'Diván',que:'Echarme un rato',x:-5.6,z:9.8,mira:'e',m:['divan'],alto:1.500,fz:8.3}],
  choque:[[-6.1,3.7,-2.1,6.6],[2.35,3.6,5.85,6.8],[-1.15,2.7,1.15,4.75],[-6.2,.6,-5.2,1.5],[-6.6,7.9,-4.6,9.3],[-4.1,1.1,-2.4,1.5],[2.4,1.1,4.1,1.5],[-6.7,2.8,-5.9,3.2],[5.9,2,6.7,2.4],[5.9,9.6,6.7,10],[-2.8,10,-2,10.4],[2,10,2.8,10.4]],lx:6.6,z0:.75,z1:10.6,polvo:[0xffe9a0,0xffffff,0xc8d8ff],
  luces:g=>({farol:[g('255,220,150',-4.1,5.2,1.1,330,260,.24),g('255,220,150',4.1,5.2,1.2,330,260,.24),g('255,220,150',0,.2,2.4,240,200,.26)],pant:[],neon:[g('0,0,0',0,0,0,1,1,0),g('230,240,255',0,3.7,1,220,190,.24)]})}});
+Object.assign(MAPA,{feria:{lugar:[
+ {id:'bajar',n:'Ascensor',que:'Coger el ascensor',x:0,z:13.2,mira:'f',alto:.4,fz:13.6,caja:[-1.3,13.5,1.3,14.6]},
+ {id:'carreras',n:'Carreras',que:'Jugar',x:0,z:6.7,mira:'e',m:['pista'],alto:1.8,fz:4.3},
+ {id:'plinko',n:'Plinko',que:'Jugar',x:-6.6,z:1.75,mira:'e',m:['plinko'],alto:3.8},
+ {id:'dados',n:'Dados',que:'Jugar',x:0,z:10.7,mira:'e',m:['dados'],alto:1.4,fz:9},
+ {id:'palomitas',n:'Palomitas',que:'Coger un puñado',x:6.7,z:3,mira:'e',m:['palomitas'],alto:2.9},
+ {id:'puff',n:'Puf',que:'Echarme un rato',x:-6.6,z:12.6,mira:'e',m:['puff'],alto:1.3,fz:11.2}],
+ choque:[[-4.1,2.45,4.1,6.2],[-8.1,0,-5.1,1.35],[-2.8,7.8,2.8,10.2],[5.8,1.3,7.6,2.5],[5.7,4.4,8.2,7.6],[-7.7,10.4,-5.5,12],[-7.9,6.6,-6.1,7.2],[-8.4,3.6,-8,4],[8,11,8.4,11.4],[-2.5,12.8,-2.1,13.2],[2.1,12.8,2.5,13.2]],lx:8.6,z0:.75,z1:13.6,polvo:[0xffd23f,0xff8ad0,0x6ae8ff],
+ luces:g=>({farol:[g('255,220,150',0,4.3,1.6,480,320,.26),g('255,220,150',0,9,1.3,340,230,.24)],pant:[g('255,120,210',-6.6,1.2,2,230,240,.36),g('255,200,110',6.7,2.2,1.8,190,170,.36)],neon:[g('0,0,0',0,0,0,1,1,0),g('90,220,255',-7,7.2,1,150,150,.3)]})}});
 // Los muebles y adornos que se ponen y se quitan suman aquí sus choques
 for(const k in MAPA){MAPA[k].fijo=MAPA[k].choque;MAPA[k].cosas=[]}
-const ENTRADA={sala:[0,22],patio:[0,15],sotano:[0,3.6],galeria:[0,9],azotea:[0,10],vip:[0,9],socios:[0,10]};
+const ENTRADA={sala:[0,22],patio:[0,15],sotano:[0,3.6],galeria:[0,9],azotea:[0,10],vip:[0,9],socios:[0,10],feria:[0,12.6]};
 let Z=MAPA.sala,donde_='sala';const LUGAR=MAPA.sala.lugar,abiertos=()=>Z.lugar.filter(l=>!l.oculto),RADIO=.34;
 const PERSONAL=[{de:'levi',x:-6.2,z:10,lleva:{cab:'chistera',cue:'pajarita',cue2:'chaleco'},di:['Siéntate. Hoy reparto yo.','Yo nunca voy de farol. Casi nunca.','El veintiuno es un número precioso.']},
  {de:'nami',x:6.2,z:10,lleva:{cue:'pajarita',cue2:'chaleco'},di:['Si la bola se mueve, la persigo. No lo puedo evitar.','La ruleta está recién engrasada.','Rojo. O negro. O verde.']},
  {de:'lumiere',x:6.2,z:19.2,lleva:{cue:'perlas'},di:['¡Bienvenido! Las fichas, aquí conmigo.','Aceptamos todas las tarjetas que no existen.','Tu dinero de mentira está a salvo.']},
  {de:'nobara',x:7.1,z:1.9,lleva:{cab:'flor',cue:'panuelo'},di:['¿Leche templada o del tiempo?','Lo he visto todo. Con un ojo me basta.','Invita la casa. La casa no paga.']}];
+const FERIA=[[{de:'mio',pelo:'#58b888',marca:'rayas',ojos:'#ffd23f',lleva:{cab:'gorra',cue:'panuelo'}},4.7,3.4,['Yo no aconsejo. Pero hoy el tres ha desayunado fuerte.','La Abuela ganó en su día a un tren. Era de juguete.','¡Boletos, palomitas, emociones!']],
+ [{de:'mio',pelo:'#e87ab0',marca:'calcetines',ojos:'#4fe3ec',lleva:{cab:'fiesta'}},-4.4,1.7,['El ovillo cae donde cae. Yo solo barro.','Doce clavos, doce sustos.','Una vez cayó en la esquina. Aún hablamos de ello.']],
+ [{de:'mio',pelo:'#6a5a8a',marca:'peluche',ojos:'#5cf08a',lleva:{cue:'pajarita',cue2:'chaleco'}},0,7.45,['Sopla los dados. Trae suerte. O babas.','El siete es amigo hasta que deja de serlo.','Los dados no tienen memoria. Yo sí.']]];
 const CRUPIER=[[{de:'mio',pelo:'#e8c090',marca:'calcetines',ojos:'#4fb8f0',lleva:{cue:'pajarita',cue2:'frac'}},-4.1,3.35,['Aquí las fichas pesan más. Cuidado con las patas.','Mi primo reparte abajo. Yo reparto mejor.','Tómese su tiempo. El mármol no se va a ningún sitio.']],
  [{de:'mio',pelo:'#8a8fb0',marca:'peluche',ojos:'#ffd23f',lleva:{cue:'perlas',cue2:'chaleco'}},4.1,3.25,['La rueda es de nogal. La bola, de caprichosa.','Diez mil a rojo. Qué elegancia.','No persigo la bola. Lo dejé.']]];
 const CHISME={de:'mio',pelo:'#8a8fb0',marca:'rayas',ojos:'#ffd23f',lleva:{cab:'gangster',cara:'bigote',cue2:'gabardina'}};
@@ -148,6 +160,7 @@ const activa=id=>{if(Z.v?.mundo)Z.v.mundo.visible=false;Z=MAPA[id];donde_=id;M=Z
 async function montar(o){
  avisa=o.avisa;habla=o.habla;const nodo=V.nodo=new PIXI.Container();V.ras={};for(const id in MAPA)await prepara(id);
  activa('sotano');{const a=crea(CHISME,3.9,4.3);a.di=['Yo no te he visto. Tú a mí tampoco.','Mercancía de primera. No preguntes de dónde.','¿Vienes de parte de la estatua?','El ratón me debe tres quesos.'];gente.push(a)}
+ activa('feria');for(const[g,x,z,di]of FERIA){const a=crea(g,x,z);a.di=di;gente.push(a)}
  activa('socios');for(const[g,x,z,di]of CRUPIER){const a=crea(g,x,z);a.di=di;gente.push(a)}activa('sala');
  // marca del sitio al que vas y flecha del lugar cercano
  V.marca=new PIXI.Graphics();for(let i=0;i<8;i++){const a=i/8*6.283;V.marca.rect(Math.cos(a)*17-2,Math.sin(a)*12-2,4,4).fill(0xffd23f)}V.marca.visible=false;V.bajo.addChild(V.marca);
