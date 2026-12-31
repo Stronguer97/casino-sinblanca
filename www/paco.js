@@ -19,7 +19,7 @@ async function montar(c){C=c;M=await(await fetch('img/paco/medidas.json')).json(
  // la moneda del doble o nada
  V.mon=new PIXI.Container();V.mon.visible=false;nodo.addChild(V.mon);const ca=k=>{const l=Gatos.sobre(Gatos.lienzo(40,40),()=>{E(20,20,19,19,'#7a3a08');E(20,20,18,18,'#ffd23f');E(20,20,15,15,'#e8a020');E(20,20,14,14,'#ffd23f');k?cara(6,5,ISA):(E(20,20,7,6,'#c8741e'),E(12,13,3,3,'#c8741e'),E(20,10,3,3,'#c8741e'),E(28,13,3,3,'#c8741e'))});return Escenario.nitida(l)};V.lados=[ca(0),ca(1)];V.mo=new PIXI.Sprite(V.lados[1]);V.mo.anchor.set(.5);V.mon.addChild(V.mo);
  $('pMenos').onclick=()=>apuesta(-1);$('pMas').onclick=()=>apuesta(1);$('pGo').onclick=()=>auto?ponAuto(false):busy?(fast=true,R_.corre()):tira();$('pAuto').onclick=()=>{Sonido.toque();ponAuto(!auto);if(auto&&!busy)tira()};$('pPre').onclick=()=>{Sonido.toque();premios()};
- document.querySelectorAll('[data-pa]').forEach(b=>b.onclick=()=>avanza(+b.dataset.pa));$('pCon').onclick=()=>avanza(Math.max(0,consejo(S.paco.pos,S.paco.av)));$('pDej').onclick=()=>{if(busy)return;S.paco.av=0;C.guarda();Sonido.cerrar();di('Otra vez será');pone('apuesta')};
+ document.querySelectorAll('[data-pa]').forEach(b=>b.onclick=()=>avanza(+b.dataset.pa));$('pCon').onclick=()=>modo==='avances'&&S.paco.av>0&&avanza(Math.max(0,consejo(S.paco.pos,S.paco.av)));$('pDej').onclick=()=>{if(busy)return;S.paco.av=0;C.guarda();Sonido.cerrar();di('Otra vez será');pone('apuesta')};
  $('pCob').onclick=()=>{if(busy)return;doble=null;Sonido.caja();di('Cobrado');pone('apuesta')};$('pDob').onclick=dobla;
  addEventListener('keydown',e=>{if(Escenario.viva!=='paco'||C.abierta()||e.repeat||e.code!=='Space'||e.target.tagName==='BUTTON')return;e.preventDefault();$('pGo').click()});
  Escenario.alta('paco',{nodo,paso,encuadre})}
