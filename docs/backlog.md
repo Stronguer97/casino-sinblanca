@@ -21,6 +21,9 @@ Gabriel pidió el 30-12-2026 hacer todo lo hablado del tirón, sin parar entre e
 12. **La tienda.** Hecha con la 0.1.13: ocho barajas, ocho tapetes y ocho tipos de fichas, de 40 a 600 bigotes, que se ven en blackjack, ruleta y póker. Puesto propio en la sala.
 13. **Azar a la vista.** Hecha con la 0.1.13. Gabriel notaba los juegos amañados. Se comprobó que no lo están, y ahora cada juego enseña sus probabilidades y los resultados del jugador. Blackjack: las seis barajas se gastan de una mano a otra (se mezclan al quedar 78 cartas), consejo opcional con la mejor jugada y porcentaje de aciertos. Con la mejor jugada: gana 43,3 %, empata 8,8 %, pierde 47,9 % y devuelve el 99,6 %.
 14. **Mis discos.** Hecha con la 0.1.14: en la gramola se añade un audio o un MIDI del móvil, con nombre y color. El MIDI lo tocan los instrumentos de la casa. Se guardan en IndexedDB, fuera de la copia de seguridad. Pendiente: Gabriel pasará MIDI para llevarlos de serie (`midi:` en `DISCOS`); solo entran los de dominio público o con licencia que permita repartirlos, porque la app es pública.
+15. **Tanda larga** (OK de Gabriel el 31-12-2026, publicando cada parte sin preguntar). Orden: repaso a fondo · carné de socio, mesas altas y retos · carreras de ratones, Plinko y dados · rivales, diálogos y torneos, con más ropa, barajas, tapetes, gestos y frases.
+    - **Repaso.** Hecho con la 0.1.15: pruebas tocando al azar por todo el casino. Tres fallos (Paco sin avances, empezar de cero sin tienda, lista de sitios desbordada) y la bolsa, que multiplicaba por 40 al mes comprando barato; ahora ronda por 2 en el mejor caso y cobra un 1 % de comisión.
+16. **Para otra tanda, aprobado y sin empezar:** bingo, videopóker, tragaperras con bote que crece, álbum de cromos, escenario con espectáculos, historia de misterio por capítulos y más secretos.
 
 Con esto queda hecho todo lo hablado. Lo siguiente sale de lo que Gabriel vaya probando y de "Otras ideas".
 
